@@ -28,7 +28,7 @@ Config sources are in the repo: `deploy/nginx/*.conf`, `deploy/systemd/nexxbuild
 1. Commit the change (only committed code deploys).
 2. `deploy/scripts/deploy.sh` builds `git archive HEAD:frontend` on the server in a new release directory (`npm ci`, `npm run build`), assembles the standalone bundle, **smoke-tests it on private port 3199**, swaps `current` atomically, restarts the service, then polls `/api/health`. If the new release is unhealthy it restores the previous one automatically.
 3. `deploy/scripts/rollback.sh` reverts to the previous release by hand.
-The first release (`20261028T173924Z`) was uploaded from the working tree because nothing was committed yet; every later deployment must come from a commit.
+The first release (`20261028T173924Z`) was uploaded from the working tree because nothing was committed yet; every later deployment must come from a commit. The second release (`20261028T180435Z`, commit `07a3d49`) was deployed with `deploy/scripts/deploy.sh` from the committed branch, which exercised the full pipeline (upload, server build, smoke test, activation, health check).
 
 ## Verified on the live server (HTTP, by IP with `Host: nexxbuild.org`)
 `/` 200, `/contact` 200, `/api/health` 200 `{"status":"ok"}`, unknown path 404, `robots.txt` and `sitemap.xml` as designed, security headers present, no `X-Powered-By`, `nginx -t` clean, `nexxbuild-web`, `nginx`, `fail2ban` active. Page scan: 1 accepted failure (technology-logo hue families). Cross-platform matrix against the live URL: 13 checks run, 0 fails (Firefox and WebKit not installed locally, 3 skipped). Measured on the live server, see `M2-TEST-RESULTS.md`.
