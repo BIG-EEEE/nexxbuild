@@ -1,0 +1,30 @@
+[Unit]
+Description=NexxBuild public website (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=nexxbuild
+Group=nexxbuild
+WorkingDirectory=/srv/nexxbuild/current/.next/standalone
+EnvironmentFile=/etc/nexxbuild/web.env
+ExecStart=/usr/local/bin/node server.js
+Restart=on-failure
+RestartSec=3
+# Graceful restarts: Next.js drains on SIGTERM.
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/nexxbuild/current/.next/standalone/.next/cache
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+MemoryMax=1500M
+
+[Install]
+WantedBy=multi-user.target

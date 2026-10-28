@@ -1,0 +1,37 @@
+import "server-only";
+import { z } from "zod";
+
+/** Treat empty strings (as left in .env files) as "not set". */
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((v) => (v === "" ? undefined : v), schema.optional());
+
+const schema = z.object({
+  APP_ENV: z.enum(["development", "staging", "production"]).default("development"),
+  SITE_URL: z.url().default("http://localhost:3000"),
+  API_BASE_URL: optional(z.url()),
+  API_TIMEOUT_MS: z.coerce.number().int().min(500).max(60_000).default(8000),
+  REVALIDATE_SECRET: optional(z.string().min(16)),
+  SHOW_DEV_FIXTURES: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((v) => v === "true"),
+});
+
+export type Env = z.infer<typeof schema>;
+
+let cached: Env | undefined;
+
+/**
+ * Validated, server-only environment. Importing this from a Client Component fails the build
+ * (`server-only`), which keeps API_BASE_URL and REVALIDATE_SECRET out of the browser bundle.
+ */
+export function getEnv(): Env {
+  if (cached) return cached;
+  const parsed = schema.safeParse(process.env);
+  if (!parsed.success) {
+    throw new Error(`Invalid environment configuration: ${z.prettifyError(parsed.error)}`);
+  }
+  const env = parsed.data;
+  cached = { ...env, SITE_URL: env.SITE_URL.replace(/\/+$/, "") };
+  return cached;
+}

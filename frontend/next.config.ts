@@ -1,0 +1,31 @@
+import type { NextConfig } from "next";
+
+/**
+ * Self-hosted Node runtime behind Nginx (see docs/M2-VPS-READINESS.md).
+ * `standalone` output produces a minimal server in .next/standalone.
+ * Static export is deliberately NOT used: metadata, revalidation and the
+ * enquiry route handler need a running server (docs/ARCHITECTURE.md, Option 1).
+ */
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
+const nextConfig: NextConfig = {
+  output: "standalone",
+  poweredByHeader: false,
+  reactStrictMode: true,
+  trailingSlash: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // Add the Laravel media host here in M5, e.g. { protocol: "https", hostname: "cms.<domain>" }.
+    remotePatterns: [],
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
+};
+
+export default nextConfig;

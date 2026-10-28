@@ -1,0 +1,39 @@
+/**
+ * Single source of truth for which public routes exist. The sitemap and robots rules read this
+ * list, so a route cannot appear in search-facing output before it is built.
+ * Paths follow docs/SITEMAP.md: lowercase, hyphenated, no trailing slash.
+ */
+export type RouteEntry = {
+  path: string;
+  /** "live" = implemented in this repo. "planned" = scheduled for a later milestone. */
+  status: "live" | "planned";
+  indexable: boolean;
+  milestone: string;
+  changeFrequency?: "weekly" | "monthly" | "yearly";
+  priority?: number;
+};
+
+export const routes: RouteEntry[] = [
+  {
+    path: "/",
+    status: "live",
+    indexable: true,
+    milestone: "M2 shell, M3 full",
+    changeFrequency: "monthly",
+    priority: 1,
+  },
+  {
+    path: "/contact",
+    status: "live",
+    indexable: false,
+    milestone: "M2 form foundation, M6 enquiries",
+  },
+  { path: "/services", status: "planned", indexable: true, milestone: "M4" },
+  { path: "/work", status: "planned", indexable: true, milestone: "M4" },
+  { path: "/about", status: "planned", indexable: true, milestone: "M7" },
+  { path: "/process", status: "planned", indexable: true, milestone: "M7" },
+  { path: "/privacy", status: "planned", indexable: true, milestone: "M7" },
+  { path: "/terms", status: "planned", indexable: true, milestone: "M7" },
+];
+
+export const sitemapRoutes = () => routes.filter((r) => r.status === "live" && r.indexable);
