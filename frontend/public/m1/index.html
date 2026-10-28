@@ -466,7 +466,20 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
 @media (min-width:1025px){
   .head{top:0;margin-top:0;padding:10px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:transform .4s cubic-bezier(.16,1,.3,1)}
   section[id]{scroll-margin-top:84px}
+  .logo{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 6px}
+  .nav a{white-space:nowrap}
 }
+@media (min-width:1025px) and (max-width:1500px){
+  .nav a{padding:12px 13px}
+  .head-in{gap:8px}
+}
+/* process: 3D icon per step (Qavero set, 3dicons.co, CC0) */
+.stp-ic{width:clamp(130px,15vw,210px);height:auto;aspect-ratio:1;object-fit:contain;justify-self:end;user-select:none;filter:drop-shadow(0 14px 18px rgb(0 0 0/.28))}
+.stp-ic.swap{animation:stpIc .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes stpIc{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+@media (min-width:1025px){.stp-panel{grid-template-columns:auto 1fr auto}}
+@media (max-width:1024px){.stp-ic{order:-1;justify-self:start;width:96px}}
+@media (prefers-reduced-motion:reduce){.stp-ic.swap{animation:none}}
 </style>
 </head>
 <body>
@@ -573,7 +586,7 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
 </div>
 <div class="stp" id="stp" data-steps='[["Discover","Understand the business, users, goals and constraints before anyone opens a design tool or an editor."],["Plan","Define information architecture, scope, functionality and the technical direction."],["Design","Interfaces designed to be built, not reinterpreted by whoever picks up the file next."],["Build","The stack the product actually calls for: Laravel, React, Next.js or WordPress."],["Refine","Test, optimise, correct and polish before anything ships."],["Launch","Deployed and verified in production, ready for handover."],["Hand-off","Documentation, credentials and a walkthrough, so nothing stays as knowledge only we hold."]]'>
   <ol><li><button type="button" data-i="0" aria-label="Step 1: Discover">1</button><span>Discover</span></li><li><button type="button" data-i="1" aria-label="Step 2: Plan">2</button><span>Plan</span></li><li><button type="button" data-i="2" aria-label="Step 3: Design">3</button><span>Design</span></li><li><button type="button" data-i="3" aria-label="Step 4: Build">4</button><span>Build</span></li><li><button type="button" data-i="4" aria-label="Step 5: Refine">5</button><span>Refine</span></li><li><button type="button" data-i="5" aria-label="Step 6: Launch">6</button><span>Launch</span></li><li><button type="button" data-i="6" aria-label="Step 7: Hand-off">7</button><span>Hand-off</span></li></ol>
-  <div class="stp-panel" aria-live="polite"><div class="stp-n" id="stpn">01</div><div><h3 id="stpt">Discover</h3><p id="stpd"></p><div class="stp-nav"><button type="button" id="stpp">Back</button><button type="button" id="stpx">Next step</button></div></div></div>
+  <div class="stp-panel" aria-live="polite"><div class="stp-n" id="stpn">01</div><div><h3 id="stpt">Discover</h3><p id="stpd"></p><div class="stp-nav"><button type="button" id="stpp">Back</button><button type="button" id="stpx">Next step</button></div></div><img class="stp-ic" id="stpi" src="/m1/assets/3d/target.webp" alt="" aria-hidden="true" width="400" height="400" draggable="false"></div>
 </div></section>
 
 <section id="reviews" style="padding-top:0"><div class="wrap">
@@ -666,8 +679,8 @@ b.addEventListener('click',function(){var o=w.classList.toggle('open');b.setAttr
 <script>
 (function(){document.querySelectorAll('.bc').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})})})();
 (function(){var root=document.getElementById('stp');if(!root)return;var S=JSON.parse(root.dataset.steps),i=0,t,lis=[].slice.call(root.querySelectorAll('li'));
-var n=document.getElementById('stpn'),tt=document.getElementById('stpt'),d=document.getElementById('stpd');
-function show(k){i=(k+S.length)%S.length;lis.forEach(function(li,j){li.className=j<i?'done':j===i?'cur':''});n.textContent=('0'+(i+1)).slice(-2);tt.textContent=S[i][0];d.textContent=S[i][1]}
+var n=document.getElementById('stpn'),tt=document.getElementById('stpt'),d=document.getElementById('stpd'),ic=document.getElementById('stpi'),IC=['target','notebook','puzzle','computer','setting','rocket','key'];IC.forEach(function(k){var p=new Image();p.src='/m1/assets/3d/'+k+'.webp'});
+function show(k){i=(k+S.length)%S.length;lis.forEach(function(li,j){li.className=j<i?'done':j===i?'cur':''});n.textContent=('0'+(i+1)).slice(-2);tt.textContent=S[i][0];d.textContent=S[i][1];ic.src='/m1/assets/3d/'+IC[i]+'.webp';ic.classList.remove('swap');void ic.offsetWidth;ic.classList.add('swap')}
 function auto(){clearInterval(t);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;t=setInterval(function(){show(i+1)},5000)}
 lis.forEach(function(li,j){li.querySelector('button').addEventListener('click',function(){show(j);auto()})});
 document.getElementById('stpp').addEventListener('click',function(){show(i-1);auto()});
