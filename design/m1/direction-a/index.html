@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NexxBuild | Homepage concept A</title>
+<meta name="color-scheme" content="dark light">
+<style>
+@font-face{font-family:'Clash Grotesk';src:url('../_fonts/ClashGrotesk-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Clash Grotesk';src:url('../_fonts/ClashGrotesk-Semibold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Pilcrow Rounded';src:url('../_fonts/PilcrowRounded-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Pilcrow Rounded';src:url('../_fonts/PilcrowRounded-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Pilcrow Rounded';src:url('../_fonts/PilcrowRounded-Semibold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'SlimKing';src:url('../_fonts/SlimKing.woff') format('woff');font-display:swap}
+:root{
+  --bg:#111A18;--surface:#18231F;--text:#F7F8F2;--muted:#9FB0A7;--primary:#12A08E;--accent:#D5F36B;--on-accent:#111A18;--line:#2A3732;
+  --r-sm:6px;--r-md:14px;--r-lg:16px;--pill:999px;
+  --display:'Clash Grotesk','Helvetica Neue',Arial,sans-serif;--ui:'Pilcrow Rounded','Segoe UI',system-ui,sans-serif;--expr:'SlimKing','Helvetica Neue',Arial,sans-serif;
+  --wrap:min(88vw,1320px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--ui);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.02}
+.wrap{width:var(--wrap);margin-inline:auto}
+
+/* announcement bar (Ohio: marquee in lime) */
+.bar{background:var(--accent);color:var(--on-accent);overflow:hidden;white-space:nowrap;font-size:14px;font-weight:500;height:44px;display:flex;align-items:center}
+.bar-track{display:flex;gap:48px;animation:slide 40s linear infinite;padding-left:48px}
+.bar-track span{display:inline-flex;align-items:center;gap:10px}
+.bar-track b{font-weight:600}
+.bar i{width:22px;height:22px;border-radius:50%;background:var(--on-accent);color:var(--accent);display:inline-grid;place-items:center;font-style:normal;font-size:12px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* header (Ohio: round menu button, logo, centre pill nav, actions) */
+.head{position:sticky;top:12px;z-index:20;margin-top:12px}
+.head-in{width:min(96vw,1480px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.burger{width:54px;height:54px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;color:var(--text)}
+.burger svg{width:22px;height:22px}
+.logo{display:flex;align-items:center;height:54px}
+.logo img{height:34px;width:auto}
+.logo .ico{display:none;height:34px}
+.nav{display:flex;gap:2px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--pill);padding:6px}
+.nav a{padding:12px 20px;border-radius:var(--pill);font-size:15px;font-weight:500;color:var(--muted);transition:color .2s,background .2s}
+.nav a:hover,.nav a[aria-current]{color:var(--text);background:#ffffff0d}
+.head-r{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px 0 8px;border-radius:var(--r-lg);font-weight:600;font-size:15px;white-space:nowrap;transition:transform .2s}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.btn-p{background:var(--text);color:var(--bg)}.btn-p .ic{background:var(--bg);color:var(--text)}
+.btn-s{background:var(--surface);color:var(--text);border:1px solid var(--line);padding:0 24px}
+.btn-a{background:var(--accent);color:var(--on-accent)}.btn-a .ic{background:var(--on-accent);color:var(--accent)}
+
+/* side furniture (Ohio: theme toggle left, vertical label right) */
+.toggle{position:fixed;left:18px;top:42%;z-index:15;display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--pill);padding:4px}
+.toggle span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:var(--muted)}
+.toggle span:first-child{background:#ffffff14;color:var(--text)}
+.vert{position:fixed;right:22px;top:38%;z-index:15;writing-mode:vertical-rl;color:var(--muted);font-size:13px;letter-spacing:.04em}
+
+/* hero */
+.hero{text-align:center;padding:84px 0 56px}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:var(--pill);padding:5px 16px 5px 5px;font-size:13px;color:var(--muted)}
+.pill b{background:var(--accent);color:var(--on-accent);border-radius:var(--pill);padding:3px 10px;font-weight:600;font-size:12px}
+.hero h1{font-size:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);margin:26px auto 0;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.sub{max-width:52ch;margin:26px auto 0;color:var(--muted);font-size:clamp(1rem,.95rem + .3vw,1.2rem)}
+.hero .cta{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.hero .tag{font-family:var(--expr);font-size:26px;color:var(--text);margin-top:34px;opacity:.9}
+
+/* coverflow of real projects (Ohio: demo slider) */
+.flow{overflow:hidden;padding:12px 0 24px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.flow-track{display:flex;gap:24px;width:max-content;animation:flow 70s linear infinite;padding-left:24px}
+.flow:hover .flow-track{animation-play-state:paused}
+@keyframes flow{to{transform:translateX(-50%)}}
+.card{flex:0 0 clamp(300px,42vw,720px);aspect-ratio:16/10;border-radius:var(--r-lg);overflow:hidden;position:relative;background:var(--surface);border:1px solid var(--line)}
+.card img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card.phone{flex-basis:clamp(180px,17vw,300px);aspect-ratio:auto;background:var(--surface)}
+.card.phone img{object-position:top;aspect-ratio:1206/2622;height:100%;object-fit:cover}
+.card figcaption{position:absolute;left:14px;bottom:14px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--pill);padding:6px 14px;font-size:13px;font-weight:500}
+.flow-note{text-align:center;color:var(--muted);font-size:15px;margin-top:6px}
+.flow-note a{color:var(--text);border-bottom:1px solid var(--accent)}
+
+/* feature strip (Ohio: 5 icon + label items) */
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:72px auto 0}
+.strip div{display:flex;gap:14px;align-items:center;padding:6px 22px;border-left:1px solid var(--line);font-weight:500;font-size:15px;line-height:1.3}
+.strip div:first-child{border-left:0}
+.strip svg{flex:0 0 46px;width:46px;height:46px;padding:11px;border:1px solid var(--line);border-radius:50%;color:var(--accent)}
+
+/* sections */
+section{padding:128px 0}
+.sec-h{text-align:center;max-width:22ch;margin:0 auto 18px;font-size:clamp(2rem,1.2rem + 3.4vw,4rem)}
+.sec-p{text-align:center;color:var(--muted);max-width:54ch;margin:0 auto 56px;font-size:1.05rem}
+
+/* orbit of technologies (the ported rotating icons) */
+.orbit-sec{background:var(--surface);border-block:1px solid var(--line);overflow:hidden}
+.orbit-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.orbit-copy h2{font-size:clamp(2rem,1.2rem + 3vw,3.6rem);max-width:12ch}
+.orbit-copy p{color:var(--muted);max-width:44ch;margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{border:1px solid var(--line);border-radius:var(--pill);padding:6px 14px;font-size:13px;color:var(--muted)}
+.orbit{container-type:size;position:relative;width:min(100%,600px);aspect-ratio:1;margin-inline:auto;display:grid;place-items:center}
+.ring{position:absolute;border:1px dashed var(--line);border-radius:50%;display:grid;place-items:center}
+.ring.r1{width:36%;height:36%}.ring.r2{width:64%;height:64%}.ring.r3{width:94%;height:94%}
+.spin{position:absolute;inset:0;animation:spin var(--d) linear infinite;animation-direction:var(--dir,normal)}
+.spin i{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateY(calc(var(--rad) * -1))}
+.spin i b{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;transform:rotate(calc(var(--a) * -1));animation:unspin var(--d) linear infinite;animation-direction:var(--dir,normal)}
+.spin i b img{width:24px;height:24px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes unspin{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(calc(var(--a) * -1 - 360deg))}}
+.core{position:relative;z-index:2;width:21%;aspect-ratio:1;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
+.core img{width:52%}
+.r1 .spin{--rad:18cqw}.r2 .spin{--rad:32cqw}.r3 .spin{--rad:47cqw}
+
+/* work grid */
+.work{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.w{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+.w .im{aspect-ratio:16/10;overflow:hidden;background:#0c1311}
+.w .im img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.w:hover .im img{transform:scale(1.03)}
+.w .tx{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px}
+.w h3{font-size:1.6rem}
+.w p{color:var(--muted);font-size:15px;max-width:46ch}
+.w small{color:var(--accent);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.w1{grid-column:span 7}.w2{grid-column:span 5}.w3{grid-column:span 5}.w4{grid-column:span 7}
+.w.ph .im{aspect-ratio:auto;height:100%;display:grid;place-items:center;padding:28px 0 0}
+.w.ph{flex-direction:row;align-items:stretch}
+.w.ph .im img{width:auto;max-width:200px;height:auto;object-fit:contain;border-radius:22px 22px 0 0}
+.w.ph .tx{justify-content:center;flex:1}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.svc div{padding:34px 30px 38px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.svc div:nth-child(3n){border-right:0}.svc div:nth-last-child(-n+3){border-bottom:0}
+.svc h3{font-size:1.45rem;margin-bottom:10px}
+.svc p{color:var(--muted);font-size:15px}
+.svc span{display:block;color:var(--accent);font-family:var(--display);font-size:13px;margin-bottom:46px;font-weight:600}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.steps div{border-top:2px solid var(--accent);padding-top:20px}
+.steps h3{font-size:1.5rem;margin-bottom:8px}
+.steps p{color:var(--muted);font-size:15px}
+
+/* testimonials (Magic UI marquee pattern, MIT) */
+.tm{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tm-track{display:flex;gap:18px;width:max-content;animation:flow 50s linear infinite}
+.tm:hover .tm-track{animation-play-state:paused}
+.q{flex:0 0 360px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:18px}
+.q p{font-size:15px;line-height:1.55}
+.q footer{display:flex;gap:12px;align-items:center;margin-top:auto}
+.av{width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--bg);display:grid;place-items:center;font-weight:600;font-family:var(--display)}
+.q b{display:block;font-size:14px}.q small{color:var(--muted);font-size:13px}
+
+/* final cta + footer */
+.final{text-align:center;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:96px 24px}
+.final h2{font-size:clamp(2.2rem,1.2rem + 4.4vw,5rem);max-width:14ch;margin:0 auto 28px}
+.foot{padding:72px 0 40px;border-top:1px solid var(--line);margin-top:128px}
+.foot-g{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px}
+.foot img{height:34px;width:auto}
+.foot p{color:var(--muted);font-size:15px;margin-top:16px;max-width:30ch}
+.foot .fh{font-family:var(--display);font-size:14px;margin-bottom:14px;color:var(--text)}
+.foot li{list-style:none;margin-bottom:8px}.foot ul{padding:0;margin:0}
+.foot li a{color:var(--muted);font-size:15px}.foot li a:hover{color:var(--text)}
+.copy{margin-top:56px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:1024px){
+  .nav{display:none}
+  .orbit-grid{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr;gap:18px 0}.strip div:nth-child(odd){border-left:0}
+  .toggle,.vert{display:none}
+}
+@media (max-width:768px){
+  section{padding:80px 0}
+  .logo img.full{display:none}.logo .ico{display:block}
+  .head-r .btn-s{display:none}
+  .btn{height:48px}.burger{width:48px;height:48px}
+  .hero{padding-top:56px}
+  .card{flex-basis:78vw}.card.phone{flex-basis:44vw}
+  .work{display:flex;flex-direction:column}
+  .w.ph{flex-direction:column}.w.ph .im{height:auto}
+  .svc{grid-template-columns:1fr}.svc div{border-right:0!important;border-bottom:1px solid var(--line)!important}.svc div:last-child{border-bottom:0!important}
+  .steps{grid-template-columns:1fr 1fr}
+  .foot-g{grid-template-columns:1fr 1fr}.foot-g>div:first-child{grid-column:1/-1}
+  .q{flex-basis:80vw}
+}
+@media (max-width:520px){.strip{grid-template-columns:1fr}.strip div{border-left:0!important}.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.bar-track,.flow-track,.tm-track,.spin,.spin i b{animation:none!important}.flow,.tm{overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<div class="bar" aria-label="Announcement"><div class="bar-track" aria-hidden="false">
+  <span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i> <b>Software, web and automation, built for what's next.</b></span><span>Websites, custom software and AI automation under one roof</span><span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i> <b>Start a project and tell us what you need to build</b></span><span>Websites, custom software and AI automation under one roof</span>
+  <span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i> <b>Software, web and automation, built for what's next.</b></span><span>Websites, custom software and AI automation under one roof</span><span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i> <b>Start a project and tell us what you need to build</b></span><span>Websites, custom software and AI automation under one roof</span>
+</div></div>
+
+<header class="head"><div class="head-in">
+  <button class="burger" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M4 15h10"/></svg></button>
+  <a class="logo" href="#" aria-label="NexxBuild home"><img class="full" src="../assets/brand/nexxbuild-horizontal-compact-dark.svg" alt="nexxbuild"><img class="ico" src="../assets/brand/nexxbuild-icon-onink.svg" alt=""></a>
+  <nav class="nav" aria-label="Primary"><a href="#services">Services</a><a href="#work" aria-current="page">Work</a><a href="#stack">Stack</a><a href="#process">Process</a><a href="#about">About</a><a href="#insights">Insights</a></nav>
+  <div class="head-r"><a class="btn btn-s" href="#work">Our work</a><a class="btn btn-a" href="#contact"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Start a project</a></div>
+</div></header>
+
+<div class="toggle" aria-hidden="true"><span>&#9790;</span><span>&#9728;</span></div>
+<div class="vert" aria-hidden="true">Follow us &mdash; GH / LI / X</div>
+
+<main>
+<section class="hero" style="padding-bottom:0"><div class="wrap">
+  <span class="pill"><b>Software / Web / Automation</b> Built for What's Next</span>
+  <h1>We build what's next for your <em>business.</em></h1>
+  <p class="sub">Websites, custom software and intelligent automation designed to move your business forward.</p>
+  <div class="cta"><a class="btn btn-p" href="#contact"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Start a project</a><a class="btn btn-s" href="#work">Explore our work</a></div>
+</div>
+<div class="flow" style="margin-top:64px" aria-label="Selected work"><div class="flow-track">
+  <!-- set A -->
+  <figure class="card"><img src="../assets/afrimall/pg-d-home.png" alt="Afrimall homepage"><figcaption>Afrimall</figcaption></figure>
+  <figure class="card"><img src="../assets/cadence-storefront/desktop/01-home.png" alt="Cadence storefront homepage"><figcaption>Cadence Storefront</figcaption></figure>
+  <figure class="card phone"><img src="../assets/photonnic/01-calendar.png" alt="Photonnic calendar screen"><figcaption>Photonnic</figcaption></figure>
+  <figure class="card"><img src="../assets/qavero/desktop-home.png" alt="Qavero workspace"><figcaption>Qavero</figcaption></figure>
+  <!-- set B (loop) -->
+  <figure class="card" aria-hidden="true"><img src="../assets/afrimall/pg-d-home.png" alt=""><figcaption>Afrimall</figcaption></figure>
+  <figure class="card" aria-hidden="true"><img src="../assets/cadence-storefront/desktop/01-home.png" alt=""><figcaption>Cadence Storefront</figcaption></figure>
+  <figure class="card phone" aria-hidden="true"><img src="../assets/photonnic/01-calendar.png" alt=""><figcaption>Photonnic</figcaption></figure>
+  <figure class="card" aria-hidden="true"><img src="../assets/qavero/desktop-home.png" alt=""><figcaption>Qavero</figcaption></figure>
+</div></div>
+<p class="flow-note">Real products we have designed and built. <a href="#work">See all work</a></p>
+<div class="wrap"><div class="strip">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>Websites and e-commerce</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></svg>Custom software and web apps</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Mobile applications</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 12h4l4-5M12 12l4 5"/></svg>AI and business automation</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 7H6a3 3 0 000 6h3M15 11h3a3 3 0 010 6h-3M8 12h8"/></svg>API and systems integration</div>
+</div></div>
+</section>
+
+<section id="stack" class="orbit-sec" style="margin-top:96px"><div class="wrap orbit-grid">
+  <div class="orbit-copy">
+    <h2>The stack we ship with.</h2>
+    <p>We pick the tools that fit the problem. These are the technologies our recent products are built on, from storefronts to automation platforms.</p>
+    <div class="chips"><span>Next.js</span><span>React</span><span>Laravel</span><span>Node.js</span><span>TypeScript</span><span>MySQL</span><span>AI with Claude</span></div>
+  </div>
+  <div class="orbit" role="img" aria-label="Technologies NexxBuild uses, orbiting the NexxBuild mark">
+    <div class="ring r3"><div class="spin" style="--d:70s;--dir:reverse">
+      <i style="--a:0deg"><b><img src="../assets/tech/javascript.svg" alt=""></b></i>
+      <i style="--a:60deg"><b><img src="../assets/tech/css.svg" alt=""></b></i>
+      <i style="--a:120deg"><b><img src="../assets/tech/framer.svg" alt=""></b></i>
+      <i style="--a:180deg"><b><img src="../assets/tech/claude.svg" alt=""></b></i>
+      <i style="--a:240deg"><b><img src="../assets/tech/wordpress.svg" alt=""></b></i>
+      <i style="--a:300deg"><b><img src="../assets/tech/figma.svg" alt=""></b></i>
+    </div></div>
+    <div class="ring r2"><div class="spin" style="--d:50s">
+      <i style="--a:0deg"><b><img src="../assets/tech/nodedotjs.svg" alt=""></b></i>
+      <i style="--a:72deg"><b><img src="../assets/tech/laravel.svg" alt=""></b></i>
+      <i style="--a:144deg"><b><img src="../assets/tech/php.svg" alt=""></b></i>
+      <i style="--a:216deg"><b><img src="../assets/tech/mysql.svg" alt=""></b></i>
+      <i style="--a:288deg"><b><img src="../assets/tech/html5.svg" alt=""></b></i>
+    </div></div>
+    <div class="ring r1"><div class="spin" style="--d:34s;--dir:reverse">
+      <i style="--a:0deg"><b><img src="../assets/tech/react.svg" alt=""></b></i>
+      <i style="--a:90deg"><b><img src="../assets/tech/nextdotjs.svg" alt=""></b></i>
+      <i style="--a:180deg"><b><img src="../assets/tech/typescript.svg" alt=""></b></i>
+      <i style="--a:270deg"><b><img src="../assets/tech/tailwindcss.svg" alt=""></b></i>
+    </div></div>
+    <div class="core"><img src="../assets/brand/nexxbuild-icon-onink.svg" alt=""></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2 class="sec-h">Selected work</h2>
+  <p class="sec-p">Products we built end to end. Each one shipped to real users.</p>
+  <div class="work">
+    <article class="w w1"><div class="im"><img src="../assets/afrimall/pg-d-home.png" alt="Afrimall homepage"></div><div class="tx"><small>Website, CMS, quote engine</small><h3>Afrimall</h3><p>Public site, CMS admin, quote and supplier engine and a client portal for an African agricultural export group.</p></div></article>
+    <article class="w w2 ph"><div class="im"><img src="../assets/photonnic/02-detail.png" alt="Photonnic photo detail screen"></div><div class="tx"><small>Mobile app</small><h3>Photonnic</h3><p>A private, local-first photo diary. One photo a day, kept on your phone.</p></div></article>
+    <article class="w w3"><div class="im"><img src="../assets/qavero/desktop-canvas.png" alt="Qavero workflow canvas"></div><div class="tx"><small>SaaS, automation</small><h3>Qavero</h3><p>A workflow automation platform with a visual canvas, built on Laravel and React.</p></div></article>
+    <article class="w w4"><div class="im"><img src="../assets/cadence-storefront/desktop/02-shop.png" alt="Cadence storefront shop page"></div><div class="tx"><small>E-commerce</small><h3>Cadence Storefront</h3><p>A storefront with pre-orders, quick view, product comparison and image search.</p></div></article>
+  </div>
+</div></section>
+
+<section id="services" style="padding-top:0"><div class="wrap">
+  <h2 class="sec-h">One partner. Six capabilities.</h2>
+  <p class="sec-p">From a first website to the software and automation that runs the business behind it.</p>
+  <div class="svc">
+    <div><span>01</span><h3>Website design and development</h3><p>Business sites and landing pages that load fast and explain what you do.</p></div>
+    <div><span>02</span><h3>E-commerce and marketplaces</h3><p>Storefronts, payments and order flows built around how you sell.</p></div>
+    <div><span>03</span><h3>Custom software and web apps</h3><p>Portals, dashboards and internal systems tailored to your operations.</p></div>
+    <div><span>04</span><h3>Mobile applications</h3><p>Phone-first products, from companion apps to standalone tools.</p></div>
+    <div><span>05</span><h3>AI and business automation</h3><p>Workflows that remove repeated manual work, with AI where it helps.</p></div>
+    <div><span>06</span><h3>API and systems integration</h3><p>Payments, CRMs and third-party services connected and kept in sync.</p></div>
+  </div>
+</div></section>
+
+<section id="process" style="padding-top:0"><div class="wrap">
+  <h2 class="sec-h">How we work</h2>
+  <p class="sec-p">A short path from idea to a product in use.</p>
+  <div class="steps">
+    <div><h3>Discover</h3><p>We learn the problem, the users and the constraints before proposing anything.</p></div>
+    <div><h3>Design</h3><p>Flows and interfaces you can react to before a line of production code.</p></div>
+    <div><h3>Build</h3><p>Working software in stages, with integrations and tests along the way.</p></div>
+    <div><h3>Launch</h3><p>Deployment, handover and a plan for what comes next.</p></div>
+  </div>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap">
+  <h2 class="sec-h">What clients say</h2>
+  <p class="sec-p">Feedback from people we have built for.</p>
+</div>
+<div class="tm"><div class="tm-track">
+  <!-- placeholder: two real reviews from the KMD record, repeated only to fill the loop. Needs owner approval before publishing. -->
+  <figure class="q"><p>"Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality."</p><footer><span class="av">K</span><div><b>Kenneth Kwabena Ntinor</b><small>Afrimall Group</small></div></footer></figure>
+  <figure class="q"><p>"Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed."</p><footer><span class="av">E</span><div><b>Esther Mirekua</b><small>Client</small></div></footer></figure>
+  <figure class="q"><p>"Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality."</p><footer><span class="av">K</span><div><b>Kenneth Kwabena Ntinor</b><small>Afrimall Group</small></div></footer></figure>
+  <figure class="q"><p>"Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed."</p><footer><span class="av">E</span><div><b>Esther Mirekua</b><small>Client</small></div></footer></figure>
+  <figure class="q"><p>"Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality."</p><footer><span class="av">K</span><div><b>Kenneth Kwabena Ntinor</b><small>Afrimall Group</small></div></footer></figure>
+  <figure class="q"><p>"Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed."</p><footer><span class="av">E</span><div><b>Esther Mirekua</b><small>Client</small></div></footer></figure>
+  <figure class="q"><p>"Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality."</p><footer><span class="av">K</span><div><b>Kenneth Kwabena Ntinor</b><small>Afrimall Group</small></div></footer></figure>
+  <figure class="q"><p>"Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed."</p><footer><span class="av">E</span><div><b>Esther Mirekua</b><small>Client</small></div></footer></figure>
+</div></div>
+</section>
+
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="final">
+  <h2>Let's build something meaningful.</h2>
+  <div class="cta" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-a" href="#"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Tell us about your project</a><a class="btn btn-s" href="#work">Explore our work</a></div>
+</div></div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="foot-g">
+    <div><img src="../assets/brand/nexxbuild-horizontal-compact-dark.svg" alt="nexxbuild"><p>Built for What's Next. Software, web and automation.</p></div>
+    <div><p class="fh">Services</p><ul><li><a href="#">Websites</a></li><li><a href="#">E-commerce</a></li><li><a href="#">Custom software</a></li><li><a href="#">AI automation</a></li></ul></div>
+    <div><p class="fh">Company</p><ul><li><a href="#">Work</a></li><li><a href="#">Process</a></li><li><a href="#">About</a></li><li><a href="#">Insights</a></li></ul></div>
+    <div><p class="fh">Contact</p><ul><li><a href="#">Start a project</a></li><li><a href="#">hello@ (to confirm)</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+  </div>
+  <div class="copy"><span>&copy; NexxBuild. All rights reserved.</span><span>Concept A, M1 design exploration</span></div>
+</div></footer>
+</body>
+</html>
