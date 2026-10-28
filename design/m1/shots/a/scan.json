@@ -10,10 +10,10 @@
       "10 small letter-spaced uppercase labels. An eyebrow over every section stops meaning anything.",
       "6 numbered uppercase labels (\"01 —\"). Numbered mono eyebrows are the anti-slop house style; see slop.md \"The overcorrection\".",
       "Marketing cliché: \"seamless\". Is there a more specific way to say it?",
-      "5 frosted-glass (backdrop-filter) surfaces. Glass on everything is 2021 Dribbble.",
+      "7 frosted-glass (backdrop-filter) surfaces. Glass on everything is 2021 Dribbble.",
       "Icon + heading + paragraph card grid: 4 cards \"Afrimall…\"; 6 cards \"Website design and dev…\". The most generated section on the web. Could it be a list, a table, a demo, or one strong example?",
       "12 icons sitting in tinted rounded squares. When every item has one, none of them mean anything.",
-      "25 <img> without width/height or aspect-ratio. They shift the layout as they load (CLS)."
+      "27 <img> without width/height or aspect-ratio. They shift the layout as they load (CLS)."
     ],
     "facts": {
       "fonts": {
@@ -38,7 +38,7 @@
         12,
         11.5
       ],
-      "body": 15.6,
+      "body": 15.5,
       "hues": [
         60,
         180,
@@ -46,7 +46,7 @@
         0,
         270
       ],
-      "boxes": 25,
+      "boxes": 27,
       "cardGrids": 2,
       "defaultIcons": 7
     }
@@ -61,10 +61,10 @@
       "10 small letter-spaced uppercase labels. An eyebrow over every section stops meaning anything.",
       "6 numbered uppercase labels (\"01 —\"). Numbered mono eyebrows are the anti-slop house style; see slop.md \"The overcorrection\".",
       "Marketing cliché: \"seamless\". Is there a more specific way to say it?",
-      "6 frosted-glass (backdrop-filter) surfaces. Glass on everything is 2021 Dribbble.",
-      "Boxes nested inside boxes x6. Group with space and alignment before containers.",
+      "8 frosted-glass (backdrop-filter) surfaces. Glass on everything is 2021 Dribbble.",
+      "Boxes nested inside boxes x8. Group with space and alignment before containers.",
       "12 icons sitting in tinted rounded squares. When every item has one, none of them mean anything.",
-      "25 <img> without width/height or aspect-ratio. They shift the layout as they load (CLS)."
+      "27 <img> without width/height or aspect-ratio. They shift the layout as they load (CLS)."
     ],
     "facts": {
       "fonts": {
@@ -88,7 +88,7 @@
         13,
         12
       ],
-      "body": 15.8,
+      "body": 15.7,
       "hues": [
         60,
         180,
@@ -96,11 +96,11 @@
         0,
         270
       ],
-      "boxes": 31,
+      "boxes": 33,
       "cardGrids": 0,
       "centeredHero": true,
       "defaultIcons": 7,
-      "focusStops": 39
+      "focusStops": 42
     }
   }
 ]
