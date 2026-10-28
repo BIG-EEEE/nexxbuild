@@ -5,14 +5,15 @@
       "5 saturated hue families (60°, 180°, 210°, 0°, 270°). One accent with one job, plus semantic colour where state needs it."
     ],
     "warns": [
-      "16 distinct text sizes. A scale has 6 to 9 steps: 80, 40.26, 36.36, 32.46, 32, 28.8, 27.2, 25.6, 18, 16.8, 16.37, 16, 15, 14, 13, 12",
+      "17 distinct text sizes. A scale has 6 to 9 steps: 80, 40.26, 36.36, 32.46, 32, 28.8, 27.2, 25.6, 18, 16.8, 16.37, 16, 15, 14, 13, 12, 11.5",
+      "6 text elements at 11px: 11.5px \"Stripe\"; 11.5px \"Shopify\"; 11.5px \"WordPress\"",
       "10 small letter-spaced uppercase labels. An eyebrow over every section stops meaning anything.",
       "6 numbered uppercase labels (\"01 —\"). Numbered mono eyebrows are the anti-slop house style; see slop.md \"The overcorrection\".",
       "Marketing cliché: \"seamless\". Is there a more specific way to say it?",
       "5 frosted-glass (backdrop-filter) surfaces. Glass on everything is 2021 Dribbble.",
       "Icon + heading + paragraph card grid: 4 cards \"Afrimall…\"; 6 cards \"Website design and dev…\". The most generated section on the web. Could it be a list, a table, a demo, or one strong example?",
       "12 icons sitting in tinted rounded squares. When every item has one, none of them mean anything.",
-      "26 <img> without width/height or aspect-ratio. They shift the layout as they load (CLS)."
+      "25 <img> without width/height or aspect-ratio. They shift the layout as they load (CLS)."
     ],
     "facts": {
       "fonts": {
@@ -34,9 +35,10 @@
         15,
         14,
         13,
-        12
+        12,
+        11.5
       ],
-      "body": 15.7,
+      "body": 15.6,
       "hues": [
         60,
         180,
@@ -44,7 +46,7 @@
         0,
         270
       ],
-      "boxes": 24,
+      "boxes": 25,
       "cardGrids": 2,
       "defaultIcons": 7
     }

@@ -34,7 +34,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.028em;line-
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* header (Ohio: round menu button, logo, centre pill nav, actions) */
-.head{position:sticky;top:12px;z-index:20;margin-top:12px}
+.head{position:sticky;top:12px;z-index:60;margin-top:12px}
 .head-in{width:min(96vw,1480px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .burger{width:54px;height:54px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;color:var(--text)}
 
@@ -181,8 +181,9 @@ section{padding:128px 0}
 .flow-viz .cn{height:22px;width:2px;margin-left:30px;background:#111A18;opacity:.35;position:relative}
 .flow-viz .cn::after{content:"";position:absolute;left:-3px;width:8px;height:8px;border-radius:50%;background:#111A18;animation:drop 2.2s ease-in-out infinite}
 @keyframes drop{0%{top:-4px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:18px;opacity:0}}
-.logos-viz{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;padding-bottom:28px}
-.logos-viz span{background:#fff;border-radius:16px;aspect-ratio:1.5;display:grid;place-items:center;color:#111A18;font-size:13px;font-weight:600;gap:6px;align-content:center}
+.bc .md{min-width:0}
+.logos-viz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;min-width:0;padding-bottom:28px}
+.logos-viz span{min-width:0;padding:0 4px;white-space:nowrap;overflow:hidden;background:#fff;border-radius:16px;aspect-ratio:1.5;display:grid;place-items:center;color:#111A18;font-size:13px;font-weight:600;gap:6px;align-content:center}
 .bc .md .logos-viz img{width:34px;height:34px;aspect-ratio:1;border-radius:0;object-fit:contain}
 
 /* process stepper (EasyUI Stepper pattern, KMD workflow content) */
@@ -206,11 +207,11 @@ section{padding:128px 0}
 
 /* testimonial wall (Magic UI "wall of love" pattern, MIT: staggered columns, avatar + name + check, meta line, icon top-right, optional image, fade + show more) */
 .wall-wrap{position:relative;width:var(--wrap);margin-inline:auto}
-.wall{columns:2 360px;column-gap:18px}
+.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
 .wall.open{max-height:2400px}
 .wall-fade{display:none;position:absolute;inset:auto 0 60px 0;height:160px;pointer-events:none;background:linear-gradient(to top,var(--bg),transparent)}
 .wall.open + .wall-fade{display:none;opacity:0}
-.wq{break-inside:avoid;margin:0 0 18px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.wq{break-inside:avoid;margin:0;height:100%;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
 .wq header{display:flex;gap:12px;align-items:center}
 .wq .av{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:var(--primary);color:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:18px}
 .wq .who{min-width:0;flex:1}
@@ -235,7 +236,7 @@ section{padding:128px 0}
 /* header: scrollspy + scrolled state */
 .nav a[aria-current]{color:var(--text);background:color-mix(in srgb,var(--text) 10%,transparent)}
 .head-in{transition:transform .4s cubic-bezier(.16,1,.3,1)}
-.head.hide .head-in{transform:translateY(-140%)}
+
 section[id]{scroll-margin-top:100px}
 /* full-screen menu */
 .menu{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--bg) 98%,transparent);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s;overflow-y:auto}
@@ -266,6 +267,12 @@ body.lock{overflow:hidden}
 .btn .ic svg{transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .btn:hover .ic svg{transform:translate(2px,-2px)}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.w:hover,.bc:hover,.wq:hover,.btn:hover{transform:none}.menu,.menu nav a,.menu-foot,.head-in{transition:none}}
+/* back to top */
+.totop{position:fixed;right:18px;bottom:18px;z-index:55;width:52px;height:52px;border-radius:50%;border:0;background:var(--text);color:var(--bg);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .3s ease,transform .4s cubic-bezier(.16,1,.3,1)}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{transform:translateY(-3px)}
+.totop svg{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
 /* final cta + footer */
 .final{text-align:center;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:96px 24px}
 .final h2{font-size:clamp(2.2rem,1.2rem + 4.4vw,5rem);max-width:14ch;margin:0 auto 28px}
@@ -313,6 +320,7 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
   .btn.btn-a .ic{width:34px;height:34px}
 }
 @media (max-width:768px){
+  .wall{grid-template-columns:minmax(0,1fr)}
   .stp li button{width:44px;height:44px}
   .stp li::before{top:21px;left:calc(-50% + 26px);right:calc(50% + 26px)}
   .foot li{margin-bottom:0}
@@ -322,11 +330,18 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
 }
 @media (max-width:1024px){
   .head{top:0;margin-top:0;padding:10px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-  .head.hide .head-in{transform:translateY(-120%)}
-  .head.hide{transform:translateY(-110%)}
   .head{transition:transform .4s cubic-bezier(.16,1,.3,1)}
   .logo{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
   section[id]{scroll-margin-top:84px}
+}
+@media (max-width:480px){
+  .bc .tx{padding:24px 22px 0}
+  .bc .md{padding:20px 22px 0}
+  .logos-viz{gap:10px;padding-bottom:22px}
+  .logos-viz span{font-size:11.5px;border-radius:14px;aspect-ratio:1.15;gap:8px}
+  .logos-viz img{width:28px!important;height:28px!important}
+  .flow-viz{padding-bottom:22px}
+  .fn{font-size:13px;padding:11px 13px}
 }
 </style>
 </head>
@@ -439,7 +454,7 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
   <h2 class="sec-h">What clients say</h2>
   <p class="sec-p">Feedback from people we have built for.</p>
 </div>
-<div class="wall-wrap"><div class="wall" id="wall"><figure class="wq"><header><span class="av">K</span><div class="who"><b>Kenneth Kwabena Ntinor<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Afrimall Group, Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="5 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality, and Kwesi Moore nailed it. He was patient with revision requests, offered great advice on user experience and site navigation, and made sure everything was fully optimized for mobile and SEO. The end result is a website we are proud to show client and industry partners. Outstanding work!&rdquo;</p><img decoding="async" src="../assets/opt/afrimall-home.webp" alt=""></figure><figure class="wq"><header><span class="av">E</span><div class="who"><b>Esther Mirekua<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="4 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--line)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed.&rdquo;</p></figure></div><a class="wall-more" style="display:block;text-align:center;border:0;background:none;color:var(--muted);height:auto;margin-top:6px" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener">Reviews from the Google Business profile</a></div>
+<div class="wall-wrap"><div class="wall" id="wall"><figure class="wq"><header><span class="av">K</span><div class="who"><b>Kenneth Kwabena Ntinor<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Afrimall Group, Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="5 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality.&rdquo;</p><img decoding="async" src="../assets/opt/afrimall-home.webp" alt=""></figure><figure class="wq"><header><span class="av">E</span><div class="who"><b>Esther Mirekua<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="4 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--line)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed.&rdquo;</p></figure></div><a class="wall-more" style="display:block;text-align:center;border:0;background:none;color:var(--muted);height:auto;margin-top:6px" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener">Reviews from the Google Business profile</a></div>
 </section>
 
 <section id="contact" style="padding-top:0"><div class="wrap"><div class="final">
@@ -448,6 +463,7 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
 </div></div></section>
 </main>
 
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <footer class="foot"><div class="wrap">
   <div class="foot-g">
     <div><img class="d" src="../assets/brand/nexxbuild-horizontal-compact-dark.svg" alt="nexxbuild"><img class="l" src="../assets/brand/nexxbuild-horizontal-compact-light.svg" alt="nexxbuild"><p>Built for What's Next. Software, web and automation.</p></div>
@@ -551,9 +567,6 @@ show(0);auto();})();
  var links=[].slice.call(document.querySelectorAll('.nav a')),map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current')});var a=map[e.target.id];if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-35% 0px -60% 0px'});
  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el)});
- /* header hides on scroll down, returns on scroll up */
- var head=document.querySelector('.head'),y0=scrollY,tick=false;
- addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){var y=scrollY;if(!m.classList.contains('open')){if(y>y0+6&&y>200)head.classList.add('hide');else if(y<y0-6||y<80)head.classList.remove('hide')}y0=y;tick=false})},{passive:true});
 })();
 </script>
 <script>
@@ -562,6 +575,12 @@ function set(){var w=t.scrollWidth/2;if(w>0)t.style.setProperty('--dur',Math.rou
 set();addEventListener('load',set);addEventListener('resize',set);
 var bar=document.querySelector('.bar-track');if(bar){var bw=bar.scrollWidth/2;if(bw>0)bar.style.animationDuration=Math.round(bw/45)+'s'}
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('totop');if(!b)return;var tick=false;
+function upd(){b.classList.toggle('show',scrollY>600);tick=false}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+b.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});})();
 </script>
 </body>
 </html>
