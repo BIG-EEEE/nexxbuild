@@ -5,6 +5,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NexxBuild | Homepage concept A</title>
+<link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
 <meta name="color-scheme" content="dark light">
 <style>
 @font-face{font-family:'Bricolage Grotesque';src:url('../fonts-open/BricolageGrotesque-Variable.ttf') format('truetype');font-weight:200 800;font-stretch:75% 100%;font-display:swap}
@@ -71,10 +72,13 @@ html[data-theme="dark"] .logo .full.d,html[data-theme="light"] .logo .full.l{dis
 .hero .tag{font-family:var(--expr);font-size:26px;color:var(--text);margin-top:34px;opacity:.9}
 
 /* coverflow of real projects (Ohio: demo slider) */
-.flow{overflow:hidden;padding:12px 0 24px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.flow-track{display:flex;gap:24px;width:max-content;animation:flow 70s linear infinite;padding-left:24px}
+.flow{position:relative;overflow:hidden;padding:12px 0 24px}
+.flow::before,.flow::after{content:"";position:absolute;top:0;bottom:0;width:7%;z-index:2;pointer-events:none}
+.flow::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.flow::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.flow-track{display:flex;gap:24px;width:max-content;animation:flow var(--dur,120s) linear infinite;padding-left:24px;will-change:transform;backface-visibility:hidden;transform:translateZ(0)}
 .flow:hover .flow-track{animation-play-state:paused}
-@keyframes flow{to{transform:translateX(-50%)}}
+@keyframes flow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .card{flex:0 0 clamp(300px,42vw,720px);aspect-ratio:16/10;border-radius:var(--r-lg);overflow:hidden;position:relative;background:var(--surface);border:1px solid var(--line)}
 .card img{width:100%;height:100%;object-fit:cover;object-position:top}
 .card.phone{flex-basis:clamp(180px,17vw,300px);aspect-ratio:auto;background:var(--surface)}
@@ -308,6 +312,14 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
   .btn.btn-a{padding:0 16px 0 6px;gap:8px}
   .btn.btn-a .ic{width:34px;height:34px}
 }
+@media (max-width:768px){
+  .stp li button{width:44px;height:44px}
+  .stp li::before{top:21px;left:calc(-50% + 26px);right:calc(50% + 26px)}
+  .foot li{margin-bottom:0}
+  .foot li a{display:flex;align-items:center;min-height:44px}
+  .flow-note a,.wall-more{display:inline-flex;align-items:center;min-height:44px}
+  .strip div{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -353,15 +365,15 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
 </div>
 <div class="flow" style="margin-top:64px" aria-label="Selected work"><div class="flow-track">
   <!-- set A -->
-  <figure class="card"><img src="../assets/afrimall/pg-d-home.png" alt="Afrimall homepage"><figcaption>Afrimall</figcaption></figure>
-  <figure class="card"><img src="../assets/cadence-storefront/desktop/01-home.png" alt="Cadence storefront homepage"><figcaption>Cadence Storefront</figcaption></figure>
-  <figure class="card phone"><img src="../assets/photonnic/01-calendar.png" alt="Photonnic calendar screen"><figcaption>Photonnic</figcaption></figure>
-  <figure class="card"><img src="../assets/qavero/desktop-home.png" alt="Qavero workspace"><figcaption>Qavero</figcaption></figure>
+  <figure class="card"><img decoding="async" src="../assets/opt/afrimall-home.webp" alt="Afrimall homepage"><figcaption>Afrimall</figcaption></figure>
+  <figure class="card"><img decoding="async" src="../assets/opt/cadence-home.webp" alt="Cadence storefront homepage"><figcaption>Cadence Storefront</figcaption></figure>
+  <figure class="card phone"><img decoding="async" src="../assets/opt/photonnic-calendar.webp" alt="Photonnic calendar screen"><figcaption>Photonnic</figcaption></figure>
+  <figure class="card"><img decoding="async" src="../assets/opt/qavero-home.webp" alt="Qavero workspace"><figcaption>Qavero</figcaption></figure>
   <!-- set B (loop) -->
-  <figure class="card" aria-hidden="true"><img src="../assets/afrimall/pg-d-home.png" alt=""><figcaption>Afrimall</figcaption></figure>
-  <figure class="card" aria-hidden="true"><img src="../assets/cadence-storefront/desktop/01-home.png" alt=""><figcaption>Cadence Storefront</figcaption></figure>
-  <figure class="card phone" aria-hidden="true"><img src="../assets/photonnic/01-calendar.png" alt=""><figcaption>Photonnic</figcaption></figure>
-  <figure class="card" aria-hidden="true"><img src="../assets/qavero/desktop-home.png" alt=""><figcaption>Qavero</figcaption></figure>
+  <figure class="card" aria-hidden="true"><img decoding="async" src="../assets/opt/afrimall-home.webp" alt=""><figcaption>Afrimall</figcaption></figure>
+  <figure class="card" aria-hidden="true"><img decoding="async" src="../assets/opt/cadence-home.webp" alt=""><figcaption>Cadence Storefront</figcaption></figure>
+  <figure class="card phone" aria-hidden="true"><img decoding="async" src="../assets/opt/photonnic-calendar.webp" alt=""><figcaption>Photonnic</figcaption></figure>
+  <figure class="card" aria-hidden="true"><img decoding="async" src="../assets/opt/qavero-home.webp" alt=""><figcaption>Qavero</figcaption></figure>
 </div></div>
 <p class="flow-note">Real products we have designed and built. <a href="#work">See all work</a></p>
 <div class="wrap"><div class="strip">
@@ -386,10 +398,10 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
   <h2 class="sec-h">Selected work</h2>
   <p class="sec-p">Products we built end to end. Each one shipped to real users.</p>
   <div class="work">
-    <article class="w w1"><div class="im"><img src="../assets/afrimall/pg-d-home.png" alt="Afrimall homepage"></div><div class="tx"><small>Website, CMS, quote engine</small><h3>Afrimall</h3><p>Public site, CMS admin, quote and supplier engine and a client portal for an African agricultural export group.</p></div></article>
-    <article class="w w2 ph"><div class="im"><img src="../assets/photonnic/02-detail.png" alt="Photonnic photo detail screen"></div><div class="tx"><small>Mobile app</small><h3>Photonnic</h3><p>A private, local-first photo diary. One photo a day, kept on your phone.</p></div></article>
-    <article class="w w3"><div class="im"><img src="../assets/qavero/desktop-canvas.png" alt="Qavero workflow canvas"></div><div class="tx"><small>SaaS, automation</small><h3>Qavero</h3><p>A workflow automation platform with a visual canvas, built on Laravel and React.</p></div></article>
-    <article class="w w4"><div class="im"><img src="../assets/cadence-storefront/desktop/02-shop.png" alt="Cadence storefront shop page"></div><div class="tx"><small>E-commerce</small><h3>Cadence Storefront</h3><p>A storefront with pre-orders, quick view, product comparison and image search.</p></div></article>
+    <article class="w w1"><div class="im"><img decoding="async" src="../assets/opt/afrimall-home.webp" alt="Afrimall homepage"></div><div class="tx"><small>Website, CMS, quote engine</small><h3>Afrimall</h3><p>Public site, CMS admin, quote and supplier engine and a client portal for an African agricultural export group.</p></div></article>
+    <article class="w w2 ph"><div class="im"><img decoding="async" src="../assets/opt/photonnic-detail.webp" alt="Photonnic photo detail screen"></div><div class="tx"><small>Mobile app</small><h3>Photonnic</h3><p>A private, local-first photo diary. One photo a day, kept on your phone.</p></div></article>
+    <article class="w w3"><div class="im"><img decoding="async" src="../assets/opt/qavero-canvas.webp" alt="Qavero workflow canvas"></div><div class="tx"><small>SaaS, automation</small><h3>Qavero</h3><p>A workflow automation platform with a visual canvas, built on Laravel and React.</p></div></article>
+    <article class="w w4"><div class="im"><img decoding="async" src="../assets/opt/cadence-shop.webp" alt="Cadence storefront shop page"></div><div class="tx"><small>E-commerce</small><h3>Cadence Storefront</h3><p>A storefront with pre-orders, quick view, product comparison and image search.</p></div></article>
   </div>
 </div></section>
 
@@ -397,10 +409,10 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
   <h2 class="sec-h">One partner. Six capabilities.</h2>
   <p class="sec-p">From a first website to the software and automation that runs the business behind it.</p>
   <div class="bento">
-    <article class="bc sm"><div class="tx"><small>01 Websites</small><h3>Website design and development</h3><p>Business sites and landing pages that load fast and explain what you do.</p></div><div class="md"><img src="../assets/afrimall/pg-d-home.png" alt="Afrimall website"></div></article>
-    <article class="bc lg"><div class="tx"><small>02 E-commerce</small><h3>Stores and marketplaces</h3><p>Storefronts, payments and order flows built around how you sell.</p></div><div class="md"><img src="../assets/cadence-storefront/desktop/02-shop.png" alt="Cadence storefront shop page"></div></article>
-    <article class="bc lg"><div class="tx"><small>03 Software</small><h3>Custom software and web apps</h3><p>Portals, dashboards and internal systems tailored to your operations.</p></div><div class="md"><img src="../assets/qavero/desktop-canvas.png" alt="Qavero workflow canvas"></div></article>
-    <article class="bc sm phone"><div class="tx"><small>04 Mobile</small><h3>Mobile applications</h3><p>Phone-first products, from companion apps to standalone tools.</p></div><div class="md"><img src="../assets/photonnic/01-calendar.png" alt="Photonnic app"></div></article>
+    <article class="bc sm"><div class="tx"><small>01 Websites</small><h3>Website design and development</h3><p>Business sites and landing pages that load fast and explain what you do.</p></div><div class="md"><img decoding="async" src="../assets/opt/afrimall-home.webp" alt="Afrimall website"></div></article>
+    <article class="bc lg"><div class="tx"><small>02 E-commerce</small><h3>Stores and marketplaces</h3><p>Storefronts, payments and order flows built around how you sell.</p></div><div class="md"><img decoding="async" src="../assets/opt/cadence-shop.webp" alt="Cadence storefront shop page"></div></article>
+    <article class="bc lg"><div class="tx"><small>03 Software</small><h3>Custom software and web apps</h3><p>Portals, dashboards and internal systems tailored to your operations.</p></div><div class="md"><img decoding="async" src="../assets/opt/qavero-canvas.webp" alt="Qavero workflow canvas"></div></article>
+    <article class="bc sm phone"><div class="tx"><small>04 Mobile</small><h3>Mobile applications</h3><p>Phone-first products, from companion apps to standalone tools.</p></div><div class="md"><img decoding="async" src="../assets/opt/photonnic-calendar.webp" alt="Photonnic app"></div></article>
     <article class="bc sm lime"><div class="tx"><small>05 Automation</small><h3>AI and business automation</h3><p>Workflows that remove repeated manual work, with AI where it helps.</p></div><div class="md"><div class="flow-viz" aria-hidden="true"><div class="fn"><i>1</i>A new order comes in<em>When</em></div><div class="cn"></div><div class="fn"><i>2</i>Tell the team<em>Then</em></div></div></div></article>
     <article class="bc lg"><div class="tx"><small>06 Integration</small><h3>API and systems integration</h3><p>Payments, stores and third-party services connected and kept in sync.</p></div><div class="md"><div class="logos-viz"><span><img src="../assets/logos/stripe.svg" alt="">Stripe</span><span><img src="../assets/logos/shopify.svg" alt="">Shopify</span><span><img src="../assets/logos/wordpress.svg" alt="">WordPress</span><span><img src="../assets/logos/laravel.svg" alt="">Laravel</span><span><img src="../assets/logos/nodejs.svg" alt="">Node.js</span><span><img src="../assets/logos/php.svg" alt="">PHP</span></div></div></article>
   </div>
@@ -419,7 +431,7 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
   <h2 class="sec-h">What clients say</h2>
   <p class="sec-p">Feedback from people we have built for.</p>
 </div>
-<div class="wall-wrap"><div class="wall" id="wall"><figure class="wq"><header><span class="av">K</span><div class="who"><b>Kenneth Kwabena Ntinor<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Afrimall Group, Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="5 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality, and Kwesi Moore nailed it. He was patient with revision requests, offered great advice on user experience and site navigation, and made sure everything was fully optimized for mobile and SEO. The end result is a website we are proud to show client and industry partners. Outstanding work!&rdquo;</p><img src="../assets/afrimall/pg-d-home.png" alt=""></figure><figure class="wq"><header><span class="av">E</span><div class="who"><b>Esther Mirekua<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="4 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--line)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed.&rdquo;</p></figure></div><a class="wall-more" style="display:block;text-align:center;border:0;background:none;color:var(--muted);height:auto;margin-top:6px" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener">Reviews from the Google Business profile</a></div>
+<div class="wall-wrap"><div class="wall" id="wall"><figure class="wq"><header><span class="av">K</span><div class="who"><b>Kenneth Kwabena Ntinor<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Afrimall Group, Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="5 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality, and Kwesi Moore nailed it. He was patient with revision requests, offered great advice on user experience and site navigation, and made sure everything was fully optimized for mobile and SEO. The end result is a website we are proud to show client and industry partners. Outstanding work!&rdquo;</p><img decoding="async" src="../assets/opt/afrimall-home.webp" alt=""></figure><figure class="wq"><header><span class="av">E</span><div class="who"><b>Esther Mirekua<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="4 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--line)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed.&rdquo;</p></figure></div><a class="wall-more" style="display:block;text-align:center;border:0;background:none;color:var(--muted);height:auto;margin-top:6px" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener">Reviews from the Google Business profile</a></div>
 </section>
 
 <section id="contact" style="padding-top:0"><div class="wrap"><div class="final">
@@ -534,6 +546,13 @@ show(0);auto();})();
  /* header hides on scroll down, returns on scroll up */
  var head=document.querySelector('.head'),y0=scrollY,tick=false;
  addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){var y=scrollY;if(!m.classList.contains('open')){if(y>y0+6&&y>200)head.classList.add('hide');else if(y<y0-6||y<80)head.classList.remove('hide')}y0=y;tick=false})},{passive:true});
+})();
+</script>
+<script>
+(function(){var t=document.querySelector('.flow-track');if(!t)return;
+function set(){var w=t.scrollWidth/2;if(w>0)t.style.setProperty('--dur',Math.round(w/26)+'s')}
+set();addEventListener('load',set);addEventListener('resize',set);
+var bar=document.querySelector('.bar-track');if(bar){var bw=bar.scrollWidth/2;if(bw>0)bar.style.animationDuration=Math.round(bw/45)+'s'}
 })();
 </script>
 </body>
