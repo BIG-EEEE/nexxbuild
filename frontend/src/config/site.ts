@@ -4,7 +4,7 @@ export const site = {
   tagline: "Built for What's Next.",
   descriptor: "Software / Web / Automation",
   description:
-    "NexxBuild designs and builds websites, e-commerce, custom software, mobile apps and business automation.",
+    "NexxBuild designs and builds websites, WordPress and e-commerce, custom software, mobile apps and business automation.",
   locale: "en",
   /** Production target, pending decision D-03. Never hard-code this elsewhere: use SITE_URL. */
   productionDomain: "nexxbuild.org",
