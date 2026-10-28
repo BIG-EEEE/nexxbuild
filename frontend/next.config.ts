@@ -28,7 +28,14 @@ const nextConfig: NextConfig = {
     return { beforeFiles: [{ source: "/", destination: "/m1/index.html" }], afterFiles: [], fallback: [] };
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Homepage images, font and three.js: unversioned file names, so a week of caching with background refresh.
+      {
+        source: "/m1/(assets|fonts-open|vendor)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
+    ];
   },
 };
 
