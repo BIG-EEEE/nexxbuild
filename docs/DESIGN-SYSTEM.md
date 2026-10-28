@@ -22,14 +22,15 @@ Source of truth: the brand kit (`tokens/tokens.css`, `tokens.json`, `typography.
 Rule: Signal Lime text on a light surface fails contrast; use Deep Teal or lime-deep there.
 
 ## Typography
-| Role | Face | Weights | Status |
-|---|---|---|---|
-| Display | Clash Grotesk | 500, 600 | Files present in the owner's Downloads (Fontshare FFL). Not redistributable |
-| Interface | Pilcrow Rounded | 400, 500, 600 | Same |
-| Expressive | SlimKing | 400 | Files present; **no licence text supplied**. Owner states they hold the licence. Used only for the tagline at 24px and above |
-Fallbacks: `'Helvetica Neue', Arial, system-ui` for display; `'Segoe UI', system-ui` for interface. Metric-matched fallbacks to be generated in M2 (`fallback.mjs`).
-Scale (target 7 steps, from the brand clamp values): display 44 to 100, h1 36 to 64, h2 28 to 44, h3 22 to 28, body-lg 17 to 19, body 16, small 14. Tracking: -0.03em display, -0.02em h2, 0 body.
-Font files are **never committed**. `design/m1/_fonts/` is gitignored.
+**Owner decision (M1): the three brand typefaces are replaced** by Bricolage Grotesque, found in the owner's Downloads (variable font with optical size, width and weight axes). It is licensed under the SIL Open Font License, so unlike Clash Grotesk and Pilcrow Rounded (Fontshare FFL, no redistribution) it can be committed and self-hosted. The font and its `OFL.txt` are in `design/m1/fonts-open/`.
+| Role | Face | Settings |
+|---|---|---|
+| Display | Bricolage Grotesque | weight 700, tracking -0.028em, auto optical size |
+| Interface and body | Bricolage Grotesque | weight 400 to 600, auto optical size |
+| Expressive (tagline) | Bricolage Grotesque | weight 200 to 300, large sizes only |
+Fallbacks: `'Segoe UI Variable Display'`, `'Segoe UI'`, `system-ui`. Other fonts installed on the owner's PC are standard Windows fonts (Segoe UI Variable, Bahnschrift, Franklin Gothic, Century Gothic, Tw Cen MT, Dubai) and are not web-licensed, so they are fallbacks only.
+Scale (target 7 steps): display 40 to 84, h1 36 to 64, h2 28 to 44, h3 22 to 28, body-lg 17 to 19, body 16, small 14.
+The earlier brand fonts are no longer used; `TYPEFACE-SOURCES.md` in the brand kit now documents the superseded choice.
 
 ## Layout
 Container `min(88vw, 1320px)` (matches Ohio). 12-column grid, 20px gap. Section padding 128px desktop, 80px phone. Breakpoints 480/768/1024/1280/1536 (brand).

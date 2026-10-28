@@ -6,16 +6,11 @@
 <title>NexxBuild | Homepage concept A</title>
 <meta name="color-scheme" content="dark light">
 <style>
-@font-face{font-family:'Clash Grotesk';src:url('../_fonts/ClashGrotesk-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Clash Grotesk';src:url('../_fonts/ClashGrotesk-Semibold.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Pilcrow Rounded';src:url('../_fonts/PilcrowRounded-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Pilcrow Rounded';src:url('../_fonts/PilcrowRounded-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Pilcrow Rounded';src:url('../_fonts/PilcrowRounded-Semibold.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'SlimKing';src:url('../_fonts/SlimKing.woff') format('woff');font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url('../fonts-open/BricolageGrotesque-Variable.ttf') format('truetype');font-weight:200 800;font-stretch:75% 100%;font-display:swap}
 :root{
   --bg:#111A18;--surface:#18231F;--text:#F7F8F2;--muted:#9FB0A7;--primary:#12A08E;--accent:#D5F36B;--on-accent:#111A18;--line:#2A3732;
   --r-sm:6px;--r-md:14px;--r-lg:16px;--pill:999px;
-  --display:'Clash Grotesk','Helvetica Neue',Arial,sans-serif;--ui:'Pilcrow Rounded','Segoe UI',system-ui,sans-serif;--expr:'SlimKing','Helvetica Neue',Arial,sans-serif;
+  --display:'Bricolage Grotesque','Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;--ui:'Bricolage Grotesque','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;--expr:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
   --wrap:min(88vw,1320px);--hi:#D5F36B;
 }
 [data-theme="light"]{--bg:#FFFFFF;--surface:#EDF1E8;--text:#111A18;--muted:#59665F;--primary:#075E54;--line:#DCE3D6;--hi:#6F930B}
@@ -25,7 +20,7 @@ body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--ui);-webkit-
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.02}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.028em;line-height:1.02}
 .wrap{width:var(--wrap);margin-inline:auto}
 
 /* announcement bar (Ohio: marquee in lime) */
@@ -68,7 +63,7 @@ html[data-theme="dark"] .logo .full.d,html[data-theme="light"] .logo .full.l{dis
 .hero{text-align:center;padding:84px 0 56px}
 .pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:var(--pill);padding:5px 16px 5px 5px;font-size:13px;color:var(--muted)}
 .pill b{background:var(--accent);color:var(--on-accent);border-radius:var(--pill);padding:3px 10px;font-weight:600;font-size:12px}
-.hero h1{font-size:clamp(2.75rem,1.4rem + 6.4vw,6.25rem);margin:26px auto 0;max-width:13ch}
+.hero h1{font-size:clamp(2.5rem,1.2rem + 5.4vw,5.25rem);margin:26px auto 0;max-width:17ch}
 .hero h1 em{font-style:normal;color:var(--hi)}
 .hero p.sub{max-width:52ch;margin:26px auto 0;color:var(--muted);font-size:clamp(1rem,.95rem + .3vw,1.2rem)}
 .hero .cta{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
@@ -358,10 +353,10 @@ const theme=()=>document.documentElement.dataset.theme==='light'?'light':'dark';
 function card(name,cat,img,mode){const k=PAL[mode],cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');rr(c,4,4,W-8,H-8,22);c.fillStyle=k.bg;c.fill();
  if(k.tile){rr(c,W/2-62,52,124,124,28);c.fillStyle=k.tile;c.fill()}
  if(img)c.drawImage(img,W/2-52,62,104,104);
- c.textAlign='center';c.fillStyle=k.name;c.font='600 24px "Clash Grotesk", Helvetica, Arial, sans-serif';c.fillText(name,W/2,216);
- c.fillStyle=k.cat;c.font='500 14px "Pilcrow Rounded", Segoe UI, sans-serif';c.fillText(cat.toUpperCase(),W/2,246);return cv}
+ c.textAlign='center';c.fillStyle=k.name;c.font='700 24px "Bricolage Grotesque", Helvetica, Arial, sans-serif';c.fillText(name,W/2,216);
+ c.fillStyle=k.cat;c.font='500 14px "Bricolage Grotesque", Segoe UI, sans-serif';c.fillText(cat.toUpperCase(),W/2,246);return cv}
 (async function(){
- try{await Promise.all([document.fonts.load('600 24px "Clash Grotesk"'),document.fonts.load('500 14px "Pilcrow Rounded"')])}catch(e){}
+ try{await Promise.all([document.fonts.load('700 24px "Bricolage Grotesque"'),document.fonts.load('500 14px "Bricolage Grotesque"')])}catch(e){}
  const imgs=await Promise.all(TECH.map(t=>loadSvg(t[2])));
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
