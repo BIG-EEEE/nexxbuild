@@ -5,14 +5,14 @@
       "5 saturated hue families (60°, 180°, 210°, 0°, 270°). One accent with one job, plus semantic colour where state needs it."
     ],
     "warns": [
-      "17 distinct text sizes. A scale has 6 to 9 steps: 80, 40.26, 36.36, 32.46, 32, 28.8, 27.2, 25.6, 18, 16.8, 16.37, 16, 15, 14, 13, 12, 11.5",
-      "6 text elements at 11px: 11.5px \"Stripe\"; 11.5px \"Shopify\"; 11.5px \"WordPress\"",
+      "19 distinct text sizes. A scale has 6 to 9 steps: 80, 40.26, 34.8, 32.46, 32, 28.8, 27.2, 25.6, 18, 17, 16.8, 16.37, 16, 15, 14, 13, 12, 11.5, 11",
+      "10 text elements at 11px: 11px \"i\"; 11px \"i\"; 11px \"i\"",
       "10 small letter-spaced uppercase labels. An eyebrow over every section stops meaning anything.",
       "6 numbered uppercase labels (\"01 —\"). Numbered mono eyebrows are the anti-slop house style; see slop.md \"The overcorrection\".",
       "Marketing cliché: \"seamless\". Is there a more specific way to say it?",
       "7 frosted-glass (backdrop-filter) surfaces. Glass on everything is 2021 Dribbble.",
       "Icon + heading + paragraph card grid: 4 cards \"Afrimall…\"; 6 cards \"Website design and dev…\". The most generated section on the web. Could it be a list, a table, a demo, or one strong example?",
-      "12 icons sitting in tinted rounded squares. When every item has one, none of them mean anything.",
+      "11 icons sitting in tinted rounded squares. When every item has one, none of them mean anything.",
       "27 <img> without width/height or aspect-ratio. They shift the layout as they load (CLS)."
     ],
     "facts": {
@@ -22,13 +22,14 @@
       "sizes": [
         80,
         40.26,
-        36.36,
+        34.8,
         32.46,
         32,
         28.8,
         27.2,
         25.6,
         18,
+        17,
         16.8,
         16.37,
         16,
@@ -36,7 +37,8 @@
         14,
         13,
         12,
-        11.5
+        11.5,
+        11
       ],
       "body": 15.5,
       "hues": [
@@ -57,7 +59,8 @@
       "5 saturated hue families (60°, 180°, 210°, 0°, 270°). One accent with one job, plus semantic colour where state needs it."
     ],
     "warns": [
-      "16 distinct text sizes. A scale has 6 to 9 steps: 160, 84, 80, 64, 57.6, 44.8, 27.2, 25.6, 19.2, 18, 16.8, 16, 15, 14, 13, 12",
+      "18 distinct text sizes. A scale has 6 to 9 steps: 160, 84, 73.6, 64, 57.6, 44.8, 27.2, 25.6, 19.2, 18, 17, 16.8, 16, 15, 14, 13, 12, 11",
+      "4 text elements at 11px: 11px \"i\"; 11px \"i\"; 11px \"i\"",
       "10 small letter-spaced uppercase labels. An eyebrow over every section stops meaning anything.",
       "6 numbered uppercase labels (\"01 —\"). Numbered mono eyebrows are the anti-slop house style; see slop.md \"The overcorrection\".",
       "Marketing cliché: \"seamless\". Is there a more specific way to say it?",
@@ -73,7 +76,7 @@
       "sizes": [
         160,
         84,
-        80,
+        73.6,
         64,
         57.6,
         44.8,
@@ -81,12 +84,14 @@
         25.6,
         19.2,
         18,
+        17,
         16.8,
         16,
         15,
         14,
         13,
-        12
+        12,
+        11
       ],
       "body": 15.7,
       "hues": [
@@ -100,7 +105,7 @@
       "cardGrids": 0,
       "centeredHero": true,
       "defaultIcons": 7,
-      "focusStops": 42
+      "focusStops": 45
     }
   }
 ]

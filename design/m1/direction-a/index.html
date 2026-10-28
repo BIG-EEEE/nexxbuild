@@ -282,6 +282,28 @@ body.lock{overflow:hidden}
 @media (hover:hover){.wq:hover .wq-ov{opacity:1;pointer-events:auto}.wq:hover .wq-btn{transform:none}}
 .wq:focus-within .wq-ov{opacity:1;pointer-events:auto}.wq:focus-within .wq-btn{transform:none}
 .wq-btn:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+/* peek card (EasyUI PeekCard pattern: delayed hover or tap, springy pop, flips above/below) */
+.peek{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:var(--pill);border:1px solid transparent;background:color-mix(in srgb,var(--text) 9%,transparent);color:var(--text);font:500 13px var(--ui);cursor:pointer}
+.peek i{width:18px;height:18px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font:700 11px var(--ui);font-style:normal}
+.peek[aria-expanded="true"]{background:color-mix(in srgb,var(--text) 16%,transparent)}
+.pk{position:fixed;z-index:70;width:min(320px,calc(100vw - 24px));background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;opacity:0;transform:translateY(6px) scale(.96);pointer-events:none;transition:opacity .14s ease,transform .38s cubic-bezier(.34,1.56,.64,1)}
+.pk.open{opacity:1;transform:none;pointer-events:auto}
+.pk[data-pl="below"]{transform:translateY(-6px) scale(.96)}.pk[data-pl="below"].open{transform:none}
+.pk h4{font:700 15px var(--display);letter-spacing:-.01em}
+.pk .sub{color:var(--muted);font-size:12px;margin-top:2px}
+.pk .hd{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pk dl{margin:12px 0 0;display:grid;gap:8px}
+.pk dl div{display:flex;justify-content:space-between;gap:14px;font-size:12px}
+.pk dt{color:var(--muted)}.pk dd{margin:0;text-align:right;font-weight:600}
+@media (prefers-reduced-motion:reduce){.pk{transition:opacity .01s}}
+/* avatar stack (EasyUI AvatarStack pattern: overlap, hover lifts and names the person) */
+.as{display:flex;align-items:center;justify-content:center;margin:-24px auto 40px}
+.as .a{position:relative;margin-left:-12px;z-index:1;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.as .a:first-child{margin-left:0}
+.as .a:hover,.as .a:focus-visible{z-index:5;transform:translateY(-6px) scale(1.2)}
+.as .a span{width:48px;height:48px;border-radius:50%;background:var(--primary);color:var(--bg);border:3px solid var(--bg);display:grid;place-items:center;font:600 17px var(--display)}
+.as .a::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);white-space:nowrap;background:var(--text);color:var(--bg);font:500 12px var(--ui);padding:4px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.as .a:hover::after,.as .a:focus-visible::after{opacity:1;transform:translateX(-50%)}
 /* final cta + footer */
 .final{text-align:center;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:96px 24px}
 .final h2{font-size:clamp(2.1rem,1.2rem + 4vw,4.6rem);max-width:20ch;margin:0 auto 28px}
@@ -452,10 +474,10 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
   <h2 class="sec-h">Selected work</h2>
   <p class="sec-p">Products we built end to end. Each one shipped to real users.</p>
   <div class="work">
-    <article class="w w1"><div class="im"><img decoding="async" src="../assets/opt/afrimall-home.webp" alt="Afrimall homepage"></div><div class="tx"><small>Website, CMS, quote engine</small><h3>Afrimall</h3><p>Public site, CMS admin, quote and supplier engine and a client portal for an African agricultural export group.</p></div></article>
-    <article class="w w2"><div class="im"><img decoding="async" src="../assets/opt/photonnic-trio.webp" alt="Photonnic app: calendar, photo and look-back screens"></div><div class="tx"><small>Mobile app</small><h3>Photonnic</h3><p>A private, local-first photo diary. One photo a day, kept on your phone.</p></div></article>
-    <article class="w w3"><div class="im"><img decoding="async" src="../assets/opt/qavero-canvas.webp" alt="Qavero workflow canvas"></div><div class="tx"><small>SaaS, automation</small><h3>Qavero</h3><p>A workflow automation platform with a visual canvas, built on Laravel and React.</p></div></article>
-    <article class="w w4"><div class="im"><img decoding="async" src="../assets/opt/cadence-shop.webp" alt="Cadence storefront shop page"></div><div class="tx"><small>E-commerce</small><h3>Cadence Storefront</h3><p>A storefront with pre-orders, quick view, product comparison and image search.</p></div></article>
+    <article class="w w1"><div class="im"><img decoding="async" src="../assets/opt/afrimall-home.webp" alt="Afrimall homepage"></div><div class="tx"><small>Website, CMS, quote engine</small><h3>Afrimall</h3><p>Public site, CMS admin, quote and supplier engine and a client portal for an African agricultural export group.</p><button class="peek" type="button" data-p="afrimall" aria-haspopup="dialog" aria-expanded="false"><i>i</i>Project details</button></div></article>
+    <article class="w w2"><div class="im"><img decoding="async" src="../assets/opt/photonnic-trio.webp" alt="Photonnic app: calendar, photo and look-back screens"></div><div class="tx"><small>Mobile app</small><h3>Photonnic</h3><p>A private, local-first photo diary. One photo a day, kept on your phone.</p><button class="peek" type="button" data-p="photonnic" aria-haspopup="dialog" aria-expanded="false"><i>i</i>Project details</button></div></article>
+    <article class="w w3"><div class="im"><img decoding="async" src="../assets/opt/qavero-canvas.webp" alt="Qavero workflow canvas"></div><div class="tx"><small>SaaS, automation</small><h3>Qavero</h3><p>A workflow automation platform with a visual canvas, built on Laravel and React.</p><button class="peek" type="button" data-p="qavero" aria-haspopup="dialog" aria-expanded="false"><i>i</i>Project details</button></div></article>
+    <article class="w w4"><div class="im"><img decoding="async" src="../assets/opt/cadence-shop.webp" alt="Cadence storefront shop page"></div><div class="tx"><small>E-commerce</small><h3>Cadence Storefront</h3><p>A storefront with pre-orders, quick view, product comparison and image search.</p><button class="peek" type="button" data-p="cadence" aria-haspopup="dialog" aria-expanded="false"><i>i</i>Project details</button></div></article>
   </div>
 </div></section>
 
@@ -484,6 +506,7 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
 <section id="reviews" style="padding-top:0"><div class="wrap">
   <h2 class="sec-h">What clients say</h2>
   <p class="sec-p">Feedback from people we have built for.</p>
+  <div class="as" role="group" aria-label="Reviewers"><div class="a" data-n="Kenneth Kwabena Ntinor" tabindex="0"><span>K</span></div><div class="a" data-n="Esther Mirekua" tabindex="0"><span>E</span></div></div>
 </div>
 <div class="wall-wrap"><div class="wall" id="wall"><figure class="wq"><header><span class="av">K</span><div class="who"><b>Kenneth Kwabena Ntinor<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Afrimall Group, Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="5 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality.&rdquo;</p><img decoding="async" loading="lazy" src="../assets/opt/afrimall-home.webp" alt="Afrimall website homepage"><div class="wq-ov"><a class="wq-btn" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener"><span class="g"><img src="../assets/logos/google.svg" alt=""></span>Read on Google</a></div></figure><figure class="wq"><header><span class="av">E</span><div class="who"><b>Esther Mirekua<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="4 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--line)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed.&rdquo;</p><img decoding="async" loading="lazy" src="../assets/opt/qavero-hero.webp" alt="Qavero landing page hero"><div class="wq-ov"><a class="wq-btn" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener"><span class="g"><img src="../assets/logos/google.svg" alt=""></span>Read on Google</a></div></figure></div><a class="wall-more" style="display:block;text-align:center;border:0;background:none;color:var(--muted);height:auto;margin-top:6px" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener">Reviews from the Google Business profile</a></div>
 </section>
@@ -492,6 +515,7 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
   <h2>Let's build something meaningful.</h2>
   <div class="cta" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-a" href="#"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Tell us about your project</a><a class="btn btn-s" href="#work">Explore our work</a></div>
 </div></div></section>
+<div class="pk" id="pk" role="dialog" aria-label="Project details" data-pl="above"></div>
 </main>
 
 <button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -612,6 +636,36 @@ var bar=document.querySelector('.bar-track');if(bar){var bw=bar.scrollWidth/2;if
 function upd(){b.classList.toggle('show',scrollY>600);tick=false}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 b.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});})();
+</script>
+<script>
+(function(){
+ var D={
+  afrimall:{t:'Afrimall',s:'Website, CMS, quote and supplier engine, client portal',r:[['Backend','Laravel 13'],['Frontend','React 19 with Inertia'],['Language','TypeScript'],['Styling','Tailwind CSS 4']]},
+  cadence:{t:'Cadence Storefront',s:'E-commerce storefront',r:[['Backend','Laravel 13'],['Frontend','React 19 with Inertia 3'],['Language','TypeScript'],['Styling','Tailwind CSS 4'],['Motion','Framer Motion']]},
+  qavero:{t:'Qavero',s:'Workflow automation platform',r:[['Backend','Laravel 13'],['Frontend','React 19 with Inertia 3'],['Language','TypeScript'],['Styling','Tailwind CSS 4'],['3D','three.js']]},
+  photonnic:{t:'Photonnic',s:'Private, local-first photo diary',r:[['Type','Installable web app (PWA)'],['Storage','On the device (IndexedDB)'],['Tooling','Vite']]}
+ };
+ var pk=document.getElementById('pk'),cur=null,t=null,off=null;
+ function fill(k){var d=D[k];pk.innerHTML='<div class="hd"><h4>'+d.t+'</h4><div class="sub">'+d.s+'</div></div><dl>'+d.r.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>'}
+ function place(b){var r=b.getBoundingClientRect(),w=pk.offsetWidth,h=pk.offsetHeight,vw=document.documentElement.clientWidth;
+  var left=Math.max(12,Math.min(vw-w-12,r.left+r.width/2-w/2));var above=r.top>h+20;pk.dataset.pl=above?'above':'below';
+  pk.style.left=left+'px';pk.style.top=(above?r.top-h-8:r.bottom+8)+'px'}
+ function open(b){clearTimeout(off);if(cur&&cur!==b)cur.setAttribute('aria-expanded','false');cur=b;fill(b.dataset.p);place(b);pk.classList.add('open');b.setAttribute('aria-expanded','true')}
+ function close(){clearTimeout(t);pk.classList.remove('open');if(cur){cur.setAttribute('aria-expanded','false')}}
+ function later(){clearTimeout(off);off=setTimeout(close,140)}
+ document.querySelectorAll('.peek').forEach(function(b){
+  b.addEventListener('mouseenter',function(){clearTimeout(off);clearTimeout(t);t=setTimeout(function(){open(b)},200)});
+  b.addEventListener('mouseleave',function(){clearTimeout(t);later()});
+  b.addEventListener('focus',function(){open(b)});
+  b.addEventListener('blur',function(){later()});
+  b.addEventListener('pointerdown',function(){b._was=pk.classList.contains('open')&&cur===b});
+  b.addEventListener('click',function(e){e.stopPropagation();if(b._was){close()}else{open(b)}b._was=false});
+ });
+ pk.addEventListener('mouseenter',function(){clearTimeout(off)});pk.addEventListener('mouseleave',later);
+ document.addEventListener('click',function(e){if(!pk.contains(e.target))close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ addEventListener('scroll',close,{passive:true});addEventListener('resize',close);
+})();
 </script>
 </body>
 </html>
