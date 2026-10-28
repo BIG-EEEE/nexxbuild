@@ -5,7 +5,7 @@ Sequence follows the blueprint. This file adds dependencies, a status and a risk
 | M | Focus | Depends on | Status |
 |---|---|---|---|
 | M0 | Existing system audit | none | **Done, awaiting review** (`ADMIN-AUDIT.md`, `ARCHITECTURE.md`, `CONTENT-MODEL.md`, `API-CONTRACT.md`, `PROJECT-SCOPE.md`) |
-| M1 | Content strategy, design system, homepage design | M0 review, hosting answer (soft) | Not started |
+| M1 | Strategy, content architecture, design exploration, SEO planning | M0 review | **Delivered for review** (documents in `docs/`, mockup in `design/m1/`). One rendered direction only, by owner decision. See `M1-DECISIONS-AND-OPEN-QUESTIONS.md` |
 | M2 | Frontend foundation | M1 approved design | Not started |
 | M3 | Homepage | M2 | Not started |
 | M4 | Services, portfolio, case studies | M3 | Not started |
@@ -13,7 +13,8 @@ Sequence follows the blueprint. This file adds dependencies, a status and a risk
 | M6 | Enquiries and conversion | M5 | Not started |
 | M7 | Supporting pages and SEO | M4, M5 | Not started |
 | M8 | QA, performance, security | all | Not started |
-| M9 | Deployment and handover | M8, hosting decided | Not started |
+| M9 | Hostinger VPS deployment and launch | M8, D-01 to D-05 | Not started |
+| M10 | Ongoing SEO, content growth, link acquisition, reporting, conversion optimisation | M9 | Ongoing, never "complete". See `SEO-OPERATING-PLAN.md` |
 
 Acceptance criteria per milestone are as in the blueprint, with these audit-driven additions:
 

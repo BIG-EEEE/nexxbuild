@@ -159,6 +159,27 @@ section{padding:128px 0}
 .av{width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--bg);display:grid;place-items:center;font-weight:600;font-family:var(--display)}
 .q b{display:block;font-size:14px}.q small{color:var(--muted);font-size:13px}
 
+/* testimonial wall (Magic UI "wall of love" pattern, MIT: staggered columns, avatar + name + check, meta line, icon top-right, optional image, fade + show more) */
+.wall-wrap{position:relative;width:var(--wrap);margin-inline:auto}
+.wall{columns:4 270px;column-gap:18px;max-height:640px;overflow:hidden;transition:max-height .5s ease}
+.wall.open{max-height:2400px}
+.wall-fade{position:absolute;inset:auto 0 60px 0;height:160px;pointer-events:none;background:linear-gradient(to top,var(--bg),transparent)}
+.wall.open + .wall-fade{opacity:0}
+.wq{break-inside:avoid;margin:0 0 18px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.wq header{display:flex;gap:12px;align-items:center}
+.wq .av{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:var(--primary);color:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:18px}
+.wq .who{min-width:0;flex:1}
+.wq .who b{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600}
+.wq .who b svg{width:15px;height:15px;color:var(--primary)}
+.wq .who small{display:block;color:var(--muted);font-size:14px}
+.wq .qi{width:20px;height:20px;color:var(--muted);flex:0 0 20px;align-self:flex-start}
+.wq p{font-size:16px;line-height:1.5}
+.wq img{width:100%;border-radius:12px;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.wq.ph p{color:var(--muted)}
+.wq.ph .av{background:color-mix(in srgb,var(--text) 14%,transparent);color:var(--muted)}
+.tag-ph{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb,var(--text) 8%,transparent);border-radius:var(--pill);padding:3px 10px}
+.wall-more{position:relative;z-index:2;display:block;margin:16px auto 0;height:44px;padding:0 22px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 14px var(--ui);cursor:pointer}
+
 /* final cta + footer */
 .final{text-align:center;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:96px 24px}
 .final h2{font-size:clamp(2.2rem,1.2rem + 4.4vw,5rem);max-width:14ch;margin:0 auto 28px}
@@ -292,17 +313,7 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
   <h2 class="sec-h">What clients say</h2>
   <p class="sec-p">Feedback from people we have built for.</p>
 </div>
-<div class="tm"><div class="tm-track">
-  <!-- placeholder: two real reviews from the KMD record, repeated only to fill the loop. Needs owner approval before publishing. -->
-  <figure class="q"><p>"Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality."</p><footer><span class="av">K</span><div><b>Kenneth Kwabena Ntinor</b><small>Afrimall Group</small></div></footer></figure>
-  <figure class="q"><p>"Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed."</p><footer><span class="av">E</span><div><b>Esther Mirekua</b><small>Client</small></div></footer></figure>
-  <figure class="q"><p>"Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality."</p><footer><span class="av">K</span><div><b>Kenneth Kwabena Ntinor</b><small>Afrimall Group</small></div></footer></figure>
-  <figure class="q"><p>"Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed."</p><footer><span class="av">E</span><div><b>Esther Mirekua</b><small>Client</small></div></footer></figure>
-  <figure class="q"><p>"Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality."</p><footer><span class="av">K</span><div><b>Kenneth Kwabena Ntinor</b><small>Afrimall Group</small></div></footer></figure>
-  <figure class="q"><p>"Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed."</p><footer><span class="av">E</span><div><b>Esther Mirekua</b><small>Client</small></div></footer></figure>
-  <figure class="q"><p>"Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality."</p><footer><span class="av">K</span><div><b>Kenneth Kwabena Ntinor</b><small>Afrimall Group</small></div></footer></figure>
-  <figure class="q"><p>"Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed."</p><footer><span class="av">E</span><div><b>Esther Mirekua</b><small>Client</small></div></footer></figure>
-</div></div>
+<div class="wall-wrap"><div class="wall" id="wall"><figure class="wq"><header><span class="av">K</span><div class="who"><b>Kenneth Kwabena Ntinor<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Afrimall Group</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><p>&ldquo;Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality.&rdquo;</p><img src="../assets/afrimall/pg-d-home.png" alt=""></figure><figure class="wq ph"><span class="tag-ph">Placeholder</span><header><span class="av">?</span><div class="who"><b>Client name</b><small>Company</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><p>Add a verified client quote here. One or two sentences about the problem solved and the result.</p></figure><figure class="wq"><header><span class="av">E</span><div class="who"><b>Esther Mirekua<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Client</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><p>&ldquo;Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed.&rdquo;</p></figure><figure class="wq ph"><span class="tag-ph">Placeholder</span><header><span class="av">?</span><div class="who"><b>Client name</b><small>Company</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><p>Add a verified client quote here. Only publish quotes the client has approved in writing.</p></figure><figure class="wq ph"><span class="tag-ph">Placeholder</span><header><span class="av">?</span><div class="who"><b>Client name</b><small>Company</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><p>Add a verified client quote here. Include the project it relates to so it can link to the case study.</p></figure><figure class="wq ph"><span class="tag-ph">Placeholder</span><header><span class="av">?</span><div class="who"><b>Client name</b><small>Company</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><p>Add a verified client quote here. Remove every placeholder before the site goes live.</p></figure><figure class="wq ph"><span class="tag-ph">Placeholder</span><header><span class="av">?</span><div class="who"><b>Client name</b><small>Company</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><p>Add a verified client quote here. A screenshot of the shipped work can sit under the quote.</p></figure><figure class="wq ph"><span class="tag-ph">Placeholder</span><header><span class="av">?</span><div class="who"><b>Client name</b><small>Company</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><p>Add a verified client quote here. Short quotes read best in this layout.</p></figure></div><div class="wall-fade"></div><button class="wall-more" type="button" id="wallmore" aria-expanded="false" aria-controls="wall">Show more</button></div>
 </section>
 
 <section id="contact" style="padding-top:0"><div class="wrap"><div class="final">
@@ -342,7 +353,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const W=256,H=320;
 async function loadSvg(name){try{let t=await (await fetch('../assets/logos/'+name+'.svg')).text();t=t.replace(/<svg\b([^>]*)>/,function(m,a){a=a.replace(/\s(width|height)="[^"]*"/g,'');return '<svg'+a+' width="256" height="256">'});const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t);await img.decode();return img}catch(e){return null}}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function card(name,cat,img){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');rr(c,4,4,W-8,H-8,22);c.fillStyle='#ffffff';c.fill();if(img)c.drawImage(img,W/2-52,64,104,104);c.textAlign='center';c.fillStyle='#111A18';c.font='600 24px "Clash Grotesk", Helvetica, Arial, sans-serif';c.fillText(name,W/2,212);c.fillStyle='#59665F';c.font='500 14px "Pilcrow Rounded", Segoe UI, sans-serif';c.fillText(cat.toUpperCase(),W/2,244);return cv}
+const PAL={dark:{bg:'#1E2B26',tile:'#F7F8F2',name:'#F7F8F2',cat:'#9FB0A7'},light:{bg:'#FFFFFF',tile:null,name:'#111A18',cat:'#59665F'}};
+const theme=()=>document.documentElement.dataset.theme==='light'?'light':'dark';
+function card(name,cat,img,mode){const k=PAL[mode],cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');rr(c,4,4,W-8,H-8,22);c.fillStyle=k.bg;c.fill();
+ if(k.tile){rr(c,W/2-62,52,124,124,28);c.fillStyle=k.tile;c.fill()}
+ if(img)c.drawImage(img,W/2-52,62,104,104);
+ c.textAlign='center';c.fillStyle=k.name;c.font='600 24px "Clash Grotesk", Helvetica, Arial, sans-serif';c.fillText(name,W/2,216);
+ c.fillStyle=k.cat;c.font='500 14px "Pilcrow Rounded", Segoe UI, sans-serif';c.fillText(cat.toUpperCase(),W/2,246);return cv}
 (async function(){
  try{await Promise.all([document.fonts.load('600 24px "Clash Grotesk"'),document.fonts.load('500 14px "Pilcrow Rounded"')])}catch(e){}
  const imgs=await Promise.all(TECH.map(t=>loadSvg(t[2])));
@@ -351,7 +368,8 @@ function card(name,cat,img){const cv=document.createElement('canvas');cv.width=W
  host.appendChild(renderer.domElement);const cv=renderer.domElement;cv.style.cssText='width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab';
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.z=19;
  const globe=new THREE.Group();scene.add(globe);
- const textures=TECH.map((t,i)=>{const tx=new THREE.CanvasTexture(card(t[0],t[1],imgs[i]));tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;return tx});
+ const textures=TECH.map((t,i)=>{const tx=new THREE.CanvasTexture(card(t[0],t[1],imgs[i],theme()));tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;return tx});
+ new MutationObserver(()=>{textures.forEach((tx,i)=>{tx.image=card(TECH[i][0],TECH[i][1],imgs[i],theme());tx.needsUpdate=true});if(reduce)paint()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  const geo=new THREE.PlaneGeometry(.78,.975);
  const mats=textures.map(map=>new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide,transparent:true}));
  const COUNT=132,R=3.4,golden=Math.PI*(3-Math.sqrt(5)),up=new THREE.Vector3(0,0,1);
@@ -369,6 +387,10 @@ function card(name,cat,img){const cv=document.createElement('canvas');cv.width=W
  host.dataset.ready='true';
  if(reduce)paint();else requestAnimationFrame(tick);
 })();
+</script>
+<script>
+(function(){var w=document.getElementById('wall'),b=document.getElementById('wallmore');if(!w||!b)return;
+b.addEventListener('click',function(){var o=w.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Show more'})})();
 </script>
 </body>
 </html>

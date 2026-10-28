@@ -1,0 +1,107 @@
+[
+  {
+    "w": 390,
+    "fails": [
+      "5 saturated hue families (60°, 180°, 210°, 0°, 270°). One accent with one job, plus semantic colour where state needs it.",
+      "Broken image x3: ../assets/photonnic/02-detail.png, ../assets/qavero/desktop-canvas.png, ../assets/cadence-storefront/desktop/02-shop.png"
+    ],
+    "warns": [
+      "16 distinct text sizes. A scale has 6 to 9 steps: 47.36, 36.36, 32.46, 32, 25.6, 24, 23.2, 18, 16.8, 16.37, 16, 15, 14, 13, 12, 11",
+      "6 text elements at 11px: 11px \"Placeholder\"; 11px \"Placeholder\"; 11px \"Placeholder\"",
+      "10 small letter-spaced uppercase labels. An eyebrow over every section stops meaning anything.",
+      "Marketing cliché: \"seamless\". Is there a more specific way to say it?",
+      "5 frosted-glass (backdrop-filter) surfaces. Glass on everything is 2021 Dribbble.",
+      "Icon + heading + paragraph card grid: 4 cards \"Afrimall…\"; 8 cards \"Kenneth Kwabena Ntinor…\". The most generated section on the web. Could it be a list, a table, a demo, or one strong example?",
+      "12 icons sitting in tinted rounded squares. When every item has one, none of them mean anything.",
+      "25 <img> without width/height or aspect-ratio. They shift the layout as they load (CLS)."
+    ],
+    "facts": {
+      "fonts": {
+        "Pilcrow Rounded": "89%",
+        "Clash Grotesk": "11%"
+      },
+      "sizes": [
+        47.36,
+        36.36,
+        32.46,
+        32,
+        25.6,
+        24,
+        23.2,
+        18,
+        16.8,
+        16.37,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11
+      ],
+      "body": 15.6,
+      "hues": [
+        60,
+        180,
+        210,
+        0,
+        270
+      ],
+      "boxes": 34,
+      "cardGrids": 2,
+      "defaultIcons": 7
+    }
+  },
+  {
+    "w": 1440,
+    "fails": [
+      "5 saturated hue families (60°, 180°, 210°, 0°, 270°). One accent with one job, plus semantic colour where state needs it."
+    ],
+    "warns": [
+      "16 distinct text sizes. A scale has 6 to 9 steps: 100, 80, 64, 57.6, 25.6, 24, 23.2, 19.2, 18, 16.8, 16, 15, 14, 13, 12, 11",
+      "6 text elements at 11px: 11px \"Placeholder\"; 11px \"Placeholder\"; 11px \"Placeholder\"",
+      "10 small letter-spaced uppercase labels. An eyebrow over every section stops meaning anything.",
+      "Marketing cliché: \"seamless\". Is there a more specific way to say it?",
+      "6 frosted-glass (backdrop-filter) surfaces. Glass on everything is 2021 Dribbble.",
+      "Icon + heading + paragraph card grid: 8 cards \"Kenneth Kwabena Ntinor…\". The most generated section on the web. Could it be a list, a table, a demo, or one strong example?",
+      "12 icons sitting in tinted rounded squares. When every item has one, none of them mean anything.",
+      "24 <img> without width/height or aspect-ratio. They shift the layout as they load (CLS)."
+    ],
+    "facts": {
+      "fonts": {
+        "Pilcrow Rounded": "90%",
+        "Clash Grotesk": "10%"
+      },
+      "sizes": [
+        100,
+        80,
+        64,
+        57.6,
+        25.6,
+        24,
+        23.2,
+        19.2,
+        18,
+        16.8,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11
+      ],
+      "body": 15.7,
+      "hues": [
+        60,
+        180,
+        210,
+        0,
+        270
+      ],
+      "boxes": 35,
+      "cardGrids": 1,
+      "centeredHero": true,
+      "defaultIcons": 7,
+      "focusStops": 30
+    }
+  }
+]

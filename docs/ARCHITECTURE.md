@@ -133,3 +133,6 @@ Verified from `C:\Users\USER\Downloads\NexxBuild_Brand_Identity_Kit_v2\...`. Ori
 - Option 1 or 3 means two deployments and a contract to maintain, in exchange for a stronger frontend. Option 2 trades that for simplicity.
 - A separate Laravel instance means a second licence activation and update stream to maintain. That cost is accepted for isolation.
 - A controlled block model (not a free page builder) keeps the design system intact but limits editors.
+
+## Update after M1: hosting
+The owner confirmed Hostinger VPS (plan size unconfirmed, see D-01). That selects **Option 1**: a persistent Next.js server plus the Laravel JSON API on the same or a separate VPS, behind Nginx. Static export and the Inertia theme are no longer needed. Remaining checks: Node version and process supervision, memory headroom, backups.
