@@ -2,8 +2,7 @@
   {
     "w": 390,
     "fails": [
-      "5 saturated hue families (60°, 180°, 210°, 0°, 270°). One accent with one job, plus semantic colour where state needs it.",
-      "Broken image x4: ../assets/opt/photonnic-trio.webp, ../assets/opt/qavero-home.webp, ../assets/opt/photonnic-trio.webp"
+      "5 saturated hue families (60°, 180°, 210°, 0°, 270°). One accent with one job, plus semantic colour where state needs it."
     ],
     "warns": [
       "17 distinct text sizes. A scale has 6 to 9 steps: 80, 40.26, 34.8, 32.46, 32, 28.8, 27.2, 25.6, 16.8, 16.37, 16, 15, 14, 13, 12, 11.5, 11",
@@ -13,7 +12,7 @@
       "Marketing cliché: \"seamless\". Is there a more specific way to say it?",
       "7 frosted-glass (backdrop-filter) surfaces. Glass on everything is 2021 Dribbble.",
       "Icon + heading + paragraph card grid: 4 cards \"Afrimall…\"; 6 cards \"Website design and dev…\". The most generated section on the web. Could it be a list, a table, a demo, or one strong example?",
-      "12 icons sitting in tinted rounded squares. When every item has one, none of them mean anything.",
+      "11 icons sitting in tinted rounded squares. When every item has one, none of them mean anything.",
       "27 <img> without width/height or aspect-ratio. They shift the layout as they load (CLS)."
     ],
     "facts": {
@@ -39,7 +38,7 @@
         11.5,
         11
       ],
-      "body": 15.5,
+      "body": 15.4,
       "hues": [
         60,
         180,

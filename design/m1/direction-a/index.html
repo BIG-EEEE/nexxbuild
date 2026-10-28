@@ -150,9 +150,6 @@ section{padding:128px 0}
 .steps p{color:var(--muted);font-size:15px}
 
 /* testimonials (Magic UI marquee pattern, MIT) */
-.tm{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.tm-track{display:flex;gap:18px;width:max-content;animation:flow 50s linear infinite}
-.tm:hover .tm-track{animation-play-state:paused}
 .q{flex:0 0 360px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:18px}
 .q p{font-size:15px;line-height:1.55}
 .q footer{display:flex;gap:12px;align-items:center;margin-top:auto}
@@ -331,6 +328,14 @@ html[data-theme="dark"] .oi.d,html[data-theme="light"] .oi.l{display:block}
 .opener.out{transform:translateY(-100%);transition:transform .95s cubic-bezier(.76,0,.24,1);pointer-events:none}
 html.js.intro .rv.in{opacity:0;transform:translateY(26px)}
 @media (prefers-reduced-motion:reduce){.js .opener{display:none}html.js.intro .rv.in{opacity:1;transform:none}}
+.bc.paper{background:#F7F8F2;color:#111A18}
+.bc.paper p{color:#59665F}
+.bc.paper small{color:#4F6F08}
+.bc.paper::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#111A180d,transparent 60%)}
+.bc.paper .logos-viz span{background:#fff}
+.pause{margin-left:10px;height:36px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:color-mix(in srgb,var(--text) 9%,transparent);color:var(--text);font:500 13px var(--ui);cursor:pointer}
+.pause[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+html.paused .bar-track,html.paused .flow-track,html.paused .flow-viz .cn::after{animation-play-state:paused}
 /* final cta + footer */
 .final{text-align:center;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:96px 24px}
 .final h2{font-size:clamp(2.1rem,1.2rem + 4vw,4.6rem);max-width:20ch;margin:0 auto 28px}
@@ -368,7 +373,7 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
   .q{flex-basis:80vw}
 }
 @media (max-width:520px){.strip{grid-template-columns:1fr}.strip div{border-left:0!important}.steps{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.bar-track,.flow-track,.tm-track,.spin,.spin i b{animation:none!important}.flow,.tm{overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.bar-track,.flow-track,.spin,.spin i b{animation:none!important}.flow{overflow-x:auto}}
 .burger,.tbtn{flex-shrink:0}
 @media (max-width:768px){
   html[data-theme="dark"] .logo .full.d,html[data-theme="light"] .logo .full.l{display:none}
@@ -480,7 +485,7 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
   <figure class="card" aria-hidden="true"><img decoding="async" src="../assets/opt/photonnic-trio.webp" alt=""><figcaption>Photonnic</figcaption></figure>
   <figure class="card" aria-hidden="true"><img decoding="async" src="../assets/opt/qavero-home.webp" alt=""><figcaption>Qavero</figcaption></figure>
 </div></div>
-<p class="flow-note">Real products we have designed and built. <a href="#work">See all work</a></p>
+<p class="flow-note">Real products we have designed and built. <a href="#work">See all work</a> <button class="pause" id="pausebtn" type="button" aria-pressed="false">Pause animations</button></p>
 <div class="wrap"><div class="strip">
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>Websites and e-commerce</div>
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></svg>Custom software and web apps</div>
@@ -519,7 +524,7 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
     <article class="bc lg"><div class="tx"><small>03 Software</small><h3>Custom software and web apps</h3><p>Portals, dashboards and internal systems tailored to your operations.</p></div><div class="md"><img decoding="async" src="../assets/opt/qavero-canvas.webp" alt="Qavero workflow canvas"></div></article>
     <article class="bc sm"><div class="tx"><small>04 Mobile</small><h3>Mobile applications</h3><p>Phone-first products, from companion apps to standalone tools.</p></div><div class="md"><img decoding="async" src="../assets/opt/photonnic-trio.webp" alt="Photonnic app screens"></div></article>
     <article class="bc sm lime"><div class="tx"><small>05 Automation</small><h3>AI and business automation</h3><p>Workflows that remove repeated manual work, with AI where it helps.</p></div><div class="md"><div class="flow-viz" aria-hidden="true"><div class="fn"><i>1</i>A new order comes in<em>When</em></div><div class="cn"></div><div class="fn"><i>2</i>Tell the team<em>Then</em></div></div></div></article>
-    <article class="bc lg"><div class="tx"><small>06 Integration</small><h3>API and systems integration</h3><p>Payments, stores and third-party services connected and kept in sync.</p></div><div class="md"><div class="logos-viz"><span><img src="../assets/logos/stripe.svg" alt="">Stripe</span><span><img src="../assets/logos/shopify.svg" alt="">Shopify</span><span><img src="../assets/logos/wordpress.svg" alt="">WordPress</span><span><img src="../assets/logos/laravel.svg" alt="">Laravel</span><span><img src="../assets/logos/nodejs.svg" alt="">Node.js</span><span><img src="../assets/logos/php.svg" alt="">PHP</span></div></div></article>
+    <article class="bc lg paper"><div class="tx"><small>06 Integration</small><h3>API and systems integration</h3><p>Payments, stores and third-party services connected and kept in sync.</p></div><div class="md"><div class="logos-viz"><span><img src="../assets/logos/stripe.svg" alt="">Stripe</span><span><img src="../assets/logos/shopify.svg" alt="">Shopify</span><span><img src="../assets/logos/wordpress.svg" alt="">WordPress</span><span><img src="../assets/logos/laravel.svg" alt="">Laravel</span><span><img src="../assets/logos/nodejs.svg" alt="">Node.js</span><span><img src="../assets/logos/php.svg" alt="">PHP</span></div></div></article>
   </div>
 </div></section>
 
@@ -560,7 +565,7 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
 <script>
 (function(){var st=document.getElementById('stack');if(!st)return;var t=[].slice.call(st.children),n=t.length,i=0;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-setInterval(function(){i=(i+1)%n;t.forEach(function(el,k){var p=(k-i+n)%n;el.dataset.p=p<3?p:'x'})},1300);})();
+setInterval(function(){if(document.documentElement.classList.contains('paused'))return;i=(i+1)%n;t.forEach(function(el,k){var p=(k-i+n)%n;el.dataset.p=p<3?p:'x'})},1300);})();
 </script>
 <script>
 (function(){var r=document.documentElement;function set(t){r.dataset.theme=t;try{localStorage.setItem('nx-theme',t)}catch(e){}}
@@ -609,7 +614,7 @@ function card(name,cat,img,mode){const k=PAL[mode],cv=document.createElement('ca
  const end=()=>{drag=null;cv.style.cursor='grab'};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
  const paint=()=>{globe.rotation.set(rotX,rotY,0);renderer.render(scene,camera)};
  let visible=true,last=performance.now();new IntersectionObserver(([e])=>{visible=e?e.isIntersecting:true}).observe(host);
- function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(visible&&!document.hidden){if(!drag){vel*=.94;rotY+=vel+dt*.14}paint()}requestAnimationFrame(tick)}
+ function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(visible&&!document.hidden){if(!drag){vel*=.94;if(!document.documentElement.classList.contains('paused'))rotY+=vel+dt*.14}paint()}requestAnimationFrame(tick)}
  host.dataset.ready='true';
  if(reduce)paint();else requestAnimationFrame(tick);
 })();
@@ -730,6 +735,10 @@ b.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(pref
  op.addEventListener('click',finish);
  addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter')finish()});
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('pausebtn');if(!b)return;
+b.addEventListener('click',function(){var on=document.documentElement.classList.toggle('paused');b.setAttribute('aria-pressed',on);b.textContent=on?'Play animations':'Pause animations'})})();
 </script>
 </body>
 </html>
