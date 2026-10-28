@@ -300,6 +300,14 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
 }
 @media (max-width:520px){.strip{grid-template-columns:1fr}.strip div{border-left:0!important}.steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.bar-track,.flow-track,.tm-track,.spin,.spin i b{animation:none!important}.flow,.tm{overflow-x:auto}}
+.burger,.tbtn{flex-shrink:0}
+@media (max-width:768px){
+  html[data-theme="dark"] .logo .full.d,html[data-theme="light"] .logo .full.l{display:none}
+  .logo{padding:0 12px}
+  .head-in{gap:8px}
+  .btn.btn-a{padding:0 16px 0 6px;gap:8px}
+  .btn.btn-a .ic{width:34px;height:34px}
+}
 </style>
 </head>
 <body>
