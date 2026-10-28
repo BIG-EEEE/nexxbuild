@@ -12,7 +12,7 @@ Source of truth: the brand kit (`tokens/tokens.css`, `tokens.json`, `typography.
 ## Colour (semantic, from tokens)
 | Role | Dark | Light |
 |---|---|---|
-| bg | `#111A18` | `#F7F8F2` |
+| bg | `#111A18` | `#FFFFFF` (owner decision: pure white; the brand canvas `#F7F8F2` is no longer used for the page background) |
 | surface | `#18231F` | `#EDF1E8` |
 | text | `#F7F8F2` | `#111A18` |
 | muted | `#9FB0A7` | `#59665F` |
