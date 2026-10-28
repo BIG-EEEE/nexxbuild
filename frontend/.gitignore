@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+coverage
+playwright-report
+test-results
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+# Licensed or unlicensed font binaries never go in git; only the OFL Bricolage Grotesque lives in src/fonts
+*.woff
+*.woff2
+*.otf
+*.log

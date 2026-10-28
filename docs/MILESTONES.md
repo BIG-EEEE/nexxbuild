@@ -6,14 +6,14 @@ Sequence follows the blueprint. This file adds dependencies, a status and a risk
 |---|---|---|---|
 | M0 | Existing system audit | none | **Done, awaiting review** (`ADMIN-AUDIT.md`, `ARCHITECTURE.md`, `CONTENT-MODEL.md`, `API-CONTRACT.md`, `PROJECT-SCOPE.md`) |
 | M1 | Strategy, content architecture, design exploration, SEO planning | M0 review | **Delivered for review** (documents in `docs/`, mockup in `design/m1/`). One rendered direction only, by owner decision. See `M1-DECISIONS-AND-OPEN-QUESTIONS.md` |
-| M2 | Frontend foundation | M1 approved design | Not started |
+| M2 | Frontend foundation | M1 approved design | **Delivered for project-manager review** on branch `m2-frontend-foundation` (`frontend/`, `deploy/`, `docs/M2-*.md`). Verified: typecheck, lint, 30 unit tests, 32 e2e tests, axe, live matrix. Open: M3 approval, owner devices, Firefox/Safari, domain DNS and TLS. See `M2-IMPLEMENTATION-REPORT.md` |
 | M3 | Homepage | M2 | Not started |
 | M4 | Services, portfolio, case studies | M3 | Not started |
 | M5 | Laravel instance + content API | M0 decisions. Can overlap M2 to M4 | Not started |
 | M6 | Enquiries and conversion | M5 | Not started |
 | M7 | Supporting pages and SEO | M4, M5 | Not started |
 | M8 | QA, performance, security | all | Not started |
-| M9 | Hostinger VPS deployment and launch | M8, D-01 to D-05 | Not started |
+| M9 | Hostinger VPS deployment and launch | M8, D-01 to D-05 | Not started. **Pre-work done early by owner instruction (2026-10-28):** VPS bootstrapped, M2 shell deployed over HTTP at 168.231.112.55, deploy and rollback scripts in `deploy/`. Domain DNS, TLS, HSTS, monitoring, backups and the launch checklist remain M9 |
 | M10 | Ongoing SEO, content growth, link acquisition, reporting, conversion optimisation | M9 | Ongoing, never "complete". See `SEO-OPERATING-PLAN.md` |
 
 Acceptance criteria per milestone are as in the blueprint, with these audit-driven additions:
