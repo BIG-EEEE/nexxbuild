@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" style="color-scheme:dark light">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NexxBuild | Homepage concept A</title>
 <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
@@ -301,9 +301,36 @@ body.lock{overflow:hidden}
 .as .a{position:relative;margin-left:-12px;z-index:1;transition:transform .35s cubic-bezier(.16,1,.3,1)}
 .as .a:first-child{margin-left:0}
 .as .a:hover,.as .a:focus-visible{z-index:5;transform:translateY(-6px) scale(1.2)}
-.as .a span{width:48px;height:48px;border-radius:50%;background:var(--primary);color:var(--bg);border:3px solid var(--bg);display:grid;place-items:center;font:600 17px var(--display)}
+.as .a span{overflow:hidden;width:48px;height:48px;border-radius:50%;background:var(--primary);color:var(--bg);border:3px solid var(--bg);display:grid;place-items:center;font:600 17px var(--display)}
 .as .a::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);white-space:nowrap;background:var(--text);color:var(--bg);font:500 12px var(--ui);padding:4px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .25s cubic-bezier(.16,1,.3,1)}
 .as .a:hover::after,.as .a:focus-visible::after{opacity:1;transform:translateX(-50%)}
+.as .a span img,.wq .av img{width:100%;height:100%;object-fit:cover;aspect-ratio:1;border-radius:0;display:block}
+.wq .av{overflow:hidden}
+/* site opener: icon slides in, wordmark spells itself with a bounce over a glyph matrix, then the curtain lifts */
+.opener{display:none}
+.js .opener{display:grid;position:fixed;inset:0;z-index:100;place-items:center;background:var(--bg);overflow:hidden;animation:oFail 0s 7s forwards}
+@keyframes oFail{to{visibility:hidden;opacity:0;pointer-events:none}}
+.opener canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:oFade .9s ease .1s forwards}
+@keyframes oFade{to{opacity:.55}}
+.ol{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vw,30px);padding:28px}
+.ol::before{content:"";position:absolute;inset:-18%;background:radial-gradient(closest-side,var(--bg) 55%,transparent);z-index:-1}
+.oi{width:clamp(88px,13vw,140px);height:auto;display:none;animation:oiIn 1s cubic-bezier(.16,1,.3,1) .3s both}
+html[data-theme="dark"] .oi.d,html[data-theme="light"] .oi.l{display:block}
+@keyframes oiIn{from{transform:translateX(-62vw) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
+.ow{width:clamp(230px,34vw,430px);height:auto;overflow:visible}
+.ow .l{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:oBounce .95s linear both;animation-delay:calc(1.25s + var(--i) * .095s)}
+.ow .nx{fill:var(--text)}.ow .bd{fill:var(--hi)}
+@keyframes oBounce{
+  0%{opacity:0;transform:translateY(46px) scale(.9);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+  14%{opacity:1}
+  48%{opacity:1;transform:translateY(-20px) scale(.97,1.05);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  66%{transform:translateY(0) scale(1.05,.95);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  82%{transform:translateY(-7px) scale(1);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  92%{transform:translateY(0) scale(1.01,.99)}
+  100%{opacity:1;transform:none}}
+.opener.out{transform:translateY(-100%);transition:transform .95s cubic-bezier(.76,0,.24,1);pointer-events:none}
+html.js.intro .rv.in{opacity:0;transform:translateY(26px)}
+@media (prefers-reduced-motion:reduce){.js .opener{display:none}html.js.intro .rv.in{opacity:1;transform:none}}
 /* final cta + footer */
 .final{text-align:center;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:96px 24px}
 .final h2{font-size:clamp(2.1rem,1.2rem + 4vw,4.6rem);max-width:20ch;margin:0 auto 28px}
@@ -399,6 +426,8 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
 </style>
 </head>
 <body>
+<div class="opener" id="opener" aria-hidden="true"><canvas id="rain"></canvas><div class="ol"><img class="oi d" src="../assets/brand/nexxbuild-icon-onink.svg" alt=""><img class="oi l" src="../assets/brand/nexxbuild-icon.svg" alt=""><svg class="ow" viewBox="0 0 423.6 67" aria-hidden="true"><g transform="translate(0,67)"><g transform="translate(0.00,0)"><path class="l nx" style="--i:0" d="M19.5 0V-28.5C19.5 -36.1 22.6 -38.4 29.8 -38.4C37.4 -38.4 39.7 -35.9 39.7 -28.9V0H54.7V-31.9C54.7 -42.6 49.1 -51.3 36 -51.3C27.2 -51.3 21.8 -47.2 19.1 -41.5H18.5V-50.3H4.6V0Z "/></g><g transform="translate(0.00,0)"><path class="l nx" style="--i:1" d="M84.9 1C99.3 1 108.5 -5.3 108.5 -16V-17H93.7V-16.4C93.7 -13.3 91.1 -12 85.1 -12C76.9 -12 74.1 -14.8 73.8 -21.8H108.3C108.6 -23.5 109 -26.4 109 -29.2C109 -42.3 100.1 -51.3 85 -51.3C69.3 -51.3 59.7 -41.1 59.7 -25C59.7 -9.1 67.6 1 84.9 1ZM84.5 -39C91.5 -39 94.9 -36.1 94.6 -30.9H73.9C74.5 -36.2 77.3 -39 84.5 -39Z "/></g><g transform="translate(0.00,0)"><path class="l nx" style="--i:2" d="M127 0 137.4 -16.7H138.4L149.1 0H166.5L149.8 -24.3V-25.3L166.5 -50.3H149.7L139.2 -33.5H138.3L127.5 -50.3H110.2L126.9 -25.9V-25L110.2 0Z "/></g><g transform="translate(0.00,0)"><path class="l nx" style="--i:3" d="M181.3 0 191.7 -16.7H192.7L203.4 0H220.8L204.1 -24.3V-25.3L220.8 -50.3H204L193.5 -33.5H192.6L181.8 -50.3H164.5L181.2 -25.9V-25L164.5 0Z"/></g><g transform="translate(218.80,0)"><path class="l bd" style="--i:4" d="M15.2 0V-8.2H15.6C18 -2.4 23.8 1 32.4 1C46.3 1 53.9 -9.1 53.9 -24.9C53.9 -40.6 46.7 -50.7 33 -50.7C24.2 -50.7 18.5 -46.3 16.3 -41.8H16.1V-67H5.3V0ZM16.1 -20.4V-29.3C16.1 -37.6 20.9 -41.5 29.6 -41.5C39.1 -41.5 43.2 -37.1 43.2 -24.9C43.2 -12.6 39.2 -8.2 29.6 -8.2C20.9 -8.2 16.1 -12.1 16.1 -20.4Z "/></g><g transform="translate(218.80,0)"><path class="l bd" style="--i:5" d="M79 1C88.7 1 94 -4.2 96.4 -9.9H96.8V0H106.8V-49.7H96V-21.7C96 -11.9 91.3 -8.3 83 -8.3C74.4 -8.3 71 -12 71 -20.9V-49.7H60.2V-19C60.2 -7.7 66 1 79 1Z "/></g><g transform="translate(218.80,0)"><path class="l bd" style="--i:6" d="M125.5 -56V-67H114.7L114.8 -56ZM125.6 0V-50H114.8V0Z "/></g><g transform="translate(218.80,0)"><path class="l bd" style="--i:7" d="M144.3 0V-67H133.5V0Z "/></g><g transform="translate(218.80,0)"><path class="l bd" style="--i:8" d="M172.8 1C181.3 1 186.8 -2.5 189.2 -8.2H189.6V0H199.5V-67H188.8V-42H188.5C186.3 -46.5 181 -50.7 172.2 -50.7C158.5 -50.7 150.9 -40.6 150.9 -24.9C150.9 -9.1 158.6 1 172.8 1ZM161.7 -24.9C161.7 -37.1 165.7 -41.5 175.2 -41.5C184 -41.5 188.8 -37.6 188.8 -29.3V-20.4C188.8 -12.1 184 -8.2 175.2 -8.2C165.6 -8.2 161.7 -12.6 161.7 -24.9Z"/></g></g></svg></div></div>
+
 
 <div class="bar" aria-label="Announcement"><div class="bar-track" aria-hidden="false">
   <span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i> <b>Software, web and automation, built for what's next.</b></span><span>Websites, custom software and AI automation under one roof</span><span><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i> <b>Start a project and tell us what you need to build</b></span><span>Websites, custom software and AI automation under one roof</span>
@@ -506,9 +535,9 @@ html[data-theme="dark"] .foot img.d,html[data-theme="light"] .foot img.l{display
 <section id="reviews" style="padding-top:0"><div class="wrap">
   <h2 class="sec-h">What clients say</h2>
   <p class="sec-p">Feedback from people we have built for.</p>
-  <div class="as" role="group" aria-label="Reviewers"><div class="a" data-n="Kenneth Kwabena Ntinor" tabindex="0"><span>K</span></div><div class="a" data-n="Esther Mirekua" tabindex="0"><span>E</span></div></div>
+  <div class="as" role="group" aria-label="Reviewers"><div class="a" data-n="Kenneth Kwabena Ntinor" tabindex="0"><span><img src="../assets/avatars/avatar-1.svg" alt=""></span></div><div class="a" data-n="Esther Mirekua" tabindex="0"><span><img src="../assets/avatars/avatar-2.svg" alt=""></span></div></div>
 </div>
-<div class="wall-wrap"><div class="wall" id="wall"><figure class="wq"><header><span class="av">K</span><div class="who"><b>Kenneth Kwabena Ntinor<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Afrimall Group, Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="5 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality.&rdquo;</p><img decoding="async" loading="lazy" src="../assets/opt/afrimall-home.webp" alt="Afrimall website homepage"><div class="wq-ov"><a class="wq-btn" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener"><span class="g"><img src="../assets/logos/google.svg" alt=""></span>Read on Google</a></div></figure><figure class="wq"><header><span class="av">E</span><div class="who"><b>Esther Mirekua<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="4 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--line)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed.&rdquo;</p><img decoding="async" loading="lazy" src="../assets/opt/qavero-hero.webp" alt="Qavero landing page hero"><div class="wq-ov"><a class="wq-btn" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener"><span class="g"><img src="../assets/logos/google.svg" alt=""></span>Read on Google</a></div></figure></div><a class="wall-more" style="display:block;text-align:center;border:0;background:none;color:var(--muted);height:auto;margin-top:6px" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener">Reviews from the Google Business profile</a></div>
+<div class="wall-wrap"><div class="wall" id="wall"><figure class="wq"><header><span class="av"><img src="../assets/avatars/avatar-1.svg" alt=""></span><div class="who"><b>Kenneth Kwabena Ntinor<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Afrimall Group, Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="5 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Bringing the Afrimall Group website to life required someone who could balance strong design aesthetics with robust technical functionality.&rdquo;</p><img decoding="async" loading="lazy" src="../assets/opt/afrimall-home.webp" alt="Afrimall website homepage"><div class="wq-ov"><a class="wq-btn" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener"><span class="g"><img src="../assets/logos/google.svg" alt=""></span>Read on Google</a></div></figure><figure class="wq"><header><span class="av"><img src="../assets/avatars/avatar-2.svg" alt=""></span><div class="who"><b>Esther Mirekua<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Approved by the client"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="M8 12.4l2.8 2.8L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>Google review</small></div><svg class="qi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.2 6C4.9 7.2 3.5 9.4 3.5 12.3V18h6v-6H6.6c0-1.6.8-2.9 2.3-3.7zM17.7 6c-2.3 1.2-3.7 3.4-3.7 6.3V18h6v-6h-2.9c0-1.6.8-2.9 2.3-3.7z"/></svg></header><div class="stars" aria-label="4 out of 5 stars"><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--hi)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span><span style="color:var(--line)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg></span></div><p>&ldquo;Seamless and reliable digital service and customer relation. By far the best digital service I have enjoyed.&rdquo;</p><img decoding="async" loading="lazy" src="../assets/opt/qavero-hero.webp" alt="Qavero landing page hero"><div class="wq-ov"><a class="wq-btn" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener"><span class="g"><img src="../assets/logos/google.svg" alt=""></span>Read on Google</a></div></figure></div><a class="wall-more" style="display:block;text-align:center;border:0;background:none;color:var(--muted);height:auto;margin-top:6px" href="https://share.google/c8OQSTByffswdfZ0R" rel="noopener">Reviews from the Google Business profile</a></div>
 </section>
 
 <section id="contact" style="padding-top:0"><div class="wrap"><div class="final">
@@ -665,6 +694,41 @@ b.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(pref
  document.addEventListener('click',function(e){if(!pk.contains(e.target))close()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  addEventListener('scroll',close,{passive:true});addEventListener('resize',close);
+})();
+</script>
+<script>
+(function(){
+ var op=document.getElementById('opener'),r=document.documentElement;
+ if(!op)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){op.remove();r.classList.remove('intro');return}
+ document.body.classList.add('lock');
+ /* glyph matrix: ported from EasyUI GlyphMatrix (falling glyph streams with fading trails) */
+ var cv=document.getElementById('rain'),ctx=cv.getContext('2d'),CH='ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜ0123456789ABCDEF:・."=*+-<>¦｜XYZ';
+ var light=r.dataset.theme==='light',bg=light?'#FFFFFF':'#111A18',col=light?'#075E54':'#12A08E',head=light?'#6F930B':'#D5F36B';
+ function rgba(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+ var fs=innerWidth<600?14:16,w=0,h=0,streams=[],raf=0,last=performance.now(),dpr=Math.min(devicePixelRatio||1,2);
+ function rc(){return CH[Math.floor(Math.random()*CH.length)]}
+ function init(){w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font=fs+'px "Courier New",monospace';ctx.textBaseline='top';ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  streams=[];for(var i=0;i<Math.floor(w/fs);i++){var L=Math.floor(Math.random()*18+8);streams.push({y:Math.random()*-60,sp:Math.random()*.7+.6,len:L,c:Array.from({length:L},rc),hh:Math.random()>.15,mt:0})}}
+ init();
+ function draw(now){raf=requestAnimationFrame(draw);var dt=Math.min((now-last)/1000,.1);last=now;
+  ctx.fillStyle=rgba(bg,.07);ctx.fillRect(0,0,w,h);
+  for(var i=0;i<streams.length;i++){var s=streams[i],x=i*fs;s.y+=s.sp*22*dt;
+   if(now>s.mt){s.c[Math.floor(Math.random()*s.c.length)]=rc();s.mt=now+Math.random()*120+40}
+   var hy=Math.floor(s.y);
+   for(var j=0;j<s.len;j++){var cy=hy-j;if(cy<0||cy*fs>h)continue;var y=cy*fs;
+    if(j===0&&s.hh){ctx.fillStyle=head;ctx.shadowColor=head;ctx.shadowBlur=8;ctx.fillText(s.c[j],x,y);ctx.shadowBlur=0}
+    else{var a=Math.max(0,1-j/s.len)*.85;ctx.fillStyle=rgba(col,a);ctx.fillText(s.c[j],x,y)}}
+   if(hy-s.len>h/fs){s.y=Math.random()*-20;s.sp=Math.random()*.7+.6}}}
+ raf=requestAnimationFrame(draw);
+ addEventListener('resize',init);
+ /* sequence: curtain lifts after the wordmark has spelled itself */
+ var done=false;
+ function finish(){if(done)return;done=true;op.classList.add('out');setTimeout(function(){r.classList.remove('intro');document.body.classList.remove('lock')},380);
+  var gone=function(){cancelAnimationFrame(raf);removeEventListener('resize',init);op.remove()};op.addEventListener('transitionend',gone,{once:true});setTimeout(gone,1800)}
+ setTimeout(finish,3600);
+ op.addEventListener('click',finish);
+ addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter')finish()});
 })();
 </script>
 </body>

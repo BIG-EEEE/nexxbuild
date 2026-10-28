@@ -22,7 +22,7 @@ frontend/
 ```
 
 ## Design tokens
-Import `tokens.css` unchanged; map semantic names in Tailwind's `@theme`. Dark default on the homepage, light supported through `data-theme`, persisted in `localStorage` with try/catch.
+Import `tokens.css` unchanged; map semantic names in Tailwind's `@theme`. **Dark first on every page**: the server renders `data-theme="dark"` and ignores `prefers-color-scheme`; light is opt-in through the toggle and persisted in `localStorage` with try/catch. Set the theme in an inline script before paint so there is no flash.
 
 ## Port list (from the M1 mockup)
 Announcement marquee, header with pill nav and mobile sheet, hero icon stack, product strip, tech globe (Qavero hero-globe, client component, lazy `three`), capability strip, work grid, services grid, process, testimonial wall (Magic UI pattern), final CTA, footer. Reduced-motion variants for every loop.

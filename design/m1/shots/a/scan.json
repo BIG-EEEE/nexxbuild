@@ -2,17 +2,18 @@
   {
     "w": 390,
     "fails": [
-      "5 saturated hue families (60°, 180°, 210°, 0°, 270°). One accent with one job, plus semantic colour where state needs it."
+      "5 saturated hue families (60°, 180°, 210°, 0°, 270°). One accent with one job, plus semantic colour where state needs it.",
+      "Broken image x4: ../assets/opt/photonnic-trio.webp, ../assets/opt/qavero-home.webp, ../assets/opt/photonnic-trio.webp"
     ],
     "warns": [
-      "19 distinct text sizes. A scale has 6 to 9 steps: 80, 40.26, 34.8, 32.46, 32, 28.8, 27.2, 25.6, 18, 17, 16.8, 16.37, 16, 15, 14, 13, 12, 11.5, 11",
+      "17 distinct text sizes. A scale has 6 to 9 steps: 80, 40.26, 34.8, 32.46, 32, 28.8, 27.2, 25.6, 16.8, 16.37, 16, 15, 14, 13, 12, 11.5, 11",
       "10 text elements at 11px: 11px \"i\"; 11px \"i\"; 11px \"i\"",
       "10 small letter-spaced uppercase labels. An eyebrow over every section stops meaning anything.",
       "6 numbered uppercase labels (\"01 —\"). Numbered mono eyebrows are the anti-slop house style; see slop.md \"The overcorrection\".",
       "Marketing cliché: \"seamless\". Is there a more specific way to say it?",
       "7 frosted-glass (backdrop-filter) surfaces. Glass on everything is 2021 Dribbble.",
       "Icon + heading + paragraph card grid: 4 cards \"Afrimall…\"; 6 cards \"Website design and dev…\". The most generated section on the web. Could it be a list, a table, a demo, or one strong example?",
-      "11 icons sitting in tinted rounded squares. When every item has one, none of them mean anything.",
+      "12 icons sitting in tinted rounded squares. When every item has one, none of them mean anything.",
       "27 <img> without width/height or aspect-ratio. They shift the layout as they load (CLS)."
     ],
     "facts": {
@@ -28,8 +29,6 @@
         28.8,
         27.2,
         25.6,
-        18,
-        17,
         16.8,
         16.37,
         16,
@@ -59,7 +58,7 @@
       "5 saturated hue families (60°, 180°, 210°, 0°, 270°). One accent with one job, plus semantic colour where state needs it."
     ],
     "warns": [
-      "18 distinct text sizes. A scale has 6 to 9 steps: 160, 84, 73.6, 64, 57.6, 44.8, 27.2, 25.6, 19.2, 18, 17, 16.8, 16, 15, 14, 13, 12, 11",
+      "16 distinct text sizes. A scale has 6 to 9 steps: 160, 84, 73.6, 64, 57.6, 44.8, 27.2, 25.6, 19.2, 16.8, 16, 15, 14, 13, 12, 11",
       "4 text elements at 11px: 11px \"i\"; 11px \"i\"; 11px \"i\"",
       "10 small letter-spaced uppercase labels. An eyebrow over every section stops meaning anything.",
       "6 numbered uppercase labels (\"01 —\"). Numbered mono eyebrows are the anti-slop house style; see slop.md \"The overcorrection\".",
@@ -83,8 +82,6 @@
         27.2,
         25.6,
         19.2,
-        18,
-        17,
         16.8,
         16,
         15,
@@ -93,7 +90,7 @@
         12,
         11
       ],
-      "body": 15.7,
+      "body": 15.6,
       "hues": [
         60,
         180,

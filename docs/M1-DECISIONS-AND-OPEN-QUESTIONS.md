@@ -27,5 +27,6 @@ Status key: **Open** needs the owner; **Assumed** documented assumption, can pro
 | D-21 | Technology logo usage | Brand terms | Official logos are shown to identify technologies used. Check each brand's guidelines before launch | Yes | Open |
 | D-22 | Presenting KMD-built work as NexxBuild's | Accuracy of claims | Confirm the relationship between the two brands and credit accordingly | Yes | Open |
 | D-23 | Paid services | Cost | None required for M2 | No | Assumed |
+| D-24 | Default colour theme | First impression and brand feel | Dark first for all visitors; light opt-in via the toggle, not driven by the system setting | Yes | **Decided** by owner |
 
 Do not block M2 on D-18 to D-20 or D-23.

@@ -7,7 +7,7 @@ Source of truth: the brand kit (`tokens/tokens.css`, `tokens.json`, `typography.
 2. Signal Lime is a deliberate highlight: announcement bar, one headline word, the primary conversion button, numerals and top rules. Never on body text or large surfaces.
 3. Space and hairlines before boxes. Shadows are not used. Depth comes from surface contrast.
 4. One radius family: pill (controls), 14px (cards), 16px (buttons), 6px (small chips).
-5. Dark is the default theme of the homepage (Ohio shell); light theme is supported and is the default for long-form pages.
+5. **Dark mode first (owner decision).** Every page opens in dark regardless of the visitor's system setting. Light is an opt-in through the theme toggle and is remembered per browser. Dark is designed first and checked first; light is verified second.
 
 ## Colour (semantic, from tokens)
 | Role | Dark | Light |
