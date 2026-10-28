@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
     // Add the Laravel media host here in M5, e.g. { protocol: "https", hostname: "cms.<domain>" }.
     remotePatterns: [],
   },
+  // The homepage is the approved M1 mockup, served verbatim from /m1 (docs: owner instruction 2026-10-28).
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/m1/index.html" }], afterFiles: [], fallback: [] };
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
