@@ -2,7 +2,7 @@
 
 Status: **approved in principle by the owner on 2026-10-29, subject to final review of this document. It is still only a plan: nothing in it has been run on the server.** M5 changed no production configuration, installed nothing on the VPS, did not touch Nginx, DNS or the live frontend release, and did not expose the admin. The CMS has only been run on the developer's machine.
 
-**Progress (2026-10-29): step 1 of section 6 is done and verified** (PHP and MariaDB installed, database and backup job created, nothing public). Sign-in email, off-server backups and the first CMS release are **not** done; see section 10.
+**Progress (2026-10-29, updated): PHP and MariaDB are installed and verified; outgoing email and the full sign-in flow are verified on the server; off-server backups to Backblaze B2 are prepared and tested except the upload itself, which waits for the B2 key.** Nothing is public and the first CMS release is not done; see section 10.
 
 ## 1. What the server is today (verified 2026-10-28, M2-VPS-READINESS.md; memory and disk re-read 2026-10-29)
 Ubuntu 26.04 LTS, 2 vCPU, 7.7 GiB RAM (about 1.1 GiB in use, the rest mostly cache), 96 GB disk (11 GB used). Nginx, Certbot, Node 22, UFW, fail2ban, the `nexxbuild-web` systemd service. **No PHP, Composer or MySQL is installed.**
@@ -89,3 +89,33 @@ No installation on the VPS, no DNS, no certificate, no Nginx change, no admin ho
 - **C. Outgoing email.** Needs the SMTP login for `enquiries@nexxbuild.org`. Until then admin sign-in codes cannot be delivered.
 - **D. First CMS release and the sign-in test.** Needs the app uploaded to `/srv/nexxbuild-cms/releases`, `.env` assembled from `db.credentials` plus the mail settings, `migrate`, `cms:provision`, and a test through a private tunnel (no Nginx block, no DNS). It also needs open item A.
 - Nginx server blocks, the `admin.nexxbuild.org` DNS record and certificate, and the frontend cut-over are untouched, as planned.
+
+### Update (2026-10-29, later): email and sign-in verified, B2 prepared
+
+**Outgoing email: verified.** Hostinger SMTP `smtp.hostinger.com` port 465 (implicit TLS, `MAIL_SCHEME=smtps`), user `enquiries@nexxbuild.org`. Settings are in `/srv/nexxbuild-cms/shared/mail.env` (mode 600, owned by the CMS user; not in git, not in any document). A test message sent through Laravel's own mailer arrived in the mailbox (read back over IMAP). **The mailbox password was pasted into a chat: change it in Hostinger, then update that one file.**
+
+**Sign-in, end to end on the server: 16 of 16 checks pass.** Run in an isolated copy with a throwaway SQLite database, listening on the server's loopback only (nothing public, the production database untouched), with real email:
+- the portal without a session redirects to the login; the licensing module does not exist (404); the root redirects to the login;
+- a wrong password is refused and sends no email;
+- the right password leads to the code step but does not open the portal;
+- the sign-in code arrives by email (6 digits);
+- a wrong code is refused with an error message and leaves you signed out;
+- the right code signs in, the dashboard and a CMS page open, a KMD module is still 404;
+- a code that was already used cannot be used again.
+Not run on the server: the login throttle (covered by the suite), two-factor/Google sign-in (off), password reset by email.
+
+**Decision for the release `.env`: `QUEUE_CONNECTION=sync`.** With the database queue, sign-in emails wait for the once-a-minute cron worker, so a code could arrive up to a minute late. Synchronous sending delivers it inside the request.
+
+**Backups to Backblaze B2: prepared, upload not yet tested against B2.**
+- Installed: rclone 1.60.1 and age 1.2.1 (Ubuntu repositories).
+- **Encryption:** backups are encrypted on the server with the public key `/etc/nexxbuild-cms/backup.age.pub` before upload. The private key was created, tested (encrypt then decrypt gave identical data), copied to the owner's machine as `C:\Users\Admin\Documents\NexxBuild-backup-decryption-key.txt`, and **erased from the server**. **The owner must move it to a password manager and keep a second copy: without it no backup can be restored, and anyone who has it can read the backups.**
+- `/etc/nexxbuild-cms/offsite.sh` runs after each nightly backup: encrypt, upload with rclone, verify the size at B2, remove the local encrypted copy. With B2 unconfigured it prints a warning and the local backup still succeeds; once configured, any failure makes the nightly service fail. Tested against a stand-in for B2 (encrypt, upload, verify, clean up, and a wrong size is caught). Not yet run against B2.
+
+**To finish B2 (owner, once, in the Backblaze console):**
+1. Create a **private** bucket, for example `nexxbuild-cms-backups`. Leave server-side encryption on if offered.
+2. Create an **Application Key restricted to that bucket only**, with capabilities **listFiles, readFiles, writeFiles** and **not deleteFiles**. (A key that cannot delete means a compromised server cannot erase the backups.) Note the keyID and the key; the key is shown once.
+3. Add a lifecycle rule on the bucket to remove old versions, for example hide after 35 days and delete one day later, because the server's key cannot delete.
+4. Give the keyID, key and bucket name to the server's `/etc/nexxbuild-cms/offsite.env` (root only, mode 600), as `B2_KEY_ID=`, `B2_APP_KEY=`, `B2_BUCKET=`. Then `systemctl start nexxbuild-cms-backup.service` and check the journal for "off-server copy verified".
+5. **Test a restore once** (section 7): download a `.age` file, `age -d -i NexxBuild-backup-decryption-key.txt file.age > file`, `gunzip`, and import into a scratch database.
+
+**Still needed before the first release:** B2 keys (item B above), a fresh mailbox password, and your go-ahead for the first CMS release (section 6, steps 2 to 5), which stays private (no Nginx block, no DNS) until you approve the admin address going live.
