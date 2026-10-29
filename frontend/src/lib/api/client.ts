@@ -14,7 +14,7 @@ export type FetchOptions = {
 };
 
 function buildUrl(base: string, path: string, query?: FetchOptions["query"]) {
-  const url = new URL(`/api/public${path.startsWith("/") ? path : `/${path}`}`, base);
+  const url = new URL(`/api/v1${path.startsWith("/") ? path : `/${path}`}`, base);
   for (const [k, v] of Object.entries(query ?? {})) {
     if (v !== undefined) url.searchParams.set(k, String(v));
   }

@@ -27,7 +27,7 @@ describe("apiGet", () => {
       data: { name: "ok" },
     });
     const [url, init] = vi.mocked(fetch).mock.calls[0]!;
-    expect(String(url)).toBe("https://cms.example.test/api/public/services?page=2");
+    expect(String(url)).toBe("https://cms.example.test/api/v1/services?page=2");
     expect(init).toMatchObject({ credentials: "omit" });
   });
 
