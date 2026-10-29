@@ -15,6 +15,14 @@ const schema = z.object({
     .enum(["true", "false"])
     .default("false")
     .transform((v) => v === "true"),
+  /**
+   * Show portfolio and service records that are complete but still waiting for the owner's approval
+   * (status "review"). Honoured only when APP_ENV is not production (src/lib/content/visibility.ts).
+   */
+  CONTENT_PREVIEW: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((v) => v === "true"),
 });
 
 export type Env = z.infer<typeof schema>;
