@@ -87,7 +87,7 @@ export function ContactFormPreview({ projectTypes }: { projectTypes: ProjectType
           {(c) => (
             <Select name="timeline" defaultValue="" {...c}>
               <option value="" disabled>
-                When would you like to start?
+                When to start?
               </option>
               {TIMELINES.map((t) => (
                 <option key={t} value={t}>
