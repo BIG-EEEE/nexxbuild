@@ -59,6 +59,8 @@
 
 /* ---------- Tailwind theme (tokens exposed as utilities) ---------- */
 @theme inline {
+  /* Brand Deep Teal (#075E54), the same in both themes: used for feature panels with white text. */
+  --color-teal-deep: #075e54;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);

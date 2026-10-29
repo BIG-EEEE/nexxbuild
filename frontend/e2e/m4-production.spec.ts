@@ -305,6 +305,104 @@ test.describe("header, footer and theme match the homepage", () => {
   });
 });
 
+test.describe("contact page", () => {
+  test("has the redesigned layout with a heading hierarchy and no invented contact details", async ({
+    page,
+  }) => {
+    await page.goto("/contact");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      /Let.s build something meaningful/,
+    );
+    await expect(
+      page.getByRole("heading", { level: 2, name: /Tell us what you need/ }),
+    ).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name: "What to include" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText(
+      "Start a project",
+    );
+    // The vertical word and the 3D icons are decoration.
+    const heroImages = await page
+      .locator('section[aria-labelledby="contact-title"] img')
+      .evaluateAll((els) => els.map((e) => e.getAttribute("alt")));
+    expect(heroImages.length).toBeGreaterThan(0);
+    expect(heroImages.every((alt) => alt === "")).toBe(true);
+    // No email, phone, address or social links exist yet (decision D-11): none may be shown.
+    await expect(page.locator("main a[href^='mailto:'], main a[href^='tel:']")).toHaveCount(0);
+    await expect(page.locator("body")).not.toContainText(/@[a-z]+\.[a-z]/i);
+  });
+
+  test("the form has the enquiry fields, is labelled, and is honest that sending is off", async ({
+    page,
+  }) => {
+    await page.goto("/contact");
+    for (const label of [
+      "Name",
+      "Work email",
+      "Company",
+      "What do you need?",
+      "Timeline",
+      "Budget",
+      "About your project",
+    ]) {
+      await expect(page.getByLabel(label, { exact: false }).first()).toBeVisible();
+    }
+    const options = await page.getByLabel("What do you need?").locator("option").allTextContents();
+    expect(options).toContain("Mobile applications");
+    expect(options).toContain("Not sure yet");
+    await expect(page.getByRole("button", { name: "Send enquiry" })).toBeDisabled();
+    await expect(page.getByText(/Online enquiries open soon/)).toBeVisible();
+  });
+
+  test("validation explains each problem when the form is submitted", async ({ page }) => {
+    await page.goto("/contact");
+    await page.getByLabel("Name").first().fill("A");
+    await page.getByLabel("Work email").fill("not-an-email");
+    await page.getByLabel("A link to an example").fill("nonsense");
+    // Sending is switched off (the button is disabled), so submit the form directly to run the checks.
+    await page.locator("form").evaluate((f) => (f as HTMLFormElement).requestSubmit());
+    await expect(page.locator("form [role=alert]")).toHaveCount(3);
+    await expect(page.getByText("Enter a valid work email.")).toBeVisible();
+    await expect(page.getByText(/Enter a full link/)).toBeVisible();
+  });
+
+  test("the three link items and the work panel lead to real pages", async ({ page }) => {
+    await page.goto("/contact");
+    for (const [name, href] of [
+      ["Our services", "/services"],
+      ["How we work", "/#process"],
+      ["Our work", "/work"],
+    ] as const) {
+      await expect(
+        page.locator(`main a[href="${href}"]`, { hasText: new RegExp(`^${name}$`) }),
+      ).toHaveCount(1);
+    }
+    await expect(page.locator("main a[href='/work']", { hasText: "See our work" })).toHaveCount(1);
+    expect(await page.locator("main section").last().locator("img").count()).toBe(2);
+  });
+
+  test("the hero has no horizontal overflow and the breadcrumb tab stays inside the panel", async ({
+    page,
+  }) => {
+    for (const width of [360, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/contact");
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+        `${width}px`,
+      ).toBe(0);
+      const panel = (await page
+        .locator('section[aria-labelledby="contact-title"] > div > div')
+        .first()
+        .boundingBox())!;
+      const tab = (await page.getByRole("navigation", { name: "Breadcrumb" }).boundingBox())!;
+      expect(tab.x + tab.width).toBeLessThanOrEqual(panel.x + panel.width + 1);
+      expect(tab.y + tab.height).toBeLessThanOrEqual(panel.y + panel.height + 1);
+    }
+  });
+});
+
 test.describe("sitemap and robots in production", () => {
   test("sitemap lists every public page and nothing else", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();

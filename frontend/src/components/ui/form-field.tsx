@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, ChevronDown } from "lucide-react";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/utils/cn";
 
@@ -9,6 +9,21 @@ const controlClass =
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(controlClass, "h-[52px]", className)} {...props} />;
+}
+
+/** Native select with a drawn chevron: keyboard and screen-reader behaviour stay the browser's own. */
+export function Select({ className, children, ...props }: ComponentProps<"select">) {
+  return (
+    <div className="relative">
+      <select className={cn(controlClass, "h-[52px] appearance-none pr-11", className)} {...props}>
+        {children}
+      </select>
+      <ChevronDown
+        className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-muted-foreground"
+        aria-hidden="true"
+      />
+    </div>
+  );
 }
 
 export function Textarea({ className, ...props }: ComponentProps<"textarea">) {

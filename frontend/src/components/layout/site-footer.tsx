@@ -82,7 +82,7 @@ export async function SiteFooter({ hasWork }: { hasWork: boolean }) {
           <p
             aria-hidden="true"
             data-decorative
-            className="overflow-hidden pb-[0.06em] font-display text-[16.5cqw] leading-[0.95] font-extrabold tracking-[-0.025em] whitespace-nowrap text-foreground/[0.09] select-none [font-variant-ligatures:none]"
+            className="overflow-hidden pb-[0.06em] font-display text-[16.2cqw] leading-[0.95] font-extrabold tracking-[-0.025em] whitespace-nowrap text-foreground/[0.09] select-none [font-variant-ligatures:none]"
           >
             Built <em className="text-highlight/30 not-italic">Different.</em>
           </p>
