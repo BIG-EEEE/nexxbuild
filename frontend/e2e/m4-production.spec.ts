@@ -182,6 +182,39 @@ test.describe("portfolio in production", () => {
   });
 });
 
+test.describe("sticky header", () => {
+  for (const theme of ["dark", "light"] as const) {
+    for (const width of [390, 1440]) {
+      test(`is opaque and nothing shows through it when scrolled: ${theme} at ${width}px`, async ({
+        page,
+      }) => {
+        await page.addInitScript((t) => localStorage.setItem("nexxbuild-theme", t), theme);
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto("/work");
+        await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
+        await page.waitForTimeout(300);
+        const header = page.locator("body > header");
+        const bg = await header.evaluate((el) => getComputedStyle(el).backgroundColor);
+        // rgb(...) with no alpha, or an explicit alpha of 1: fully opaque.
+        expect(bg).toMatch(/^rgb\(\d+, \d+, \d+\)$|^rgba\(\d+, \d+, \d+, 1\)$/);
+        expect(bg).toBe(theme === "dark" ? "rgb(17, 26, 24)" : "rgb(255, 255, 255)");
+        const box = (await header.boundingBox())!;
+        expect(box.y).toBe(0);
+        // Probe the bar edge to edge (including the gaps between its controls): always the header.
+        for (const x of [4, width / 2, width - 4]) {
+          for (const y of [2, box.height - 2]) {
+            const hit = await page.evaluate(
+              ([px, py]) => document.elementFromPoint(px!, py!)?.closest("header") !== null,
+              [x, y],
+            );
+            expect(hit, `(${x}, ${y})`).toBe(true);
+          }
+        }
+      });
+    }
+  }
+});
+
 test.describe("sitemap and robots in production", () => {
   test("sitemap lists every public page and nothing else", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();

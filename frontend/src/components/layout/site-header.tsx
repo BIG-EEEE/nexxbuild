@@ -26,7 +26,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
 
   return (
     <>
-      <header className="nx-blur sticky top-0 z-[60] py-2.5 max-lg:bg-background/90 max-lg:backdrop-blur-lg lg:top-3 lg:mt-3 lg:py-0">
+      <header className="sticky top-0 z-[60] bg-background py-2.5">
         <div className="mx-auto flex w-[min(96vw,1480px)] items-center justify-between gap-2 md:gap-3">
           <button
             ref={burgerRef}
