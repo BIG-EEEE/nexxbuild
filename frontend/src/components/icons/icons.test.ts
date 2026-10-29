@@ -8,7 +8,7 @@ describe("icon set", () => {
   it("has artwork for every icon", () => {
     expect(names.length).toBeGreaterThan(20);
     for (const name of names) {
-      expect((data as Record<string, unknown[]>)[name].length).toBeGreaterThan(0);
+      expect((data as Record<string, unknown[]>)[name]?.length ?? 0).toBeGreaterThan(0);
     }
   });
 
