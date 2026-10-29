@@ -50,6 +50,13 @@ class OpportunisticScheduler
 
     public function terminate(Request $request, Response $response): void
     {
+        // NexxBuild headless mode (config/cms.php): a real cron job runs `schedule:run` every minute
+        // (deploy/cms/deploy-cms.sh), and the web pool deliberately cannot start processes
+        // (proc_open is disabled), so this shared-hosting fallback is switched off.
+        if (config('cms.headless')) {
+            return;
+        }
+
         if (! InstallationState::isInstalled()) {
             return;
         }

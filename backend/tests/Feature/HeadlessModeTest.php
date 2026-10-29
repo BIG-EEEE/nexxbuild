@@ -102,6 +102,21 @@ class HeadlessModeTest extends TestCase
         $this->assertSame('NexxBuild', \App\Models\SiteSetting::current()->brand_name);
     }
 
+    public function test_the_web_triggered_scheduler_is_off_because_a_real_cron_runs_it(): void
+    {
+        // The web pool cannot start processes (proc_open is disabled on the server), and the
+        // scheduler needs them, so the shared-hosting fallback must do nothing in headless mode.
+        \Illuminate\Support\Facades\Cache::forget(\App\Http\Middleware\OpportunisticScheduler::TRIGGER_KEY);
+        InstallationState::query()->updateOrCreate([], ['installed_at' => now()]);
+
+        (new \App\Http\Middleware\OpportunisticScheduler)->terminate(
+            \Illuminate\Http\Request::create('/portal'),
+            new \Symfony\Component\HttpFoundation\Response,
+        );
+
+        $this->assertNull(\Illuminate\Support\Facades\Cache::get(\App\Http\Middleware\OpportunisticScheduler::TRIGGER_KEY));
+    }
+
     /* ------------------------------- provisioning ------------------------------- */
 
     public function test_provisioning_creates_the_first_super_admin_once_and_shows_the_password_once(): void
