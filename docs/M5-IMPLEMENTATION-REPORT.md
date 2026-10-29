@@ -27,7 +27,7 @@ Branch `feature/m5-laravel-cms`, from `origin/main` at `a15d8bd` (verified curre
 - Real API output is recorded as test fixtures, and the site was built from the API and from fixtures with 16 of 16 pages identical.
 
 ## 3. Findings that change the plan (read these)
-1. **Sign-in needs email.** Every admin sign-in sends a one-time code. With no working outgoing mail nobody can sign in, and none of this was bypassed. A domain mailbox (D-11) is a deployment prerequisite.
+1. **Sign-in needs email.** Every admin sign-in sends a one-time code. With no working outgoing mail nobody can sign in, and none of this was bypassed. The sender is `enquiries@nexxbuild.org` (owner decision 2026-10-29); its SMTP login is a deployment prerequisite.
 2. **The inherited admin is bigger than NexxBuild.** The menu still offers Clients, Team, Commerce, Pricing, Communications, Platform, KMD-style Homepage and more, and the accent colour is KMD's amber. They work and are permission-gated, but most are out of scope. Hiding them and restyling the admin to the NexxBuild palette is a clear, separable next step; it was not done here.
 3. **The Homepage admin screen edits a KMD layout that nothing renders.** Do not use it.
 4. **`main` has 13 failing browser tests that M5 did not cause** (proved by running them without M5): a nav link to `/about` (no page, its prefetch never finishes), a footer flag `<title>` clash, and stale expectations. A small follow-up fixes them.
