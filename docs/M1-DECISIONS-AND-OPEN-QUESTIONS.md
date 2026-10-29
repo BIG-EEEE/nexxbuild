@@ -12,7 +12,7 @@ Status key: **Open** needs the owner; **Assumed** documented assumption, can pro
 | D-06 | Target markets | Keywords, content, local SEO | Ghana plus international, validated by data | Yes | Open |
 | D-07 | Approved services | Claims | The six listed in `CONTENT-STRATEGY.md` | Yes | Open |
 | D-08 | Approved projects and client names | Proof | Afrimall, Cadence Storefront, Qavero, Photonnic | Yes | **Decided** (projects chosen); client permission still open |
-| D-09 | Permission to publish screenshots | Legal and trust | Written approval per client | Yes | Open |
+| D-09 | Permission to publish screenshots | Legal and trust | Written approval per client | Yes | Resolved 2026-10-29: the owner states that every project was approved by its client and that the owner was the sole developer, so the owner has the right to publish all four. No separate written approvals are held in this repo. |
 | D-10 | Testimonials | Credibility | Use only approved quotes. Two exist (Afrimall, one generic) | Yes | Open |
 | D-11 | Contact email | Enquiries | A domain email | Yes | Open |
 | D-12 | Analytics platform | Privacy, consent | Cookie-free tool plus Search Console | Yes | Open |
@@ -25,7 +25,7 @@ Status key: **Open** needs the owner; **Assumed** documented assumption, can pro
 | D-19 | Content capacity | Quality | One strong page or article per month | Yes | Open |
 | D-20 | Outreach owner | Link work | Name one person | Yes | Open |
 | D-21 | Technology logo usage | Brand terms | Official logos are shown to identify technologies used. Check each brand's guidelines before launch | Yes | Open |
-| D-22 | Presenting KMD-built work as NexxBuild's | Accuracy of claims | Confirm the relationship between the two brands and credit accordingly | Yes | Open |
+| D-22 | Presenting KMD-built work as NexxBuild's | Accuracy of claims | Confirm the relationship between the two brands and credit accordingly | Yes | Resolved 2026-10-29: the owner states they were the sole developer of the projects, so no separate credit is needed. |
 | D-23 | Paid services | Cost | None required for M2 | No | Assumed |
 | D-24 | Default colour theme | First impression and brand feel | Dark first for all visitors; light opt-in via the toggle, not driven by the system setting | Yes | **Decided** by owner |
 
@@ -36,3 +36,7 @@ The four project pages exist (`/work/[slug]`) but every project record is `statu
 
 ## Update 2026-10-29 (later): projects published on the owner's instruction
 The owner instructed in chat that the homepage link to the new pages and that the work be deployed. The four projects were therefore switched to `published`. **D-09 and D-22 remain open: no written client or reviewer permission is recorded.** The pages can be withdrawn at any time by setting a project's status back to `review` in `frontend/src/content/projects.ts`.
+
+## Update 2026-10-29: repository split
+
+The owner chose to keep two lines of work. `Prince20200/Nexxbuild` `main` is the line Prince's AI develops and is what runs on the VPS. The owner's own design of the inner pages (one header, footer and stylesheet generated from the M1 homepage by `frontend/scripts/build-m1-pages.mjs`) lives only in `BIG-EEEE/nexxbuild`, branch `design-inner-pages`, and is not merged into or pushed to Prince's repo. The owner may swap it in later.
