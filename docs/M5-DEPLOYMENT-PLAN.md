@@ -2,6 +2,8 @@
 
 Status: **approved in principle by the owner on 2026-10-29, subject to final review of this document. It is still only a plan: nothing in it has been run on the server.** M5 changed no production configuration, installed nothing on the VPS, did not touch Nginx, DNS or the live frontend release, and did not expose the admin. The CMS has only been run on the developer's machine.
 
+**Progress (2026-10-29): step 1 of section 6 is done and verified** (PHP and MariaDB installed, database and backup job created, nothing public). Sign-in email, off-server backups and the first CMS release are **not** done; see section 10.
+
 ## 1. What the server is today (verified 2026-10-28, M2-VPS-READINESS.md; memory and disk re-read 2026-10-29)
 Ubuntu 26.04 LTS, 2 vCPU, 7.7 GiB RAM (about 1.1 GiB in use, the rest mostly cache), 96 GB disk (11 GB used). Nginx, Certbot, Node 22, UFW, fail2ban, the `nexxbuild-web` systemd service. **No PHP, Composer or MySQL is installed.**
 
@@ -66,3 +68,24 @@ Keep the previous CMS release directory; switch the symlink back. Database chang
 
 ## 9. Not done, deliberately
 No installation on the VPS, no DNS, no certificate, no Nginx change, no admin host, no firewall change, no frontend deployment. Waiting for: the final review of this plan, a backup destination, and the owner's decision on when to cut over.
+
+## 10. What has been done on the server (2026-10-29), and what is still open
+
+**Done and verified** (owner instruction: install PHP and MariaDB first). The website was checked before and after: `https://nexxbuild.org` answered 200 throughout and no Nginx, DNS, firewall or certificate setting was changed.
+| Item | Result |
+|---|---|
+| Packages | 43 new packages from Ubuntu's own repositories (dry run first: 0 removals, no Apache). No third-party repository was added |
+| PHP | **8.5.4**, not 8.3: Ubuntu 26.04 offers only 8.5. The CMS was developed on 8.3.36. The locked dependencies pass `composer check-platform-reqs` on 8.5, and **the full suite was run on PHP 8.5.4 on the server (isolated copy, one core, 1.5 GB cap): 1,131 of 1,133 pass.** The 2 failures are KMD installer symlink tests; the installer is switched off in headless mode (open item A below) |
+| PHP-FPM | own pool `nexxbuild-cms` (user `nexxbuild-cms`, on demand, at most 6 workers, socket `/run/php/nexxbuild-cms.sock`), default pool disabled; `expose_php` off, 256 MB memory limit, 50 MB uploads, process-spawning functions disabled for the web pool |
+| MariaDB | 11.8.6, listening on **127.0.0.1 only** (port 3306 confirmed closed from outside), anonymous users and the test database removed, 256 MB buffer pool, 60 connections, utf8mb4 |
+| Database | `nexxbuild_cms` with its own user, rights on that one database only, random password stored only in `/srv/nexxbuild-cms/shared/db.credentials` (mode 600). Both local login paths work and a wrong password is refused. **Finding fixed:** the user first matched only the socket, so Laravel's `127.0.0.1` connection would have been refused; a `127.0.0.1` user was added |
+| Composer | 2.x, installer signature checked |
+| Backups (local) | `/usr/local/sbin/nexxbuild-cms-backup` runs nightly at 02:30 (systemd timer): database dump (integrity-tested) and uploaded files, kept 14 days, directory mode 700. Ran once for real: success. The dump is empty until the CMS is deployed |
+| Memory | about 1.2 GiB in use, 6.7 GiB available; MariaDB about 127 MB; PHP-FPM workers start on demand |
+
+**Not done, and why**
+- **A. Two KMD installer tests still fail on Linux** (`InstallerTest` storage-symlink tests). Not reachable in NexxBuild; to be fixed or removed with the installer code later. The PHP 8.5 run also found and fixed three other things: tests that leaked headless mode through an environment variable, a Linux-only page-folder check (`config/inertia.php`), and an installer `rmdir` bug.
+- **B. Off-server backups.** The job above keeps copies only on the VPS and logs a warning each night. Copying them elsewhere needs a destination and credentials that only the owner can provide (options in the owner message). Backups hold user accounts and must be **encrypted before they leave the server**.
+- **C. Outgoing email.** Needs the SMTP login for `enquiries@nexxbuild.org`. Until then admin sign-in codes cannot be delivered.
+- **D. First CMS release and the sign-in test.** Needs the app uploaded to `/srv/nexxbuild-cms/releases`, `.env` assembled from `db.credentials` plus the mail settings, `migrate`, `cms:provision`, and a test through a private tunnel (no Nginx block, no DNS). It also needs open item A.
+- Nginx server blocks, the `admin.nexxbuild.org` DNS record and certificate, and the frontend cut-over are untouched, as planned.
