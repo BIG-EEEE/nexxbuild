@@ -36,9 +36,8 @@ export async function SiteFooter({ hasWork }: { hasWork: boolean }) {
       heading: "Contact",
       links: [
         { label: primaryCta.label, href: primaryCta.href },
-        ...(site.contact.email
-          ? [{ label: site.contact.email, href: `mailto:${site.contact.email}` }]
-          : []),
+        ...site.contact.emails.map((email) => ({ label: email, href: `mailto:${email}` })),
+        ...site.contact.phones.map((p) => ({ label: p.display, href: `tel:${p.tel}` })),
       ],
     },
   ];

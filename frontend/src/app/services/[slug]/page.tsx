@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FaqList } from "@/components/content/faq-list";
 import { PageCta } from "@/components/content/page-cta";
+import { Icon3d } from "@/components/content/icon-3d";
 import { PageHero } from "@/components/content/page-hero";
 import { PreviewNotice } from "@/components/content/preview-notice";
 import { ProcessList } from "@/components/content/process-list";
@@ -89,6 +90,17 @@ export default async function ServicePage({ params }: Props) {
       <PageHero
         breadcrumbs={crumbs}
         meta={service.tier === "primary" ? service.name : `${service.name} · capability`}
+        aside={
+          service.icon && (
+            <Icon3d
+              name={service.icon}
+              size={260}
+              float
+              tilt={-6}
+              className="absolute top-6 right-8"
+            />
+          )
+        }
         title={service.headline}
         lead={
           <>
@@ -203,11 +215,22 @@ export default async function ServicePage({ params }: Props) {
                   href={`/services/${r.slug}`}
                   className="group nx-control block h-full rounded-card border border-border bg-surface p-6 transition-colors duration-300 ease-decel hover:bg-muted motion-reduce:transition-none"
                 >
-                  <span className="font-display text-[1.25rem] font-bold tracking-[-0.015em]">
-                    {r.name}
-                    <ArrowIcon className="size-[0.8em]" />
+                  <span className="flex items-start justify-between gap-4">
+                    <span className="min-w-0">
+                      <span className="font-display text-[1.25rem] font-bold tracking-[-0.015em]">
+                        {r.name}
+                        <ArrowIcon className="size-[0.8em]" />
+                      </span>
+                      <span className="mt-2 block text-muted-foreground">{r.summary}</span>
+                    </span>
+                    {r.icon && (
+                      <Icon3d
+                        name={r.icon}
+                        size={72}
+                        className="shrink-0 transition-transform duration-500 ease-decel group-hover:-translate-y-1 group-hover:rotate-[-6deg] motion-reduce:transition-none"
+                      />
+                    )}
                   </span>
-                  <span className="mt-2 block text-muted-foreground">{r.summary}</span>
                 </Link>
               </li>
             ))}

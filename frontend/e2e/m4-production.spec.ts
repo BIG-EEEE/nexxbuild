@@ -326,9 +326,11 @@ test.describe("contact page", () => {
       .evaluateAll((els) => els.map((e) => e.getAttribute("alt")));
     expect(heroImages.length).toBeGreaterThan(0);
     expect(heroImages.every((alt) => alt === "")).toBe(true);
-    // No email, phone, address or social links exist yet (decision D-11): none may be shown.
-    await expect(page.locator("main a[href^='mailto:'], main a[href^='tel:']")).toHaveCount(0);
-    await expect(page.locator("body")).not.toContainText(/@[a-z]+\.[a-z]/i);
+    // Only the details the owner supplied are shown: two emails (plus the form note) and two phones.
+    await expect(page.locator("main a[href^='mailto:']")).toHaveCount(3);
+    await expect(page.locator("main a[href^='tel:']")).toHaveCount(2);
+    // No social profiles or postal address have been supplied, so none is shown.
+    await expect(page.locator("main a[href*='facebook'], main a[href*='linkedin']")).toHaveCount(0);
   });
 
   test("the form has the enquiry fields, is labelled, and is honest that sending is off", async ({
@@ -350,7 +352,7 @@ test.describe("contact page", () => {
     expect(options).toContain("Mobile applications");
     expect(options).toContain("Not sure yet");
     await expect(page.getByRole("button", { name: "Send enquiry" })).toBeDisabled();
-    await expect(page.getByText(/Online enquiries open soon/)).toBeVisible();
+    await expect(page.getByText(/Online sending opens soon/)).toBeVisible();
   });
 
   test("validation explains each problem when the form is submitted", async ({ page }) => {
@@ -365,17 +367,104 @@ test.describe("contact page", () => {
     await expect(page.getByText(/Enter a full link/)).toBeVisible();
   });
 
-  test("the three link items and the work panel lead to real pages", async ({ page }) => {
+  test("the vital cards show the supplied emails, numbers and an active status", async ({
+    page,
+  }) => {
     await page.goto("/contact");
-    for (const [name, href] of [
-      ["Our services", "/services"],
-      ["How we work", "/#process"],
-      ["Our work", "/work"],
-    ] as const) {
-      await expect(
-        page.locator(`main a[href="${href}"]`, { hasText: new RegExp(`^${name}$`) }),
-      ).toHaveCount(1);
+    const card = (name: string) =>
+      page.locator("main li", { has: page.getByRole("heading", { level: 3, name }) });
+    const email = card("Email");
+    await expect(email.locator('a[href="mailto:enquiries@nexxbuild.org"]')).toHaveText(
+      "enquiries@nexxbuild.org",
+    );
+    await expect(email.locator('a[href="mailto:sales@nexxbuild.org"]')).toHaveText(
+      "sales@nexxbuild.org",
+    );
+    const phone = card("Contact");
+    await expect(phone.locator('a[href="tel:+233591932184"]')).toHaveText("+233 59 193 2184");
+    await expect(phone.locator('a[href="tel:+233535625178"]')).toHaveText("+233 53 562 5178");
+    const hours = card("Working hours");
+    // The status is stated in words; the dot beside it is decorative and pings.
+    await expect(hours.getByText("Active", { exact: true })).toBeVisible();
+    const dot = hours.locator(".nx-ping");
+    await expect(dot).toHaveCount(1);
+    expect(await dot.evaluate((el) => getComputedStyle(el).animationName)).toBe("nx-ping");
+  });
+
+  test("the status dot stops under reduced motion and when the pause control is used", async ({
+    browser,
+  }) => {
+    const reduced = await browser.newContext({ reducedMotion: "reduce" });
+    const p1 = await reduced.newPage();
+    await p1.goto("/contact");
+    expect(await p1.locator(".nx-ping").evaluate((el) => getComputedStyle(el).animationName)).toBe(
+      "none",
+    );
+    await reduced.close();
+    const page = await browser.newPage();
+    await page.goto("/contact");
+    await page.getByRole("button", { name: "Pause animations" }).click();
+    await expect(page.locator(".nx-ping")).toHaveCSS("animation-play-state", "paused");
+    await page.close();
+  });
+
+  test("the hero shows the CONTACT word on the far right and contact-themed icons", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/contact");
+    const word = page.locator("[data-decorative]", { hasText: "CONTACT" });
+    await expect(word).toBeVisible();
+    const panel = (await page
+      .locator('section[aria-labelledby="contact-title"] > div > div')
+      .first()
+      .boundingBox())!;
+    const box = (await word.boundingBox())!;
+    // Fully inside the panel, hugging its right edge, and clear of the breadcrumb tab at the bottom.
+    expect(box.x + box.width).toBeLessThanOrEqual(panel.x + panel.width);
+    expect(box.x + box.width).toBeGreaterThan(panel.x + panel.width - 60);
+    expect(box.y).toBeGreaterThanOrEqual(panel.y);
+    expect(box.y + box.height).toBeLessThan(panel.y + panel.height - 40);
+    const icons = await page
+      .locator('section[aria-labelledby="contact-title"] img')
+      .evaluateAll((els) => els.map((e) => e.getAttribute("src") ?? ""));
+    for (const name of ["chat-text", "mail", "call"]) {
+      expect(
+        icons.some((src) => src.includes(name)),
+        name,
+      ).toBe(true);
     }
+  });
+
+  test("the form accepts attachments by browsing or dropping, within stated limits", async ({
+    page,
+  }) => {
+    await page.goto("/contact");
+    await expect(page.getByText("Attach a file").first()).toBeVisible();
+    const input = page.locator('input[type="file"]');
+    await expect(input).toHaveAttribute("multiple", "");
+    await input.setInputFiles([
+      { name: "brief.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4 test") },
+      { name: "logo.png", mimeType: "image/png", buffer: Buffer.from("png-bytes") },
+    ]);
+    const list = page.getByRole("list", { name: "Attached files" });
+    await expect(list.getByRole("listitem")).toHaveCount(2);
+    await page.getByRole("button", { name: "Remove brief.pdf" }).click();
+    await expect(list.getByRole("listitem")).toHaveCount(1);
+    await expect(list).toContainText("logo.png");
+    // A type that is not accepted is refused and explained in words.
+    await input.setInputFiles({
+      name: "run.exe",
+      mimeType: "application/octet-stream",
+      buffer: Buffer.from("x"),
+    });
+    await expect(page.getByRole("alert").filter({ hasText: "run.exe" })).toContainText(
+      "not accepted",
+    );
+  });
+
+  test("the work panel leads to the work page", async ({ page }) => {
+    await page.goto("/contact");
     await expect(page.locator("main a[href='/work']", { hasText: "See our work" })).toHaveCount(1);
     expect(await page.locator("main section").last().locator("img").count()).toBe(2);
   });

@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { FolderOpen, Layers, Workflow } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { ContactCards } from "@/components/contact/contact-cards";
 import { ContactHero } from "@/components/contact/contact-hero";
 import { ContactFormPreview } from "@/components/sections/contact-form-preview";
 import { JsonLd } from "@/components/seo/json-ld";
-import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
@@ -31,9 +29,9 @@ const include = [
 /**
  * Contact page. The layout takes its cues from two references the owner supplied (a banner with a
  * vertical word and a corner breadcrumb; a form card beside an introduction; a row of three
- * contact-style items; a closing image panel), using only content that exists. There is no email,
- * phone, address, hours, map or social profile because none has been supplied (decision D-11), so
- * none is shown or invented; the three items link to pages instead.
+ * contact-style cards; a closing image panel). Email addresses and phone numbers were supplied by
+ * the owner on 2026-10-29 (config/site.ts). No postal address, opening hours, map or social profile
+ * has been supplied, so none is shown or invented.
  */
 export default async function ContactPage() {
   const env = getEnv();
@@ -44,31 +42,6 @@ export default async function ContactPage() {
   const covers = projects
     .flatMap((p) => (p.cover ? [{ name: p.name, cover: p.cover }] : []))
     .slice(0, 2);
-
-  const links = [
-    {
-      icon: Layers,
-      title: "Our services",
-      text: "Websites, stores, software, apps, automation and integration.",
-      href: "/services",
-    },
-    {
-      icon: Workflow,
-      title: "How we work",
-      text: "Seven steps from discovery to hand-off.",
-      href: "/#process",
-    },
-    ...(projects.length > 0
-      ? [
-          {
-            icon: FolderOpen,
-            title: "Our work",
-            text: `${projects.length} products we built end to end.`,
-            href: "/work",
-          },
-        ]
-      : []),
-  ];
 
   return (
     <>
@@ -118,25 +91,12 @@ export default async function ContactPage() {
         </Container>
       </section>
 
-      <section aria-label="Before you write" className="pb-16 md:pb-24">
+      <section aria-labelledby="reach-title" className="pb-16 md:pb-24">
         <Container>
-          <ul className="m-0 grid list-none gap-10 border-y border-border p-0 py-12 md:grid-cols-3 md:gap-6">
-            {links.map(({ icon: Icon, title, text, href }) => (
-              <li key={title} className="flex flex-col items-center text-center">
-                <span className="mb-5 grid size-14 place-items-center rounded-full bg-surface text-foreground">
-                  <Icon className="size-6" aria-hidden="true" />
-                </span>
-                <Link
-                  href={href}
-                  className="group nx-control rounded-chip font-display text-[1.25rem] font-bold tracking-[-0.015em]"
-                >
-                  {title}
-                  <ArrowIcon className="size-[0.8em]" />
-                </Link>
-                <p className="mt-2 max-w-[28ch] text-muted-foreground">{text}</p>
-              </li>
-            ))}
-          </ul>
+          <h2 id="reach-title" className="sr-only">
+            Ways to reach us
+          </h2>
+          <ContactCards />
         </Container>
       </section>
 

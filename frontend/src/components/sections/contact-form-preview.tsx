@@ -2,7 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { FileDrop } from "@/components/ui/file-drop";
 import { FormField, Input, Select, Textarea } from "@/components/ui/form-field";
+import { site } from "@/config/site";
 
 export type ProjectTypeOption = { value: string; label: string };
 
@@ -111,12 +113,20 @@ export function ContactFormPreview({ projectTypes }: { projectTypes: ProjectType
       <FormField label="A link to an example or your current site" error={errors.link}>
         {(c) => <Input name="link" type="url" inputMode="url" placeholder="https://" {...c} />}
       </FormField>
+      <FileDrop />
       <div className="flex flex-col items-start gap-3">
         <Button type="submit" variant="accent" withIcon disabled>
           Send enquiry
         </Button>
         <p id="form-note" className="text-label text-muted-foreground">
-          Online enquiries open soon. Sending is switched off in this build.
+          Online sending opens soon. Until then, email{" "}
+          <a
+            href={`mailto:${site.contact.emails[0]}`}
+            className="nx-control rounded-chip underline underline-offset-4"
+          >
+            {site.contact.emails[0]}
+          </a>{" "}
+          or call us.
         </p>
       </div>
     </form>
