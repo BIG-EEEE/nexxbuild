@@ -28,30 +28,33 @@ export function ContactHero() {
           </div>
 
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-            <Icon3d
-              name="chat-text"
-              size={200}
-              float
-              tilt={-6}
-              priority
-              className="absolute top-3 right-3 w-[8.5rem]! md:top-auto md:right-32 md:bottom-28 md:w-[12.5rem]!"
-            />
-            <Icon3d
-              name="mail"
-              size={120}
-              float
-              tilt={10}
-              delay={1.3}
-              className="absolute right-[8.5rem] bottom-32 hidden md:block lg:right-[22rem]"
-            />
-            <Icon3d
-              name="call"
-              size={110}
-              float
-              tilt={-8}
-              delay={2.2}
-              className="absolute bottom-28 right-[11rem] hidden lg:block xl:right-[17rem]"
-            />
+            {/* One cluster, level with the heading block: the three icons sit on a ring. */}
+            <div className="absolute top-3 right-3 md:top-auto md:right-24 md:bottom-28 xl:right-32 xl:h-[20rem] xl:w-[26rem]">
+              <Icon3d
+                name="chat-text"
+                size={200}
+                float
+                tilt={-6}
+                priority
+                className="w-[8.5rem]! md:w-[12.5rem]! xl:absolute xl:top-[3.75rem] xl:left-[13.6rem]"
+              />
+              <Icon3d
+                name="mail"
+                size={120}
+                float
+                tilt={10}
+                delay={1.3}
+                className="absolute top-[0.3rem] left-[5.8rem] hidden xl:block"
+              />
+              <Icon3d
+                name="call"
+                size={110}
+                float
+                tilt={-8}
+                delay={2.2}
+                className="absolute top-[12.5rem] left-[6.1rem] hidden xl:block"
+              />
+            </div>
             <span
               data-decorative
               className="absolute top-12 right-5 hidden rotate-180 font-display text-[3rem] leading-none font-bold tracking-[-0.02em] whitespace-nowrap text-transparent [-webkit-text-stroke:1.5px_rgb(255_255_255/0.7)] [writing-mode:vertical-rl] md:block lg:text-[3.5rem]"
