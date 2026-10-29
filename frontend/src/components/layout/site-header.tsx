@@ -26,7 +26,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
 
   return (
     <>
-      <header className="nx-blur sticky top-0 z-[60] py-2.5 max-lg:bg-background/90 max-lg:backdrop-blur-lg lg:top-3 lg:mt-3 lg:py-0">
+      <header className="sticky top-0 z-[60] bg-background py-2.5">
         <div className="mx-auto flex w-[min(96vw,1480px)] items-center justify-between gap-2 md:gap-3">
           <button
             ref={burgerRef}
@@ -56,7 +56,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
           <Link
             href="/"
             aria-label="NexxBuild home"
-            className="nx-blur flex h-12 items-center rounded-full px-3 md:h-[54px] md:px-5 lg:bg-surface/90 lg:backdrop-blur-sm"
+            className="nx-blur flex h-12 items-center rounded-full px-3 md:h-[54px] md:px-5"
           >
             <span className="hidden md:block">
               <Wordmark />
@@ -68,23 +68,23 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
 
           <nav
             aria-label="Primary"
-            className="nx-blur hidden gap-0.5 rounded-full border border-border bg-surface/90 p-1.5 backdrop-blur-sm lg:flex"
+            className="nx-blur hidden gap-0.5 rounded-full border border-border bg-surface/90 p-1.5 backdrop-blur-sm min-[1025px]:flex"
           >
             {items.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isCurrent(item.href) ? "page" : undefined}
-                className="group rounded-full px-5 py-3 text-[0.9375rem] font-medium text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground aria-[current]:bg-foreground/10 aria-[current]:text-foreground"
+                className="group relative rounded-full py-3 pr-[22px] pl-5 text-[0.9375rem] font-medium text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground aria-[current]:bg-foreground/10 aria-[current]:text-foreground"
               >
                 {item.label}
-                <ArrowIcon className="size-[11px]" />
+                <ArrowIcon className="absolute top-1/2 right-1.5 -mt-[5.5px] ml-0 size-[11px]" />
               </Link>
             ))}
           </nav>
 
           <div className="flex items-center gap-2 md:gap-2.5">
-            <ThemeToggle />
+            <ThemeToggle className="min-[1025px]:hidden" />
             <ButtonLink
               href={secondaryCta.href}
               variant="secondary"

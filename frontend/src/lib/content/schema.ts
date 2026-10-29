@@ -78,6 +78,8 @@ export const serviceSummarySchema = z.object({
   tier: z.enum(["primary", "supporting"]),
   order: z.number().int().nonnegative(),
   summary: z.string().min(1),
+  /** Root-relative path of the service's 3D icon (3dicons, CC0). Optional: a card renders without it. */
+  icon: z.string().startsWith("/").optional(),
   status: publicationStatusSchema,
 });
 

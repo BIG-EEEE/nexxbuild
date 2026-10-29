@@ -15,10 +15,19 @@ export const site = {
     compactDark: "/brand/nexxbuild-horizontal-compact-dark.svg",
   },
   /**
-   * Intentionally empty: no contact email, phone, address or social profiles have been
-   * supplied (decisions D-11, D-03). Structured data and the footer render only what exists.
+   * Supplied by the owner on 2026-10-29 (decision D-11, partly): two emails and two phone numbers.
+   * No postal address, opening hours or social profiles have been supplied, so none is shown.
+   * Structured data and the footer render only what exists.
    */
-  contact: { email: undefined as string | undefined },
+  contact: {
+    /** Primary address, used in structured data and the footer. */
+    email: "enquiries@nexxbuild.org" as string | undefined,
+    emails: ["enquiries@nexxbuild.org", "sales@nexxbuild.org"],
+    phones: [
+      { display: "+233 59 193 2184", tel: "+233591932184" },
+      { display: "+233 53 562 5178", tel: "+233535625178" },
+    ],
+  },
   social: [] as { label: string; href: string }[],
 } as const;
 

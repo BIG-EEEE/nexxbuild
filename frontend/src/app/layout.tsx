@@ -4,6 +4,7 @@ import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ThemeRail } from "@/components/theme/theme-rail";
 import { navItems } from "@/config/navigation";
 import { site } from "@/config/site";
 import { content } from "@/lib/content/repository";
@@ -67,6 +68,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <AnnouncementBar />
         <SiteHeader items={items} />
+        <ThemeRail />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>

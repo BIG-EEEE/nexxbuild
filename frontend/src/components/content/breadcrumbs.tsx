@@ -8,9 +8,15 @@ export type BreadcrumbItem = { name: string; href: string };
  * current page and is not a link. The same list feeds the BreadcrumbList JSON-LD, so what is shown
  * and what is declared cannot differ.
  */
-export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+export function Breadcrumbs({
+  items,
+  className = "mb-8 md:mb-10",
+}: {
+  items: BreadcrumbItem[];
+  className?: string;
+}) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-8 md:mb-10">
+    <nav aria-label="Breadcrumb" className={className}>
       <ol className="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-1 p-0 text-small text-muted-foreground">
         {items.map((item, i) => {
           const last = i === items.length - 1;

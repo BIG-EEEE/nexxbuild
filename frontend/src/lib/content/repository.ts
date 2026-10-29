@@ -79,6 +79,7 @@ const summaryOfService = (s: Service): ServiceSummary => ({
   tier: s.tier,
   order: s.order,
   summary: s.summary,
+  ...(s.icon ? { icon: s.icon } : {}),
   status: s.status,
 });
 

@@ -13,6 +13,7 @@ import type { Service } from "@/lib/content/schema";
 export const serviceFixtures: Service[] = [
   {
     slug: "website-design-development",
+    icon: "/3d/icons/computer.webp",
     name: "Website design and development",
     tier: "primary",
     order: 1,
@@ -83,6 +84,7 @@ export const serviceFixtures: Service[] = [
   },
   {
     slug: "ecommerce-development",
+    icon: "/3d/icons/bag.webp",
     name: "E-commerce and marketplaces",
     tier: "primary",
     order: 2,
@@ -151,6 +153,7 @@ export const serviceFixtures: Service[] = [
   },
   {
     slug: "custom-software-web-applications",
+    icon: "/3d/icons/cube.webp",
     name: "Custom software and web apps",
     tier: "primary",
     order: 3,
@@ -222,6 +225,7 @@ export const serviceFixtures: Service[] = [
   },
   {
     slug: "mobile-app-development",
+    icon: "/3d/icons/mobile.webp",
     name: "Mobile applications",
     tier: "primary",
     order: 4,
@@ -281,6 +285,7 @@ export const serviceFixtures: Service[] = [
   },
   {
     slug: "ai-business-automation",
+    icon: "/3d/icons/setting.webp",
     name: "AI and business automation",
     tier: "supporting",
     order: 5,
@@ -344,6 +349,7 @@ export const serviceFixtures: Service[] = [
   },
   {
     slug: "api-systems-integration",
+    icon: "/3d/icons/link.webp",
     name: "API and systems integration",
     tier: "supporting",
     order: 6,

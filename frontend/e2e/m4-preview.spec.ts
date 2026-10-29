@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
  */
 test.skip(process.env.E2E_MODE !== "preview", "preview-mode checks");
 
-const THEME_KEY = "nexxbuild-theme";
+const THEME_KEY = "nx-theme";
 const WIDTHS = [360, 390, 430, 768, 1024, 1440] as const;
 const PAGES = [
   "/services",
@@ -213,7 +213,9 @@ test.describe("navigation and history", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/work/qavero");
     const nav = page.getByRole("navigation", { name: "Primary" });
-    await expect(nav.getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "page");
+    // "Work" is the header button and the footer link, not a second nav link; About us is linked ahead of its page.
+    await expect(nav.getByRole("link", { name: "Work" })).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: "About us" })).toHaveAttribute("href", "/about");
     await expect(nav.getByRole("link", { name: "Services" })).not.toHaveAttribute(
       "aria-current",
       "page",
@@ -257,7 +259,10 @@ test.describe("theme on the new pages", () => {
     const page = await context.newPage();
     await page.goto("/services");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await page
+      .getByRole("button", { name: /^(switch to )?light theme$/i })
+      .locator("visible=true")
+      .click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.locator('main a[href="/services/mobile-app-development"]').first().click();
     await expect(page).toHaveURL(/mobile-app-development$/);

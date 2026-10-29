@@ -35,17 +35,22 @@ const project: ProjectSummary = {
 };
 
 describe("navigation", () => {
-  it("offers Work only when a project is visible", () => {
-    expect(navItems({ hasWork: true }).map((i) => i.label)).toEqual([
-      "Services",
-      "Work",
-      "Contact",
-    ]);
-    expect(navItems({ hasWork: false }).map((i) => i.label)).toEqual(["Services", "Contact"]);
+  it("offers About us instead of a second Work link (the Our work button covers Work)", () => {
+    const labels = ["Services", "About us", "Stack", "Process", "Reviews", "Contact"];
+    expect(navItems({ hasWork: true }).map((i) => i.label)).toEqual(labels);
+    expect(navItems({ hasWork: false }).map((i) => i.label)).toEqual(labels);
   });
 
-  it("links to real routes, not homepage anchors", () => {
-    for (const item of navItems({ hasWork: true })) expect(item.href.startsWith("/#")).toBe(false);
+  it("keeps the homepage header order (About us in place of Work); pages open as pages, sections open the homepage", () => {
+    const hrefs = Object.fromEntries(navItems({ hasWork: true }).map((i) => [i.label, i.href]));
+    expect(hrefs).toEqual({
+      Services: "/services",
+      "About us": "/about",
+      Stack: "/#stack",
+      Process: "/#process",
+      Reviews: "/#reviews",
+      Contact: "/contact",
+    });
   });
 });
 

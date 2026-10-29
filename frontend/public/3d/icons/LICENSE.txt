@@ -1,0 +1,4 @@
+These 3D icons are from 3dicons (https://3dicons.co), created by Vijay Verma (realvjy) and released
+under CC0 1.0 (public domain dedication): free for personal and commercial use, no attribution
+required. They are credited here as a courtesy. Fetched with the site's own download (transparent
+PNG, "dynamic" pose, colour style, 500 px) and converted to 400 px WebP with alpha for the web.
