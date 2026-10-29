@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { projectFixtures } from "@/content/projects";
 import { serviceFixtures } from "@/content/services";
@@ -89,6 +91,21 @@ describe("fixtures", () => {
     const descriptions = [...serviceFixtures, ...projectFixtures].map((r) => r.seo.description);
     expect(new Set(titles).size).toBe(titles.length);
     expect(new Set(descriptions).size).toBe(descriptions.length);
+  });
+});
+
+describe("3D icons", () => {
+  it("gives every service an icon that exists on disk, under the licensed folder", () => {
+    for (const s of serviceFixtures) {
+      expect(s.icon, s.slug).toMatch(/^\/3d\/icons\/[a-z-]+\.webp$/);
+      expect(existsSync(join(process.cwd(), "public", s.icon!)), s.slug).toBe(true);
+    }
+    expect(existsSync(join(process.cwd(), "public/3d/icons/LICENSE.txt"))).toBe(true);
+  });
+
+  it("uses a different icon for each service", () => {
+    const icons = serviceFixtures.map((s) => s.icon);
+    expect(new Set(icons).size).toBe(icons.length);
   });
 });
 

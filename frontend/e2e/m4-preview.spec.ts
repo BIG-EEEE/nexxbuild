@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
  */
 test.skip(process.env.E2E_MODE !== "preview", "preview-mode checks");
 
-const THEME_KEY = "nexxbuild-theme";
+const THEME_KEY = "nx-theme";
 const WIDTHS = [360, 390, 430, 768, 1024, 1440] as const;
 const PAGES = [
   "/services",
@@ -259,7 +259,10 @@ test.describe("theme on the new pages", () => {
     const page = await context.newPage();
     await page.goto("/services");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await page
+      .getByRole("button", { name: /^(switch to )?light theme$/i })
+      .locator("visible=true")
+      .click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.locator('main a[href="/services/mobile-app-development"]').first().click();
     await expect(page).toHaveURL(/mobile-app-development$/);

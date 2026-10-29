@@ -46,20 +46,14 @@ describe("sitemap source", () => {
 });
 
 describe("structured data", () => {
-  it("emits no invented facts", () => {
+  it("emits no invented facts: only the supplied email and telephone, nothing else", () => {
     const org = organizationJsonLd("https://nexxbuild.org");
     expect(org["@type"]).toBe("Organization");
-    for (const forbidden of [
-      "address",
-      "telephone",
-      "aggregateRating",
-      "review",
-      "foundingDate",
-      "sameAs",
-      "email",
-    ]) {
+    for (const forbidden of ["address", "aggregateRating", "review", "foundingDate", "sameAs"]) {
       expect(org).not.toHaveProperty(forbidden);
     }
+    expect(org.email).toBe("enquiries@nexxbuild.org");
+    expect(org.telephone).toBe("+233591932184");
   });
 
   it("links the website to the organization", () => {

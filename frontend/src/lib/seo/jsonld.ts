@@ -3,8 +3,9 @@ import { absoluteUrl } from "./urls";
 
 /**
  * JSON-LD builders. Rules (docs/SEO-STRATEGY.md): output only facts that exist and are visible or
- * verified. There is deliberately no address, phone, rating, review, price, founding date, client
- * count or sameAs list here. Add a field only when the value is real and the CMS supplies it.
+ * verified. There is deliberately no address, rating, review, price, founding date, client count or
+ * sameAs list here. Email and telephone are the numbers the owner supplied (config/site.ts). Add a
+ * field only when the value is real and the CMS supplies it.
  */
 export function organizationJsonLd(origin: string) {
   return {
@@ -17,6 +18,7 @@ export function organizationJsonLd(origin: string) {
     description: site.description,
     slogan: site.tagline,
     ...(site.contact.email ? { email: site.contact.email } : {}),
+    ...(site.contact.phones[0] ? { telephone: site.contact.phones[0].tel } : {}),
     ...(site.social.length ? { sameAs: site.social.map((s) => s.href) } : {}),
   };
 }
