@@ -1,5 +1,7 @@
 import type { z } from "zod";
 import type { titledTextSchema } from "@/lib/content/schema";
+import { Icon } from "@/components/icons/icon";
+import { iconForTitle } from "@/components/icons/icon-for";
 
 type Step = z.infer<typeof titledTextSchema>;
 
@@ -16,6 +18,12 @@ export function ProcessList({ steps }: { steps: readonly Step[] }) {
             {i + 1}
           </span>
           <div>
+            <span
+              aria-hidden="true"
+              className="mb-4 grid size-11 place-items-center rounded-[12px] border border-border bg-surface text-highlight"
+            >
+              <Icon name={iconForTitle(step.title)} size={22} />
+            </span>
             <h3 className="mb-1.5 font-display text-[1.25rem] leading-tight font-bold tracking-[-0.015em]">
               {step.title}
             </h3>

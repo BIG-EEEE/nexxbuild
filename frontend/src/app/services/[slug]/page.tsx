@@ -6,6 +6,8 @@ import { Icon3d } from "@/components/content/icon-3d";
 import { PageHero } from "@/components/content/page-hero";
 import { PreviewNotice } from "@/components/content/preview-notice";
 import { ProcessList } from "@/components/content/process-list";
+import { Icon } from "@/components/icons/icon";
+import { iconForTitle } from "@/components/icons/icon-for";
 import { ProjectCard } from "@/components/content/project-card";
 import { SplitSection, WideSection } from "@/components/content/split-section";
 import { TechChips } from "@/components/content/tech-chips";
@@ -153,6 +155,12 @@ export default async function ServicePage({ params }: Props) {
         <ul className="m-0 grid list-none gap-x-10 p-0 md:grid-cols-2">
           {service.deliverables.map((item) => (
             <li key={item.title} className="border-t border-border py-6">
+              <span
+                aria-hidden="true"
+                className="mb-4 grid size-11 place-items-center rounded-[12px] border border-border bg-surface text-highlight"
+              >
+                <Icon name={iconForTitle(item.title)} size={22} />
+              </span>
               <h3 className="mb-1.5 font-display text-[1.25rem] leading-tight font-bold tracking-[-0.015em]">
                 {item.title}
               </h3>
