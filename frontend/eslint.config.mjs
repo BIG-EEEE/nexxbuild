@@ -13,5 +13,7 @@ export default defineConfig([
     "next-env.d.ts",
     "playwright-report/**",
     "test-results/**",
+    // The approved M1 homepage is served verbatim from public/m1, including a vendored, minified three.js.
+    "public/m1/**",
   ]),
 ]);

@@ -8,6 +8,11 @@ export type RouteEntry = {
   /** "live" = implemented in this repo. "planned" = scheduled for a later milestone. */
   status: "live" | "planned";
   indexable: boolean;
+  /**
+   * The route is listed in the sitemap only when this content exists and is visible. /work lists
+   * projects, so it is left out while every project waits for approval.
+   */
+  requiresContent?: "projects";
   milestone: string;
   changeFrequency?: "weekly" | "monthly" | "yearly";
   priority?: number;
@@ -28,8 +33,23 @@ export const routes: RouteEntry[] = [
     indexable: false,
     milestone: "M2 form foundation, M6 enquiries",
   },
-  { path: "/services", status: "planned", indexable: true, milestone: "M4" },
-  { path: "/work", status: "planned", indexable: true, milestone: "M4" },
+  {
+    path: "/services",
+    status: "live",
+    indexable: true,
+    milestone: "M4",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  {
+    path: "/work",
+    status: "live",
+    indexable: true,
+    requiresContent: "projects",
+    milestone: "M4",
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
   { path: "/about", status: "planned", indexable: true, milestone: "M7" },
   { path: "/process", status: "planned", indexable: true, milestone: "M7" },
   { path: "/privacy", status: "planned", indexable: true, milestone: "M7" },

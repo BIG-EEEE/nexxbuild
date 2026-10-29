@@ -1,3 +1,8 @@
+/**
+ * Shell tests. "/" is now the approved M1 mockup served verbatim from /m1 (next.config.ts rewrite), so
+ * the React shell (header, menu, theme, footer, motion, metadata helpers) is exercised through
+ * /services, which renders inside the same layout. The mockup itself is covered by e2e/m4-production.spec.ts.
+ */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -14,13 +19,13 @@ test.describe("theme", () => {
   test("first-time visitors get dark, even when the system prefers light", async ({ browser }) => {
     const context = await browser.newContext({ colorScheme: "light" });
     const page = await context.newPage();
-    await page.goto("/");
+    await page.goto("/services");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await context.close();
   });
 
   test("light choice persists across reload with no dark flash", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/services");
     await page.getByRole("button", { name: "Switch to light theme" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     expect(await page.evaluate((k) => localStorage.getItem(k), THEME_KEY)).toBe("light");
@@ -49,7 +54,7 @@ test.describe("theme", () => {
         },
       });
     });
-    await page.goto("/");
+    await page.goto("/services");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.getByRole("button", { name: "Switch to light theme" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
@@ -59,10 +64,10 @@ test.describe("theme", () => {
 for (const theme of ["dark", "light"] as const) {
   test.describe(`${theme} theme layout`, () => {
     for (const width of WIDTHS) {
-      test(`no horizontal overflow at ${width}px on /, /contact and a 404`, async ({ page }) => {
+      test(`no horizontal overflow at ${width}px on /services, /contact and a 404`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await page.addInitScript(([k, t]) => localStorage.setItem(k!, t!), [THEME_KEY, theme]);
-        for (const path of ["/", "/contact", "/does-not-exist"]) {
+        for (const path of ["/services", "/contact", "/does-not-exist"]) {
           await page.goto(path);
           await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
           expect(await noHorizontalOverflow(page), `${path} @${width}`).toBeLessThanOrEqual(0);
@@ -73,7 +78,7 @@ for (const theme of ["dark", "light"] as const) {
     test("passes axe (WCAG 2.2 AA tags)", async ({ page }) => {
       test.setTimeout(90_000);
       await page.addInitScript(([k, t]) => localStorage.setItem(k!, t!), [THEME_KEY, theme]);
-      for (const path of ["/", "/contact"]) {
+      for (const path of ["/services", "/contact"]) {
         await page.goto(path);
         await page.waitForLoadState("networkidle");
         const results = await new AxeBuilder({ page })
@@ -92,7 +97,7 @@ for (const theme of ["dark", "light"] as const) {
 
 test.describe("navigation", () => {
   test("skip link moves focus to main", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/services");
     await page.keyboard.press("Tab");
     const skip = page.getByRole("link", { name: "Skip to main content" });
     await expect(skip).toBeFocused();
@@ -102,7 +107,7 @@ test.describe("navigation", () => {
 
   test("menu opens, traps focus, closes with Escape and returns focus", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
-    await page.goto("/");
+    await page.goto("/services");
     const burger = page.getByRole("button", { name: "Open menu" });
     await burger.click();
     const dialog = page.getByRole("dialog", { name: "Site menu" });
@@ -122,7 +127,7 @@ test.describe("navigation", () => {
 
   test("menu links are not reachable by keyboard while closed", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
-    await page.goto("/");
+    await page.goto("/services");
     const reachable = await page.evaluate(() => {
       const dialog = document.getElementById("site-menu")!;
       return dialog.hasAttribute("inert") && getComputedStyle(dialog).visibility === "hidden";
@@ -130,21 +135,11 @@ test.describe("navigation", () => {
     expect(reachable).toBe(true);
   });
 
-  test("scroll-spy highlights the section in view and tolerates unknown ids", async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/");
-    await page.locator("#services").scrollIntoViewIfNeeded();
-    await page.evaluate(() => document.getElementById("services")!.scrollIntoView());
-    await expect(
-      page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Services" }),
-    ).toHaveAttribute("aria-current", "location");
-  });
-
   test("every keyboard stop is on top and on screen when focused (M1 'covered focus' regression)", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/");
+    await page.goto("/services");
     const covered: string[] = [];
     for (let i = 0; i < 40; i++) {
       await page.keyboard.press("Tab");
@@ -187,7 +182,7 @@ test.describe("navigation", () => {
 
 test.describe("motion", () => {
   test("pause control stops the announcement marquee", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/services");
     const track = page.locator(".nx-ambient").first();
     await expect(track).toHaveCSS("animation-play-state", "running");
     await page.getByRole("button", { name: "Pause animations" }).click();
@@ -198,7 +193,7 @@ test.describe("motion", () => {
   test("reduced motion removes loops and reveal hiding", async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: "reduce" });
     const page = await context.newPage();
-    await page.goto("/");
+    await page.goto("/services");
     await expect(page.locator(".nx-ambient").first()).toHaveCSS("animation-name", "none");
     // Everything is visible without scrolling through it.
     const hidden = await page.evaluate(
@@ -214,11 +209,9 @@ test.describe("motion", () => {
   test("content is visible with JavaScript disabled", async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    await page.goto("/");
+    await page.goto("/services");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "One partner. Six capabilities." }),
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Things we build" })).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "Website design and development" }),
     ).toBeVisible();
@@ -227,15 +220,15 @@ test.describe("motion", () => {
 });
 
 test.describe("seo (production build)", () => {
-  test("home metadata, canonical, robots and structured data", async ({ page }) => {
-    await page.goto("/");
-    await expect(page).toHaveTitle("NexxBuild: Built for What's Next.");
+  test("services metadata, canonical, robots and structured data", async ({ page }) => {
+    await page.goto("/services");
+    await expect(page).toHaveTitle("Services | NexxBuild");
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
-    expect(canonical).toBe("http://127.0.0.1:3100");
+    expect(canonical).toBe("http://127.0.0.1:3100/services");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      /\/og\/og-image-1200x630\.png$/,
+      //og/og-image-1200x630.png$/,
     );
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
       "content",
@@ -244,12 +237,12 @@ test.describe("seo (production build)", () => {
 
     const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
     const parsed = blocks.flatMap((b) => [JSON.parse(b)].flat());
-    expect(parsed.map((p) => p["@type"]).sort()).toEqual(["Organization", "WebSite"]);
+    expect(parsed.map((p) => p["@type"])).toEqual(["BreadcrumbList"]);
     expect(JSON.stringify(parsed)).not.toMatch(/address|telephone|aggregateRating|review/i);
   });
 
   test("exactly one h1 and no skipped heading levels", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/services");
     const levels = await page.evaluate(() =>
       [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((h) => Number(h.tagName[1])),
     );
@@ -277,7 +270,21 @@ test.describe("seo (production build)", () => {
 
     const sitemap = await (await request.get("/sitemap.xml")).text();
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs).toEqual(["http://127.0.0.1:3100"]);
+    expect(locs).toEqual([
+      "http://127.0.0.1:3100",
+      "http://127.0.0.1:3100/services",
+      "http://127.0.0.1:3100/work",
+      "http://127.0.0.1:3100/services/website-design-development",
+      "http://127.0.0.1:3100/services/ecommerce-development",
+      "http://127.0.0.1:3100/services/custom-software-web-applications",
+      "http://127.0.0.1:3100/services/mobile-app-development",
+      "http://127.0.0.1:3100/services/ai-business-automation",
+      "http://127.0.0.1:3100/services/api-systems-integration",
+      "http://127.0.0.1:3100/work/afrimall",
+      "http://127.0.0.1:3100/work/photonnic",
+      "http://127.0.0.1:3100/work/qavero",
+      "http://127.0.0.1:3100/work/cadence-storefront",
+    ]);
   });
 
   test("unknown routes return 404 with a recovery link", async ({ page }) => {
@@ -290,13 +297,6 @@ test.describe("seo (production build)", () => {
     expect((await request.get("/api/health")).status()).toBe(200);
     expect((await request.post("/api/revalidate", { data: {} })).status()).toBe(503);
   });
-
-  test("production hides development fixtures", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByText("Development preview")).toHaveCount(0);
-    await expect(page.getByText("Afrimall")).toHaveCount(0);
-    await expect(page.getByText("Case studies are coming soon")).toBeVisible();
-  });
 });
 
 test.describe("security", () => {
@@ -306,7 +306,7 @@ test.describe("security", () => {
       if (r.url().includes("/_next/static/") && r.url().endsWith(".js"))
         bodies.push(await r.text().catch(() => ""));
     });
-    await page.goto("/");
+    await page.goto("/services");
     await page.waitForLoadState("networkidle");
     const all = bodies.join("\n");
     expect(all).not.toMatch(/REVALIDATE_SECRET|API_BASE_URL/);

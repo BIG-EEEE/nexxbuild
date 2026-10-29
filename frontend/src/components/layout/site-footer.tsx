@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { primaryCta } from "@/config/navigation";
-import { services, site } from "@/config/site";
+import { site } from "@/config/site";
+import { content } from "@/lib/content/repository";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { Container } from "@/components/ui/container";
 import { Wordmark } from "./logo";
@@ -10,27 +11,31 @@ import { Wordmark } from "./logo";
  * planned pages (About, Process, Privacy, Terms) and contact details are NOT invented here; they
  * appear when their milestone ships and the owner supplies the values (D-11).
  */
-const columns = [
-  {
-    heading: "Services",
-    links: services.map((s) => ({ label: s.name, href: "/#services" })),
-  },
-  {
-    heading: "Company",
-    links: [{ label: "Work", href: "/#work" }],
-  },
-  {
-    heading: "Contact",
-    links: [
-      { label: primaryCta.label, href: primaryCta.href },
-      ...(site.contact.email
-        ? [{ label: site.contact.email, href: `mailto:${site.contact.email}` }]
-        : []),
-    ],
-  },
-];
+export async function SiteFooter({ hasWork }: { hasWork: boolean }) {
+  const services = await content().getServices();
+  const columns = [
+    {
+      heading: "Services",
+      links: [
+        { label: "All services", href: "/services" },
+        ...services.map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
+      ],
+    },
+    {
+      heading: "Company",
+      links: hasWork ? [{ label: "Work", href: "/work" }] : [],
+    },
+    {
+      heading: "Contact",
+      links: [
+        { label: primaryCta.label, href: primaryCta.href },
+        ...(site.contact.email
+          ? [{ label: site.contact.email, href: `mailto:${site.contact.email}` }]
+          : []),
+      ],
+    },
+  ];
 
-export function SiteFooter() {
   return (
     <footer className="mt-20 border-t border-border pt-16 pb-10 md:mt-32">
       <Container>
@@ -41,24 +46,26 @@ export function SiteFooter() {
               {site.tagline} Software, web and automation.
             </p>
           </div>
-          {columns.map((col) => (
-            <div key={col.heading}>
-              <p className="mb-3.5 font-display text-sm text-foreground">{col.heading}</p>
-              <ul className="m-0 flex list-none flex-col p-0">
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="group flex min-h-11 items-center rounded-chip text-muted-foreground transition-colors hover:text-foreground md:min-h-8"
-                    >
-                      {link.label}
-                      <ArrowIcon className="ml-1.5" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {columns
+            .filter((col) => col.links.length > 0)
+            .map((col) => (
+              <div key={col.heading}>
+                <p className="mb-3.5 font-display text-sm text-foreground">{col.heading}</p>
+                <ul className="m-0 flex list-none flex-col p-0">
+                  {col.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="group flex min-h-11 items-center rounded-chip text-muted-foreground transition-colors hover:text-foreground md:min-h-8"
+                      >
+                        {link.label}
+                        <ArrowIcon className="ml-1.5" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
         </div>
 
         {/* Decorative watermark (WCAG 1.4.3 exempts pure decoration), hence the data-decorative marker

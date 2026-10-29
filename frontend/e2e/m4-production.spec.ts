@@ -1,0 +1,267 @@
+import { expect, test } from "@playwright/test";
+
+/**
+ * M4 in PRODUCTION mode (APP_ENV=production, CONTENT_PREVIEW=false): what visitors and search
+ * engines get. Services and the four approved projects are public. The hiding mechanism for
+ * unapproved projects (status "review") is covered by the unit tests in
+ * src/lib/content/content.test.ts, because every shipped record is now published.
+ * Run with E2E_MODE=production (the default).
+ */
+test.skip(process.env.E2E_MODE === "preview", "production-mode checks");
+
+const SERVICES = [
+  "website-design-development",
+  "ecommerce-development",
+  "custom-software-web-applications",
+  "mobile-app-development",
+  "ai-business-automation",
+  "api-systems-integration",
+] as const;
+const PROJECTS = ["afrimall", "photonnic", "qavero", "cadence-storefront"] as const;
+
+test.describe("services in production", () => {
+  test("overview lists the six services, each linking to its own page", async ({ page }) => {
+    const response = await page.goto("/services");
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/What we build/);
+    for (const slug of SERVICES) {
+      await expect(page.locator(`main a[href="/services/${slug}"]`).first()).toBeVisible();
+    }
+    await expect(page.getByRole("heading", { level: 2, name: "Things we build" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: /Capabilities/ })).toBeVisible();
+    await expect(page.getByText("Preview only")).toHaveCount(0);
+  });
+
+  test("overview shows the four projects behind the services", async ({ page }) => {
+    await page.goto("/services");
+    await expect(page.getByRole("heading", { name: /Work behind these services/ })).toBeVisible();
+    for (const slug of PROJECTS) {
+      await expect(page.locator(`#work a[href="/work/${slug}"]`)).toHaveCount(1);
+    }
+  });
+
+  for (const slug of SERVICES) {
+    test(`service page ${slug} renders with metadata and a way to enquire`, async ({ page }) => {
+      const response = await page.goto(`/services/${slug}`);
+      expect(response?.status()).toBe(200);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Services");
+      expect(await page.locator("title").textContent()).toMatch(/\| NexxBuild$/);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        new RegExp(`/services/${slug}$`),
+      );
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        "content",
+        /^index, follow/,
+      );
+      await expect(page.locator('main a[href="/contact"]').first()).toBeVisible();
+    });
+  }
+
+  test("service titles and descriptions are all different", async ({ page }) => {
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const slug of SERVICES) {
+      await page.goto(`/services/${slug}`);
+      titles.add((await page.locator("title").textContent()) ?? "");
+      descriptions.add(
+        (await page.locator('meta[name="description"]').getAttribute("content")) ?? "",
+      );
+    }
+    expect(titles.size).toBe(SERVICES.length);
+    expect(descriptions.size).toBe(SERVICES.length);
+  });
+
+  test("related work is attached only to the services a project evidences", async ({ page }) => {
+    await page.goto("/services/mobile-app-development");
+    await expect(page.locator("#related-work a[href^='/work/']")).toHaveCount(1);
+    await expect(page.locator("#related-work a[href='/work/photonnic']")).toHaveCount(1);
+    await page.goto("/services/custom-software-web-applications");
+    await expect(page.locator("#related-work a[href^='/work/']")).toHaveCount(2);
+    // Nothing evidences API integration (storefront payments are unconfirmed): no related work.
+    await page.goto("/services/api-systems-integration");
+    await expect(page.getByRole("heading", { name: "Related work" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Related services" })).toBeVisible();
+  });
+
+  test("service JSON-LD is a Service plus a BreadcrumbList and states no invented facts", async ({
+    page,
+  }) => {
+    await page.goto("/services/mobile-app-development");
+    const blocks = (
+      await page
+        .locator('script[type="application/ld+json"]')
+        .evaluateAll((els) => els.map((e) => JSON.parse(e.textContent ?? "{}")))
+    ).flat();
+    expect(blocks.map((b) => b["@type"]).sort()).toEqual(["BreadcrumbList", "Service"]);
+    const service = blocks.find((b) => b["@type"] === "Service");
+    for (const forbidden of ["offers", "aggregateRating", "review", "areaServed", "priceRange"]) {
+      expect(service).not.toHaveProperty(forbidden);
+    }
+    const crumbs = blocks.find((b) => b["@type"] === "BreadcrumbList");
+    expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual([
+      "Home",
+      "Services",
+      "Mobile applications",
+    ]);
+  });
+});
+
+test.describe("portfolio in production", () => {
+  test("the work page lists the four projects and is indexable", async ({ page }) => {
+    const response = await page.goto("/work");
+    expect(response?.status()).toBe(200);
+    for (const slug of PROJECTS) {
+      await expect(page.locator(`main a[href="/work/${slug}"]`)).toHaveCount(1);
+    }
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index, follow/);
+    await expect(page.locator("body")).not.toContainText(/bizma/i);
+    await expect(page.locator("body")).not.toContainText(/cadence admin/i);
+    await expect(page.getByText("Preview only")).toHaveCount(0);
+  });
+
+  for (const slug of PROJECTS) {
+    test(`project page ${slug} is public, indexable and states no invented result`, async ({
+      page,
+    }) => {
+      const response = await page.goto(`/work/${slug}`);
+      expect(response?.status()).toBe(200);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        "content",
+        /^index, follow/,
+      );
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        new RegExp(`/work/${slug}$`),
+      );
+      await expect(page.getByText("Preview only")).toHaveCount(0);
+      await expect(page.getByRole("heading", { name: "Results" })).toHaveCount(0);
+      await expect(page.getByRole("link", { name: /Visit the live site/ })).toHaveCount(0);
+      const blocks = (
+        await page
+          .locator('script[type="application/ld+json"]')
+          .evaluateAll((els) => els.map((e) => JSON.parse(e.textContent ?? "{}")))
+      ).flat();
+      expect(blocks.map((b) => b["@type"]).sort()).toEqual(["BreadcrumbList", "CreativeWork"]);
+      for (const k of ["author", "creator", "datePublished", "aggregateRating", "review"]) {
+        expect(blocks.find((b) => b["@type"] === "CreativeWork")).not.toHaveProperty(k);
+      }
+    });
+  }
+
+  test("project pages link to the services they evidence", async ({ page }) => {
+    await page.goto("/work/qavero");
+    const delivered = await page
+      .locator("#overview a[href^='/services/']")
+      .evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+    expect(delivered).toEqual([
+      "/services/custom-software-web-applications",
+      "/services/ai-business-automation",
+    ]);
+  });
+
+  test("unknown service and project slugs return 404 with a recovery link", async ({ page }) => {
+    for (const path of ["/services/not-a-service", "/work/not-a-project"]) {
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(404);
+      await expect(page.getByRole("link", { name: "Go to the homepage" })).toBeVisible();
+    }
+  });
+
+  test("navigation and footer offer Work and the six services", async ({ page }) => {
+    await page.goto("/services");
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link")).toHaveText([
+      "Services",
+      "Work",
+      "Contact",
+    ]);
+    await expect(page.locator('footer a[href="/work"]')).toHaveCount(1);
+    await expect(page.locator('footer a[href^="/services/"]')).toHaveCount(SERVICES.length);
+  });
+});
+
+test.describe("sitemap and robots in production", () => {
+  test("sitemap lists every public page and nothing else", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1] ?? "");
+    const paths = locs.map((l) => new URL(l).pathname);
+    expect(paths).toContain("/");
+    expect(paths).toContain("/services");
+    expect(paths).toContain("/work");
+    for (const slug of SERVICES) expect(paths).toContain(`/services/${slug}`);
+    for (const slug of PROJECTS) expect(paths).toContain(`/work/${slug}`);
+    expect(paths).not.toContain("/contact");
+    expect(new Set(paths).size).toBe(paths.length);
+    for (const l of locs) {
+      expect(l).toBe(l.toLowerCase());
+      expect(l.endsWith("/") && new URL(l).pathname !== "/").toBe(false);
+    }
+  });
+
+  test("robots.txt still allows crawling and points at the sitemap", async ({ request }) => {
+    const txt = await (await request.get("/robots.txt")).text();
+    expect(txt).toMatch(/Allow: \//);
+    expect(txt).toMatch(/Sitemap: .*\/sitemap\.xml/);
+  });
+});
+
+test.describe("homepage is the approved mockup, linked to the new pages", () => {
+  test("/ still serves the approved M1 mockup, not an M4 page", async ({ page }) => {
+    const response = await page.goto("/");
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("heading", { name: "Selected work" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "One partner. Six capabilities." }),
+    ).toBeVisible();
+    await expect(page.locator('a[href="#main"]')).toHaveCount(0);
+  });
+
+  test("project and service titles lead to their pages", async ({ page }) => {
+    await page.goto("/");
+    for (const slug of PROJECTS) {
+      await expect(page.locator(`#work a.tl[href="/work/${slug}"]`)).toHaveCount(1);
+    }
+    for (const slug of SERVICES) {
+      await expect(page.locator(`#services a.tl[href="/services/${slug}"]`)).toHaveCount(1);
+    }
+  });
+
+  test("work buttons lead to /work and the footer reaches the service pages", async ({ page }) => {
+    await page.goto("/");
+    expect(await page.locator('a[href="/work"]').count()).toBeGreaterThanOrEqual(5);
+    for (const slug of [
+      "website-design-development",
+      "ecommerce-development",
+      "custom-software-web-applications",
+      "ai-business-automation",
+    ]) {
+      await expect(page.locator(`footer a[href="/services/${slug}"]`)).toHaveCount(1);
+    }
+  });
+
+  test("every start-a-project button leads to the contact page", async ({ page }) => {
+    await page.goto("/");
+    // Header, phone menu, hero, final call to action and footer: none may be a dead "#" or an anchor.
+    expect(await page.locator('a[href="/contact"]').count()).toBe(5);
+    await expect(
+      page.locator('a.btn-a[href="#contact"], a.btn-a[href="#"], a.btn-p[href="#contact"]'),
+    ).toHaveCount(0);
+    await page.getByRole("link", { name: "Start a project" }).first().click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await page.goBack();
+    await page.getByRole("link", { name: "Tell us about your project" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+  });
+
+  test("clicking a project title and a service title navigates", async ({ page }) => {
+    await page.goto("/");
+    await page.locator('#work a.tl[href="/work/qavero"]').click();
+    await expect(page).toHaveURL(/\/work\/qavero$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Qavero" })).toBeVisible();
+    await page.goBack();
+    await page.locator('#services a.tl[href="/services/mobile-app-development"]').click();
+    await expect(page).toHaveURL(/\/services\/mobile-app-development$/);
+  });
+});

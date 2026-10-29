@@ -35,3 +35,6 @@ Admin host (`admin.<domain>`), staging host, `/api/*`, thank-you page (noindex),
 
 ## Per-page indexing notes
 Canonical to itself, one H1, breadcrumbs on services and work, unique title/description, Open Graph image from the kit (`og-image-1200x630.png`) until per-page images exist.
+
+## Implementation status (M4, 2026-10-29)
+Built on branch `m4-services-portfolio`: `/services`, the six `/services/{slug}` pages, `/work` and the four `/work/{slug}` pages. Services are public. `/work` and the project pages are hidden in production (404, not in the sitemap, not in navigation) until each project is approved for publication; `/work` is indexable only while at least one project is public.

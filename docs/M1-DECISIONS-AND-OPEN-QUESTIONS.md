@@ -30,3 +30,9 @@ Status key: **Open** needs the owner; **Assumed** documented assumption, can pro
 | D-24 | Default colour theme | First impression and brand feel | Dark first for all visitors; light opt-in via the toggle, not driven by the system setting | Yes | **Decided** by owner |
 
 Do not block M2 on D-18 to D-20 or D-23.
+
+## Update 2026-10-29 (M4): publication safeguard in code
+The four project pages exist (`/work/[slug]`) but every project record is `status: "review"`. In production a review record has no page (404), no card, no link, no screenshot and no sitemap entry; it is visible only in a non-production preview (`CONTENT_PREVIEW=true`). **D-09 (permission to publish screenshots) and D-22 (credit for KMD-built work) are still open and now gate the public portfolio pages.** To publish a project, record the permission here, then change that record's status to `published` in `frontend/src/content/projects.ts`. The approved homepage still shows the four projects (owner instruction of 2026-10-28); whether to keep that while the pages are hidden is an owner decision (`M4-IMPLEMENTATION-REPORT.md`, section 12).
+
+## Update 2026-10-29 (later): projects published on the owner's instruction
+The owner instructed in chat that the homepage link to the new pages and that the work be deployed. The four projects were therefore switched to `published`. **D-09 and D-22 remain open: no written client or reviewer permission is recorded.** The pages can be withdrawn at any time by setting a project's status back to `review` in `frontend/src/content/projects.ts`.

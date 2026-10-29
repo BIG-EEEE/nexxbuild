@@ -52,3 +52,53 @@ export function breadcrumbJsonLd(origin: string, crumbs: Crumb[]) {
 export function serialiseJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+/**
+ * A single service page. `provider` points at the Organization already declared on every page
+ * (@id), so the Organization is not duplicated. No price, rating, review or area is stated.
+ */
+export function serviceJsonLd(
+  origin: string,
+  service: { slug: string; name: string; description: string },
+) {
+  const url = absoluteUrl(origin, `/services/${service.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.name,
+    serviceType: service.name,
+    description: service.description,
+    url,
+    provider: { "@id": `${origin}/#organization` },
+  };
+}
+
+/**
+ * A project page as a CreativeWork. Deliberately no author, creator, client, date or result:
+ * attribution (decision D-22) and verified outcomes are not recorded, so none is claimed.
+ */
+export function projectJsonLd(
+  origin: string,
+  project: {
+    slug: string;
+    name: string;
+    description: string;
+    imageUrl?: string;
+    keywords?: string[];
+  },
+) {
+  const url = absoluteUrl(origin, `/work/${project.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${url}#project`,
+    name: project.name,
+    description: project.description,
+    url,
+    inLanguage: site.locale,
+    ...(project.imageUrl ? { image: absoluteUrl(origin, project.imageUrl) } : {}),
+    ...(project.keywords?.length ? { keywords: project.keywords.join(", ") } : {}),
+    isPartOf: { "@id": `${origin}/#website` },
+  };
+}
