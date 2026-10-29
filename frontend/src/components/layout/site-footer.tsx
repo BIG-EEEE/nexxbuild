@@ -44,7 +44,7 @@ export async function SiteFooter({ hasWork }: { hasWork: boolean }) {
   ];
 
   return (
-    <footer className="mt-20 border-t border-border pt-16 pb-10 md:mt-32">
+    <footer className="mt-20 border-t border-border pt-16 pb-24 md:mt-32 md:pb-10">
       <Container>
         <div className="grid gap-10 max-md:grid-cols-2 md:grid-cols-[1.6fr_repeat(3,1fr)]">
           <div className="max-md:col-span-full">
