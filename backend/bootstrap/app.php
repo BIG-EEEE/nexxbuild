@@ -8,6 +8,7 @@ use App\Http\Middleware\ForceFileSessionForInstaller;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\OpportunisticScheduler;
 use App\Http\Middleware\RestrictDemoActions;
+use App\Http\Middleware\RestrictToCmsModules;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -37,6 +38,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // un-installed deploy hits Authenticate first and redirects to
         // /login instead of /install — exactly the "confusing auth error"
         // the installer exists to prevent.
+        // Headless mode: only NexxBuild's CMS pages exist under /portal (App\Support\Cms\Modules). Global,
+        // not part of the web group, so a wrong-method request also gets the same 404 instead of the
+        // router's 405 (route middleware only runs once a route has matched).
+        $middleware->prepend(RestrictToCmsModules::class);
+
         $middleware->web(prepend: [
             EnsureApplicationIsInstalled::class,
             ForceFileSessionForInstaller::class,

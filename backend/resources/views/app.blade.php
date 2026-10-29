@@ -32,6 +32,7 @@
     @endif
 
     <link rel="manifest" href="{{ route('manifest') }}">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <meta name="theme-color" content="{{ $settings->accent_color ?? '#ffa600' }}">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -40,7 +41,7 @@
     <script>
         (function () {
             try {
-                var stored = localStorage.getItem('kmd-theme');
+                var stored = localStorage.getItem('nx-admin-theme');
                 var theme = stored === 'light' || stored === 'dark' ? stored : {{ Illuminate\Support\Js::from($settings->default_theme) }};
                 document.documentElement.setAttribute('data-theme', theme);
             } catch (e) {}

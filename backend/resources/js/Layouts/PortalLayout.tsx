@@ -1,6 +1,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import {
+    ArrowRightLeft,
     BarChart3,
     Bell,
     Briefcase,
@@ -25,6 +26,8 @@ import {
     Newspaper,
     Quote,
     Search,
+    Settings,
+    Share2,
     ShoppingBag,
     Sun,
     Tag,
@@ -37,6 +40,7 @@ import {
     SearchCheck,
 } from 'lucide-react';
 import { type ComponentType, type PropsWithChildren, useEffect, useState } from 'react';
+import { BrandLogo } from '@/components/BrandLogo';
 import { DemoBanner } from '@/components/DemoBanner';
 import { Toaster } from '@/components/Toaster';
 import { SearchPalette } from '@/components/portal/SearchPalette';
@@ -208,6 +212,104 @@ const NAV_GROUPS: NavGroup[] = [
     },
 ];
 
+// NexxBuild navigation (headless mode, config/cms.php). Only pages listed in
+// App\Support\Cms\Modules exist; everything else in the copied KMD nav is gone, not just hidden.
+const CMS_NAV_GROUPS: NavGroup[] = [
+    {
+        label: 'Content',
+        items: [
+            {
+                label: 'Services',
+                href: '/portal/admin/website/services',
+                permission: 'manage-website',
+                icon: Layers,
+            },
+            {
+                label: 'Portfolio',
+                href: '/portal/admin/website/projects',
+                permission: 'manage-website',
+                icon: FolderKanban,
+            },
+            {
+                label: 'Technologies',
+                href: '/portal/admin/website/technologies',
+                permission: 'manage-website',
+                icon: Cpu,
+            },
+            {
+                label: 'FAQs',
+                href: '/portal/admin/website/faqs',
+                permission: 'manage-website',
+                icon: HelpCircle,
+            },
+            {
+                label: 'Testimonials',
+                href: '/portal/admin/website/testimonials',
+                permission: 'manage-website',
+                icon: Quote,
+            },
+            {
+                label: 'Project categories',
+                href: '/portal/admin/website/project-categories',
+                permission: 'manage-website',
+                icon: Tags,
+            },
+        ],
+    },
+    {
+        label: 'Site',
+        items: [
+            {
+                label: 'Navigation',
+                href: '/portal/admin/navigation',
+                permission: 'manage-settings',
+                icon: Globe,
+            },
+            { label: 'Media', href: '/portal/admin/media', permission: 'manage-website', icon: ImageIcon },
+            {
+                label: 'Redirects',
+                href: '/portal/admin/redirects',
+                permission: 'manage-website',
+                icon: ArrowRightLeft,
+            },
+            {
+                label: 'SEO & AI search',
+                href: '/portal/admin/seo',
+                permission: 'manage-settings',
+                icon: SearchCheck,
+            },
+            {
+                label: 'Social links',
+                href: '/portal/admin/settings/social-links',
+                permission: 'manage-settings',
+                icon: Share2,
+            },
+            {
+                label: 'Site settings',
+                href: '/portal/admin/settings',
+                permission: 'manage-settings',
+                icon: Settings,
+            },
+        ],
+    },
+    {
+        label: 'Access',
+        items: [
+            { label: 'Team', href: '/portal/admin/team', permission: 'manage-users', icon: UserCog },
+            {
+                label: 'Sign-in email',
+                href: '/portal/admin/communications',
+                permission: 'manage-communications',
+                icon: Mail,
+            },
+        ],
+    },
+    {
+        label: 'Account',
+        items: [{ label: 'Profile', href: '/portal/profile', icon: User }],
+    },
+];
+
 // The client-facing nav (M8 §5) is a completely different, much smaller
 // set — a client should never see admin-shaped groups even if some group
 // ends up with only one item once permission-filtered.
@@ -260,11 +362,14 @@ function NavLink({ item, active, onNavigate }: { item: NavItem; active: boolean;
 }
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-    const { url, props } = usePage<{ auth: { permissions?: string[]; roles?: string[] } }>();
+    const { url, props } = usePage<{
+        auth: { permissions?: string[]; roles?: string[] };
+        headless?: boolean;
+    }>();
     const permissions = props.auth.permissions ?? [];
     const isClient = props.auth.roles?.includes('Client') ?? false;
     const isActive = (href: string) => url === href || url.startsWith(`${href}/`);
-    const groups = isClient ? CLIENT_NAV_GROUPS : NAV_GROUPS;
+    const groups = isClient ? CLIENT_NAV_GROUPS : props.headless ? CMS_NAV_GROUPS : NAV_GROUPS;
     const hasPermission = (required?: string | string[]) => {
         if (!required) return true;
         const list = Array.isArray(required) ? required : [required];
@@ -362,8 +467,6 @@ function ClientDesktopHeader({ onSearchClick }: { onSearchClick: () => void }) {
  * reachable without opening the drawer.
  */
 function MobileDrawer({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-    const { siteSettings } = usePage<{ siteSettings: SiteSetting }>().props;
-
     return (
         <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
             <DialogPrimitive.Portal>
@@ -379,7 +482,7 @@ function MobileDrawer({ open, onOpenChange }: { open: boolean; onOpenChange: (op
                                 onClick={() => onOpenChange(false)}
                                 className="font-display text-sm font-semibold tracking-wide"
                             >
-                                {siteSettings.brand_name}
+                                <BrandLogo />
                             </Link>
                         </DialogPrimitive.Title>
                         <DialogPrimitive.Close
@@ -418,7 +521,7 @@ function AdminHeader({ onSearchClick }: { onSearchClick: () => void }) {
     return (
         <div className="sticky top-0 z-40 flex items-center border-b border-divider bg-surface px-4 py-3 print:hidden md:px-6">
             <Link href="/portal" className="font-display text-sm font-semibold tracking-wide md:hidden">
-                {props.siteSettings.short_name}
+                <BrandLogo />
             </Link>
             <div className="ml-auto flex items-center gap-1">
                 <button
@@ -467,8 +570,45 @@ function AdminHeader({ onSearchClick }: { onSearchClick: () => void }) {
  * the existing MobileDrawer, so nothing reachable on desktop becomes
  * unreachable on mobile (M9 §15).
  */
+/**
+ * NexxBuild header (headless mode): brand on small screens, theme switch and sign out. Global
+ * search and the notification bell belong to KMD modules that do not exist here.
+ */
+function CmsHeader() {
+    const { theme, toggleTheme } = useTheme();
+
+    return (
+        <div className="sticky top-0 z-40 flex items-center border-b border-divider bg-surface px-4 py-3 print:hidden md:px-6">
+            <Link href="/portal" className="md:hidden" aria-label="NexxBuild dashboard">
+                <BrandLogo className="h-6 w-auto" />
+            </Link>
+            <div className="ml-auto flex items-center gap-1">
+                <button
+                    type="button"
+                    onClick={toggleTheme}
+                    aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                >
+                    {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+                </button>
+                <button
+                    type="button"
+                    onClick={() => router.post('/logout')}
+                    aria-label="Sign out"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                >
+                    <LogOut size={18} />
+                </button>
+            </div>
+        </div>
+    );
+}
+
 function AdminBottomTabBar({ onMoreClick }: { onMoreClick: () => void }) {
-    const { url } = usePage();
+    const { url, props } = usePage<{ headless?: boolean }>();
+    const second = props.headless
+        ? { href: '/portal/admin/website/services', label: 'Services', Icon: Layers }
+        : { href: '/portal/my-work', label: 'My Work', Icon: Briefcase };
     const isActive = (href: string) =>
         href === '/portal' ? url === '/portal' : url === href || url.startsWith(`${href}/`);
 
@@ -491,12 +631,12 @@ function AdminBottomTabBar({ onMoreClick }: { onMoreClick: () => void }) {
                 Dashboard
             </Link>
             <Link
-                href="/portal/my-work"
-                aria-current={isActive('/portal/my-work') ? 'page' : undefined}
-                className={tabClasses(isActive('/portal/my-work'))}
+                href={second.href}
+                aria-current={isActive(second.href) ? 'page' : undefined}
+                className={tabClasses(isActive(second.href))}
             >
-                <Briefcase size={20} />
-                My Work
+                <second.Icon size={20} />
+                {second.label}
             </Link>
             <button type="button" onClick={onMoreClick} className={tabClasses(false)}>
                 <MoreHorizontal size={20} />
@@ -531,7 +671,7 @@ function ClientMobileTopBar({ onSearchClick }: { onSearchClick: () => void }) {
     return (
         <div className="sticky top-0 z-40 flex items-center justify-between border-b border-divider bg-surface px-4 py-3 print:hidden md:hidden">
             <Link href="/portal" className="font-display text-sm font-semibold tracking-wide">
-                {props.siteSettings.short_name}
+                <BrandLogo />
             </Link>
             <div className="flex items-center gap-1">
                 <button
@@ -611,7 +751,7 @@ function ClientBottomTabBar() {
 export default function PortalLayout({ children }: PropsWithChildren) {
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
-    const { siteSettings } = usePage<{ siteSettings: SiteSetting }>().props;
+    const headless = usePage<{ headless?: boolean }>().props.headless ?? false;
     const isClient = usePage<{ auth: { roles?: string[] } }>().props.auth.roles?.includes('Client') ?? false;
 
     // Cmd/Ctrl+K opens search from anywhere in the portal, staff or client
@@ -619,14 +759,14 @@ export default function PortalLayout({ children }: PropsWithChildren) {
     // every other tool they use day to day.
     useEffect(() => {
         function onKeyDown(e: KeyboardEvent) {
-            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+            if (!headless && (e.metaKey || e.ctrlKey) && e.key === 'k') {
                 e.preventDefault();
                 setSearchOpen(true);
             }
         }
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
-    }, []);
+    }, [headless]);
 
     if (isClient) {
         return (
@@ -641,7 +781,7 @@ export default function PortalLayout({ children }: PropsWithChildren) {
                             href="/portal"
                             className="mb-8 font-display text-sm font-semibold tracking-wide"
                         >
-                            {siteSettings.brand_name}
+                            <BrandLogo />
                         </Link>
                         <NavLinks />
                     </aside>
@@ -666,13 +806,13 @@ export default function PortalLayout({ children }: PropsWithChildren) {
             <div className="min-w-0 flex-1 md:grid md:grid-cols-[240px_1fr]">
                 <aside className="hidden border-r border-divider bg-surface p-5 md:flex md:flex-col print:hidden">
                     <Link href="/portal" className="mb-8 font-display text-sm font-semibold tracking-wide">
-                        {siteSettings.brand_name}
+                        <BrandLogo />
                     </Link>
                     <NavLinks />
                 </aside>
 
                 <div className="flex min-w-0 flex-col">
-                    <AdminHeader onSearchClick={() => setSearchOpen(true)} />
+                    {headless ? <CmsHeader /> : <AdminHeader onSearchClick={() => setSearchOpen(true)} />}
                     <AdminBottomTabBar onMoreClick={() => setDrawerOpen(true)} />
                     <MobileDrawer open={drawerOpen} onOpenChange={setDrawerOpen} />
                     <main className="min-w-0 overflow-x-hidden p-4 pb-24 sm:p-6 md:pb-6 print:p-0">
@@ -681,7 +821,7 @@ export default function PortalLayout({ children }: PropsWithChildren) {
                 </div>
             </div>
 
-            <SearchPalette open={searchOpen} onOpenChange={setSearchOpen} />
+            {!headless && <SearchPalette open={searchOpen} onOpenChange={setSearchOpen} />}
             <Toaster />
         </div>
     );

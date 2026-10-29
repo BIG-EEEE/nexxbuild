@@ -84,7 +84,8 @@ class HeadlessModeTest extends TestCase
         $this->get('/portal/admin/website/services')->assertRedirect('/login');
         $this->get('/portal/admin/website/projects')->assertRedirect('/login');
         $this->post('/portal/admin/website/projects', ['name' => 'x'])->assertRedirect('/login');
-        $this->put('/portal/admin/homepage', [])->assertRedirect('/login');
+        $this->put('/portal/admin/website/technologies/1', [])->assertRedirect('/login');
+        $this->put('/portal/admin/homepage', [])->assertNotFound(); // KMD module, not part of NexxBuild
     }
 
     public function test_nothing_is_scheduled_that_calls_the_kmd_licence_or_update_servers(): void

@@ -2,8 +2,8 @@ import { useCallback, useSyncExternalStore } from 'react';
 
 type Theme = 'dark' | 'light';
 
-const STORAGE_KEY = 'kmd-theme';
-const CHANGE_EVENT = 'kmd-theme-change';
+const STORAGE_KEY = 'nx-admin-theme';
+const CHANGE_EVENT = 'nx-admin-theme-change';
 
 function readTheme(): Theme {
     if (typeof document === 'undefined') return 'dark';

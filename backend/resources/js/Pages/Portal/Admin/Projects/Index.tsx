@@ -1,4 +1,4 @@
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { Plus, Trash2 } from 'lucide-react';
 import PortalLayout from '@/Layouts/PortalLayout';
 import { Button } from '@/components/ui/button';
@@ -10,9 +10,19 @@ type AdminProject = Project & {
     media_count: number;
     sections_count: number;
     testimonials_count: number;
+    permission_recorded_at?: string | null;
 };
 
 export default function ProjectsIndex({ projects }: { projects: AdminProject[] }) {
+    const { headless, frontendUrl } = usePage<{ headless?: boolean; frontendUrl?: string }>().props;
+
+    // NexxBuild: a project is on the website only when it is public, dated AND its publication
+    // permission is recorded. KMD's own screen only looked at the first two.
+    const isLive = (p: AdminProject) =>
+        Boolean(p.is_public && p.published_at && (!headless || p.permission_recorded_at));
+    const heldBackReason = (p: AdminProject) =>
+        !p.permission_recorded_at ? 'Permission not recorded' : !p.is_public ? 'Not public' : 'Not dated';
+
     function destroy(project: AdminProject) {
         if (!confirm(`Delete "${project.name}"? This cannot be undone.`)) return;
         router.delete(`/portal/admin/website/projects/${project.slug}`, { preserveScroll: true });
@@ -24,8 +34,10 @@ export default function ProjectsIndex({ projects }: { projects: AdminProject[] }
                 <div>
                     <h1 className="font-display text-2xl font-semibold tracking-tight">Projects</h1>
                     <p className="mt-1 text-sm text-muted">
-                        {projects.length} project{projects.length === 1 ? '' : 's'} — publish one to show it
-                        on /work.
+                        {projects.length} project{projects.length === 1 ? '' : 's'}.{' '}
+                        {headless
+                            ? 'A project is on the website only when it is public, dated and its publication permission is recorded.'
+                            : 'Publish one to show it on /work.'}
                     </p>
                 </div>
                 <Button asChild size="sm">
@@ -77,12 +89,18 @@ export default function ProjectsIndex({ projects }: { projects: AdminProject[] }
                                     </span>
                                     <span
                                         className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                                            project.is_public && project.published_at
+                                            isLive(project)
                                                 ? 'bg-emerald-500/10 text-emerald-500'
                                                 : 'bg-dim/10 text-dim'
                                         }`}
                                     >
-                                        {project.is_public && project.published_at ? 'Public' : 'Private'}
+                                        {isLive(project)
+                                            ? headless
+                                                ? 'On the website'
+                                                : 'Public'
+                                            : headless
+                                              ? `Held back: ${heldBackReason(project)}`
+                                              : 'Private'}
                                     </span>
                                 </div>
                                 <p className="mt-0.5 text-sm text-muted">
@@ -93,14 +111,16 @@ export default function ProjectsIndex({ projects }: { projects: AdminProject[] }
                             </div>
                         </div>
                         <div className="flex items-center gap-3">
-                            {project.is_public && project.published_at && (
-                                <Link
-                                    href={`/work/${project.slug}`}
+                            {isLive(project) && (
+                                <a
+                                    href={`${headless ? (frontendUrl ?? '') : ''}/work/${project.slug}`}
+                                    target={headless ? '_blank' : undefined}
+                                    rel={headless ? 'noreferrer' : undefined}
                                     onClick={(e) => e.stopPropagation()}
                                     className="text-sm text-muted hover:text-ink"
                                 >
                                     View
-                                </Link>
+                                </a>
                             )}
                             <Link
                                 href={`/portal/admin/website/projects/${project.slug}/edit`}

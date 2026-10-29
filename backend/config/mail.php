@@ -120,7 +120,7 @@ return [
     | Markdown Mail Settings
     |--------------------------------------------------------------------------
     |
-    | The "kmd" theme (resources/views/vendor/mail/html/themes/kmd.css)
+    | The "nexxbuild" theme (resources/views/vendor/mail/html/themes/nexxbuild.css)
     | replaces Laravel's default blue notification styling with KMD's own
     | brand colors/typography, so every outgoing notification/mailable
     | reads as a real KMD email rather than a generic framework template.
@@ -128,7 +128,7 @@ return [
     */
 
     'markdown' => [
-        'theme' => 'kmd',
+        'theme' => 'nexxbuild',
         'paths' => [
             resource_path('views/vendor/mail'),
         ],

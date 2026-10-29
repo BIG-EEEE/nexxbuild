@@ -174,7 +174,7 @@ export default function SettingsEdit({ settings }: { settings: SiteSetting }) {
                                         />
                                     </div>
                                     <p className="mt-1.5 text-xs text-dim">
-                                        KMD orange (#ffa600) is the default.
+                                        Stored only. The admin and the website take their colours from the NexxBuild brand (Deep Teal, Signal Lime) and do not read this.
                                     </p>
                                 </Field>
                                 <Field label="Default theme" htmlFor="default_theme">

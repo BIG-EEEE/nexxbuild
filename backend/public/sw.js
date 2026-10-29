@@ -16,7 +16,7 @@
 // Bumped to v3 — forces every existing installation to discard whatever
 // stale Inertia page responses it may have cached under the old logic
 // (the exact "portal unreachable until I clear cache" bug).
-const CACHE_NAME = 'kmd-agency-shell-v3';
+const CACHE_NAME = 'nexxbuild-cms-shell-v1';
 
 self.addEventListener('install', () => {
     self.skipWaiting();

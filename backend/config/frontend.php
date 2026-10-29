@@ -13,4 +13,6 @@ return [
     'revalidate_url' => env('FRONTEND_REVALIDATE_URL'),
     'revalidate_secret' => env('FRONTEND_REVALIDATE_SECRET'),
     'revalidate_timeout' => (int) env('FRONTEND_REVALIDATE_TIMEOUT', 5),
+    // Public address of the website, used for "View on website" links in the admin.
+    'site_url' => env('FRONTEND_SITE_URL', 'https://nexxbuild.org'),
 ];

@@ -28,8 +28,8 @@ Branch `feature/m5-laravel-cms`, from `origin/main` at `a15d8bd` (verified curre
 
 ## 3. Findings that change the plan (read these)
 1. **Sign-in needs email.** Every admin sign-in sends a one-time code. With no working outgoing mail nobody can sign in, and none of this was bypassed. The sender is `enquiries@nexxbuild.org` (owner decision 2026-10-29); its SMTP login is a deployment prerequisite.
-2. **The inherited admin is bigger than NexxBuild.** The menu still offers Clients, Team, Commerce, Pricing, Communications, Platform, KMD-style Homepage and more, and the accent colour is KMD's amber. They work and are permission-gated, but most are out of scope. Hiding them and restyling the admin to the NexxBuild palette is a clear, separable next step; it was not done here.
-3. **The Homepage admin screen edits a KMD layout that nothing renders.** Do not use it.
+2. **The inherited admin was bigger than NexxBuild, so it was trimmed (see section 6).** In headless mode every `/portal` page outside `App\Support\Cms\Modules` answers 404 for everyone, including licensing, platform, commerce, clients, pricing, the client portal, blog, pages, forms and analytics. The sidebar offers only the CMS pages.
+3. **The KMD Homepage admin screen is switched off** (404): it edited a layout nothing renders.
 4. **`main` has 13 failing browser tests that M5 did not cause** (proved by running them without M5): a nav link to `/about` (no page, its prefetch never finishes), a footer flag `<title>` clash, and stale expectations. A small follow-up fixes them.
 5. **My last two contact tweaks were not on `main`.** The placeholder fix was re-applied (`4aeae22`); the icon ring was dropped on purpose because `main` chose a single chat icon.
 6. **Brand-use terms for technology logos (D-21)** and **client permission (D-09, D-10, D-22)** are unchanged and still gate publishing.
@@ -37,7 +37,7 @@ Branch `feature/m5-laravel-cms`, from `origin/main` at `a15d8bd` (verified curre
 ## 4. Not done
 - Homepage control (plan written). Redirects are served by the API but the frontend does not apply them yet.
 - Posts, CMS pages and the enquiry endpoint (M6). Enquiry statistics on the dashboard (none exist to show).
-- Restyle and trim of the admin (finding 2); a light-theme check of the admin; real-device tests.
+- A real-phone check of the admin; screen-reader testing of the admin; the admin on MySQL;
 - Installation on the VPS, admin hostname, DNS, backups (`M5-DEPLOYMENT-PLAN.md`).
 - 21st.dev, Magic UI and rea tools were still unavailable in this session; the design skills were not run for the admin because the new screens reuse KMD's own components and tokens. They were checked by eye in a real browser.
 - Not tested on MySQL.
@@ -45,5 +45,13 @@ Branch `feature/m5-laravel-cms`, from `origin/main` at `a15d8bd` (verified curre
 ## 5. Decisions needed from the owner
 1. Finish the final review of `M5-DEPLOYMENT-PLAN.md` (approved in principle 2026-10-29). Decided: admin host `admin.nexxbuild.org`, sign-in mailbox `enquiries@nexxbuild.org`. Still needed: its SMTP login and where backups go.
 2. Record permission for each project in the admin (or confirm the chat instruction is enough, then run the import with `--approve-projects`).
-3. Say whether to restyle and trim the admin before launch.
+3. ~~Restyle and trim the admin~~: done (section 6).
 4. Merge `feature/m5-laravel-cms` into `main`? It adds `backend/` and the frontend adapter (default behaviour unchanged).
+## 6. Follow-up (2026-10-29): permissions, brand, trimmed modules, dashboard
+Requested by the owner after the first review; verified in `M5-TEST-RESULTS.md`.
+- **Project permissions are recorded individually and none is recorded yet.** Each project has its own permission switch and a required note (who approved, where). The four projects stay **held back** (not on the website through the CMS) until someone supplies that for each one. The chat instruction to publish them is not treated as verification. The admin and the dashboard list each held-back project with its reasons. Services were already on the approved homepage and stay published.
+- **Brand:** the admin now uses the NexxBuild palette (Deep Teal, Signal Lime, Ink, Warm Canvas), Bricolage Grotesque (SIL OFL, self-hosted), the NexxBuild logo (theme-aware), favicon, email theme and sign-in page. Dark is the default; light is a full alternate. KMD's font (Parkinsans), its amber colour and its logo text are gone from the admin.
+- **KMD modules switched off, not just hidden:** global middleware `RestrictToCmsModules` plus the single allow-list `App\Support\Cms\Modules`. Licensing, installer, platform, commerce, orders, pricing, clients, inquiries, forms, blog, pages, analytics, the client portal, global search and notifications return 404 to everyone, including a Super Admin and including a wrong-method request. A test lists each page. To bring one back (for example Inquiries and Forms in M6), add its pattern, a test and a sidebar entry.
+- **NexxBuild dashboard:** counts of services, live and held-back projects, technologies, FAQs and testimonials; why each project is held back; recent edits; whether the website refresh link works and the last results; a warning when sign-in email is not set up. Only real counts; no enquiry or business statistics.
+- **Redirects screen:** add, switch off and remove redirects, with the same safety checks as the model (internal paths only, no loops).
+- **Portfolio list** now shows "On the website" or "Held back: <reason>" instead of KMD's public/private flag, and its View link points at the real website.

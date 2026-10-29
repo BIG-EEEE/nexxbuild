@@ -4,64 +4,58 @@
 @source '../../storage/framework/views/*.php';
 
 /*
- * Parkinsans, self-hosted (resources/fonts) rather than fetched from Bunny —
- * the Bunny-hosted Inter/Space Grotesk this replaced were subset to a
- * unicode-range that excluded U+20B5 (Cedi sign), so GH₵ prices silently
- * fell back to a system font mid-string, at different metrics than the
- * surrounding digits. Self-hosting the full variable font avoids that class
- * of bug entirely — no subsetting, full glyph coverage.
+ * Bricolage Grotesque (SIL Open Font License 1.1, resources/fonts/bricolage-OFL.txt), self-hosted: the
+ * NexxBuild brand typeface, the same variable file the website uses. One family for display and body.
  */
 @font-face {
-    font-family: 'Parkinsans';
+    font-family: 'Bricolage Grotesque';
     font-style: normal;
-    font-weight: 300 800;
+    font-weight: 200 800;
     font-display: swap;
-    src: url('../fonts/parkinsans-variable.ttf') format('truetype');
+    src: url('../fonts/BricolageGrotesque-Variable.ttf') format('truetype');
 }
 
 /*
- * KMD design tokens (§H of M0-ARCHITECTURE.md).
- * Dark is the primary mode (matches the existing KMDIGITAL brand); light is
- * a fully real alternate, not an afterthought. Both are plain CSS custom
- * properties so the whole UI restyles from one place, same mechanism the
- * Worksuite reference template used for its theme variants.
+ * NexxBuild admin tokens. Palette from the brand kit (docs/ARCHITECTURE.md section 5): Deep Teal
+ * #075E54, Signal Lime #D5F36B, Ink #111A18, Warm Canvas #F7F8F2, Soft Surface #EDF1E8, Muted #59665F.
+ * Dark is the default (project rule); light is a full alternate. Every pair below was chosen for
+ * WCAG AA text contrast. In dark the accent is Signal Lime with Ink text on it; in light the accent is
+ * Deep Teal (lime has no contrast on a light page) with white text on it.
+ * Plain CSS custom properties, so the whole admin restyles from this one place.
  */
 :root,
 :root[data-theme='dark'] {
-    --canvas: #0f0f11;
-    --surface: #17171a;
-    --ink: #f5f5f4;
-    --muted: #9c9ca4;
-    --dim: #7d7d83; /* 4.7:1 on --canvas (WCAG AA) */
-    --divider: rgba(255, 255, 255, 0.09);
-    --accent: #ffa600;
-    --accent-ink: #14100a;
-    --focus-ring: #ffa600;
+    --canvas: #111a18; /* Ink */
+    --surface: #18231f;
+    --ink: #f7f8f2; /* Warm Canvas as text */
+    --muted: #9fb0a7;
+    --dim: #86978e; /* 5.6:1 on --canvas */
+    --divider: rgba(247, 248, 242, 0.1);
+    --accent: #d5f36b; /* Signal Lime */
+    --accent-ink: #111a18;
+    --focus-ring: #d5f36b;
 }
 
 :root[data-theme='light'] {
-    --canvas: #fafafa;
+    --canvas: #f7f8f2; /* Warm Canvas */
     --surface: #ffffff;
-    --ink: #16161a;
-    --muted: #5b5b63;
-    --dim: #717178; /* 4.6:1 on --canvas (WCAG AA) */
-    --divider: rgba(0, 0, 0, 0.08);
-    --accent: #ffa600;
-    --accent-ink: #14100a;
-    --focus-ring: #ffa600;
+    --ink: #111a18;
+    --muted: #59665f;
+    --dim: #66736c; /* 4.8:1 on --canvas */
+    --divider: #dce3d6;
+    --accent: #075e54; /* Deep Teal */
+    --accent-ink: #ffffff;
+    --focus-ring: #075e54;
 }
 
 @theme {
     --font-sans:
-        'Parkinsans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    /* One typeface site-wide, frontend and admin (studio-owner request) —
-       Parkinsans' weight range (300-800) covers both body copy and the
-       oversized hero/headline treatment, so display and body share a family
-       instead of the previous Inter/Space Grotesk pairing. */
-    --font-display: 'Parkinsans', ui-sans-serif, sans-serif;
-    /* Technical/structured-data accents (hero ledger, tags, metadata) — never long-form copy. */
-    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+        'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    /* One typeface, display and body (brand rule: Bricolage Grotesque). */
+    --font-display: 'Bricolage Grotesque', ui-sans-serif, sans-serif;
+    /* Technical accents (slugs, paths, codes) only, never long-form copy. */
+    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
 
     --color-canvas: var(--canvas);
     --color-surface: var(--surface);
@@ -72,8 +66,8 @@
     --color-accent: var(--accent);
     --color-accent-ink: var(--accent-ink);
 
-    --radius-sm: 8px;
-    --radius-md: 12px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
     --radius-lg: 16px;
     --radius-xl: 22px;
 }
@@ -363,4 +357,15 @@
     textarea {
         font-size: 16px;
     }
+}
+
+/* BrandLogo: both artworks are in the page, CSS shows the one for the active theme (no flash). */
+.brand-logo-light {
+    display: none;
+}
+:root[data-theme='light'] .brand-logo-dark {
+    display: none;
+}
+:root[data-theme='light'] .brand-logo-light {
+    display: inline-block;
 }

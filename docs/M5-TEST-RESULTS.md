@@ -5,12 +5,13 @@ Everything below was run on the developer's machine. **Nothing was run on the VP
 ## Backend (Laravel, PHPUnit, in-memory SQLite)
 | Run | Tests | Passed | Failed | Skipped | Assertions |
 |---|---|---|---|---|---|
-| Whole suite, final | **1,120** | **1,117** | **0** | 3 | 4,515 |
+| Whole suite, final (after the brand, dashboard and module changes) | **1,133** | **1,130** | **0** | 3 | 4,746 |
 
-The suite is KMD's own (about 1,040 tests, carried over) plus 75 new tests:
+The suite is KMD's own (about 1,040 tests, carried over) plus 88 new tests:
 - `tests/Feature/Api/PublicApiTest.php` (23): visibility rules, exact field lists, private-field leakage, neutral 404, pagination limits, cache headers, no cookies, GET only, images, filters.
 - `tests/Feature/Api/PublishingTest.php` (20): signed revalidation, secret never stored or sent, failure recording, redirect safety (open redirects, loops), slug-change redirects, content import (repeatable, projects held back, no invented contact details), migration roll back and forward.
 - `tests/Feature/HeadlessModeTest.php` (11): the KMD marketing site, shop, installer and webhooks are not routable; no licence lock; nothing scheduled that calls KMD servers; seeding creates no KMD content or default account; provisioning works once and refuses weak passwords.
+- `tests/Feature/Admin/CmsModulesTest.php` (13): every KMD module (licensing, platform, commerce, orders, pricing, clients, inquiries, forms, blog, pages, analytics, client portal, search, notifications) answers 404 for a Super Admin, for a guest, and for a wrong-method request; the CMS pages still load; the module list matches the pages; path tricks (`..`, `//`, backslash) are refused; the dashboard shows only real counts and says why each project is held back; an empty site shows zeros, not invented numbers; the redirects screen refuses unsafe and looping rules and a duplicate source.
 - `tests/Feature/Admin/CmsPublishingAdminTest.php` (21): authorisation, publish gate, permission gate, technology order and labels, clearing search fields, content-updated date, redirect on slug change, cover metadata from the media library, technology logo paths.
 
 **The security tests were checked by breaking the code on purpose.** Removing the permission condition made the visibility test fail; adding `budget` to the project payload made two tests fail; both pass again once restored.
@@ -40,7 +41,7 @@ These are `main` problems to fix in a small follow-up; they were left alone to k
 The frontend was built twice, once from the fixtures and once from the real Laravel API (headless mode, imported content): **16 of 16 pages are identical** (home, `/services`, six service pages, `/work`, four project pages, `/contact`, `sitemap.xml`, `robots.txt`) once Next's build-specific flight data is ignored. The test `src/lib/content/api-source.test.ts` repeats this against recorded API output, for services, projects, relationships and the sitemap. This check found and fixed one real bug: technology order was alphabetical instead of the editor's order.
 
 ## Browser check of the admin
-Signed in through the real login and emailed-code flow on a throwaway local database and looked at: sign-in, dashboard, services list, service editor (1440 and 390 px), projects, project editor, technologies. The service editor shows the imported content, the publish checks, the search-text counters and has no horizontal overflow at 390 px. One console 404 (a missing static file) was not traced. **Not tested:** a real phone, Firefox, Safari, screen readers, light theme of the admin, the admin on slow connections.
+Signed in through the real login and emailed-code flow on a throwaway local database and looked at: sign-in, dashboard, services list, service editor (1440 and 390 px), projects, project editor, technologies. The service editor shows the imported content, the publish checks, the search-text counters and has no horizontal overflow at 390 px. One console 404 (a missing static file) was not traced. After the brand and trimming work the admin was checked again in a real browser, dark and light: sign-in, dashboard, portfolio, service editor, redirects, technologies, and the dashboard at 390 px. The sidebar lists only the NexxBuild pages; the body font is Bricolage Grotesque; no horizontal overflow at 390 px; no console errors or failed requests. **Not tested:** a real phone, Firefox, Safari, screen readers, the admin on slow connections, colour contrast measured with a tool (the token pairs were chosen for WCAG AA, not measured).
 
 ## Not measured
 API response time, query counts and index use were not measured (the data set is a few records). Core Web Vitals were not measured. Memory use on the VPS is an estimate (see `M5-DEPLOYMENT-PLAN.md`).

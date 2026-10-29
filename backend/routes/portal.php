@@ -67,6 +67,8 @@ use App\Http\Controllers\Portal\NotificationController;
 use App\Http\Controllers\Portal\OnboardingController;
 use App\Http\Controllers\Portal\OrderController;
 use App\Http\Controllers\Portal\ProfileController;
+use App\Http\Controllers\Portal\ContentDashboardController;
+use App\Http\Controllers\Portal\Admin\RedirectController;
 use App\Http\Controllers\Portal\ProjectFileDownloadController;
 use App\Http\Controllers\Portal\ProjectMessageController;
 use App\Http\Controllers\Portal\SearchController;
@@ -74,7 +76,8 @@ use App\Http\Middleware\EnsureUserIsActive;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified', EnsureUserIsActive::class])->prefix('portal')->name('portal.')->group(function () {
-    Route::get('/', DashboardController::class)->name('dashboard');
+    // NexxBuild headless mode shows the content dashboard; the KMD operations dashboard is not part of it.
+    Route::get('/', config('cms.headless') ? ContentDashboardController::class : DashboardController::class)->name('dashboard');
 
     Route::get('onboarding', [OnboardingController::class, 'show'])->name('onboarding');
     Route::post('onboarding', [OnboardingController::class, 'complete'])->name('onboarding.complete');
@@ -501,6 +504,14 @@ Route::middleware(['auth', 'verified', EnsureUserIsActive::class])->prefix('port
                     Route::get('{submission}/files/{field}', [FormSubmissionController::class, 'downloadFile'])->name('files.download');
                     Route::get('{submission}/files/{field}/{row}/{subField}', [FormSubmissionController::class, 'downloadRepeaterFile'])->name('files.download-repeater');
                 });
+        });
+
+    // Redirects (NexxBuild): permanent internal redirects, created by a slug change or by hand.
+    Route::middleware('permission:manage-website')
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+            Route::resource('redirects', RedirectController::class)->only(['index', 'store', 'update', 'destroy']);
         });
 
     // Website CMS — services/technologies/FAQs/testimonials/projects. Gated

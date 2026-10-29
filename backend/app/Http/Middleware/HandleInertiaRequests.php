@@ -62,6 +62,7 @@ class HandleInertiaRequests extends Middleware
             // NexxBuild headless mode (config/cms.php): the sign-in page offers the team only, and the
             // layouts drop KMD product surfaces that do not exist here.
             'headless' => (bool) config('cms.headless'),
+            'frontendUrl' => rtrim((string) config('frontend.site_url'), '/'),
             'auth' => $this->safely(fn () => [
                 'user' => $request->user()?->only('id', 'name', 'email'),
                 'roles' => $request->user()?->getRoleNames(),
