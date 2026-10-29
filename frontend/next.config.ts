@@ -24,8 +24,21 @@ const nextConfig: NextConfig = {
     remotePatterns: [],
   },
   // The homepage is the approved M1 mockup, served verbatim from /m1 (docs: owner instruction 2026-10-28).
+  // The inner pages are generated from that same file by scripts/build-m1-pages.mjs (one header, one footer,
+  // one stylesheet), so they cannot drift from it. They shadow the earlier React pages under src/app/{services,work,contact}.
   async rewrites() {
-    return { beforeFiles: [{ source: "/", destination: "/m1/index.html" }], afterFiles: [], fallback: [] };
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/m1/index.html" },
+        { source: "/services", destination: "/m1/pages/services.html" },
+        { source: "/services/:slug", destination: "/m1/pages/services/:slug.html" },
+        { source: "/work", destination: "/m1/pages/work.html" },
+        { source: "/work/:slug", destination: "/m1/pages/work/:slug.html" },
+        { source: "/contact", destination: "/m1/pages/contact.html" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async headers() {
     return [
