@@ -8,14 +8,16 @@ export type NavItem = { label: string; href: string; section?: string };
 
 export const primaryNav: NavItem[] = [
   { label: "Services", href: "/services" },
-  { label: "Work", href: "/work" },
+  // "Our work" is the header button, so the bar offers About us instead of a second Work link.
+  // The /about page is not built yet (owner: the link is in place, the page comes later).
+  { label: "About us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
-/** Primary navigation for this deployment. Drops "Work" while no project is visible. */
-export function navItems({ hasWork }: { hasWork: boolean }): NavItem[] {
-  return primaryNav.filter((item) => item.href !== "/work" || hasWork);
+/** Primary navigation for this deployment. */
+export function navItems(_options: { hasWork: boolean }): NavItem[] {
+  return primaryNav;
 }
 
 export const primaryCta = { label: "Start a project", href: "/contact" } as const;
-export const secondaryCta = { label: "Explore our work", href: "/#work" } as const;
+export const secondaryCta = { label: "Explore our work", href: "/work" } as const;

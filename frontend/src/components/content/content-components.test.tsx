@@ -35,13 +35,10 @@ const project: ProjectSummary = {
 };
 
 describe("navigation", () => {
-  it("offers Work only when a project is visible", () => {
-    expect(navItems({ hasWork: true }).map((i) => i.label)).toEqual([
-      "Services",
-      "Work",
-      "Contact",
-    ]);
-    expect(navItems({ hasWork: false }).map((i) => i.label)).toEqual(["Services", "Contact"]);
+  it("offers About us instead of a second Work link (the Our work button covers Work)", () => {
+    const labels = ["Services", "About us", "Contact"];
+    expect(navItems({ hasWork: true }).map((i) => i.label)).toEqual(labels);
+    expect(navItems({ hasWork: false }).map((i) => i.label)).toEqual(labels);
   });
 
   it("links to real routes, not homepage anchors", () => {

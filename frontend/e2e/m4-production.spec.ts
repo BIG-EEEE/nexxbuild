@@ -170,11 +170,11 @@ test.describe("portfolio in production", () => {
     }
   });
 
-  test("navigation and footer offer Work and the six services", async ({ page }) => {
+  test("navigation offers About us; the footer offers Work and the six services", async ({ page }) => {
     await page.goto("/services");
     await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link")).toHaveText([
       "Services",
-      "Work",
+      "About us",
       "Contact",
     ]);
     await expect(page.locator('footer a[href="/work"]')).toHaveCount(1);

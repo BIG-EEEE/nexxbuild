@@ -213,7 +213,9 @@ test.describe("navigation and history", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/work/qavero");
     const nav = page.getByRole("navigation", { name: "Primary" });
-    await expect(nav.getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "page");
+    // "Work" is the header button and the footer link, not a second nav link; About us is linked ahead of its page.
+    await expect(nav.getByRole("link", { name: "Work" })).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: "About us" })).toHaveAttribute("href", "/about");
     await expect(nav.getByRole("link", { name: "Services" })).not.toHaveAttribute(
       "aria-current",
       "page",
