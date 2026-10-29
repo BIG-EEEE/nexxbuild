@@ -5,6 +5,7 @@ import { content } from "@/lib/content/repository";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { Container } from "@/components/ui/container";
 import { Wordmark } from "./logo";
+import { WorkWith } from "./work-with";
 
 /**
  * Footer, matching the approved homepage footer (same columns, order, watermark and copyright line).
@@ -87,8 +88,9 @@ export async function SiteFooter({ hasWork }: { hasWork: boolean }) {
           </p>
         </div>
 
-        <div className="mt-14 flex flex-wrap justify-between gap-3 text-label text-muted-foreground">
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 text-label text-muted-foreground">
           <span>&copy; NexxBuild. All rights reserved.</span>
+          <WorkWith />
         </div>
       </Container>
     </footer>
