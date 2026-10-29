@@ -1,6 +1,6 @@
 # M5 deployment plan for the Laravel CMS (NOT executed)
 
-Status: **a plan for approval. Nothing in this document has been run on the server.** M5 changed no production configuration, installed nothing on the VPS, did not touch Nginx, DNS or the live frontend release, and did not expose the admin. The CMS has only been run on the developer's machine.
+Status: **approved in principle by the owner on 2026-10-29, subject to final review of this document. It is still only a plan: nothing in it has been run on the server.** M5 changed no production configuration, installed nothing on the VPS, did not touch Nginx, DNS or the live frontend release, and did not expose the admin. The CMS has only been run on the developer's machine.
 
 ## 1. What the server is today (verified 2026-10-28, M2-VPS-READINESS.md; memory and disk re-read 2026-10-29)
 Ubuntu 26.04 LTS, 2 vCPU, 7.7 GiB RAM (about 1.1 GiB in use, the rest mostly cache), 96 GB disk (11 GB used). Nginx, Certbot, Node 22, UFW, fail2ban, the `nexxbuild-web` systemd service. **No PHP, Composer or MySQL is installed.**
@@ -13,7 +13,7 @@ Ubuntu 26.04 LTS, 2 vCPU, 7.7 GiB RAM (about 1.1 GiB in use, the rest mostly cac
 | Database | MariaDB or MySQL on the same VPS, bound to `127.0.0.1` only | KMD supports it; one box is enough for this traffic |
 | Web | Nginx server block for the admin host, `fastcgi_pass` to PHP-FPM, `root` = `backend/public` | the same Nginx already serves the site |
 | Background work | **No queue worker, Redis or Docker.** `QUEUE_CONNECTION=database` plus the existing single cron line `* * * * * php artisan schedule:run`, which already drains the queue every minute | the simplest reliable option; nothing new to supervise |
-| Admin hostname | **Not decided (D-05).** Do not create one until it is. Suggested: `cms.nexxbuild.org` | an open question for the owner |
+| Admin hostname | **`admin.nexxbuild.org`** (owner decision 2026-10-29, closes D-05). Planned only: the DNS record, certificate and Nginx block are not created until this document has had its final review | the admin must never share the public site address |
 | **Outgoing email (blocker for sign-in)** | The owner chose `enquiries@nexxbuild.org` (2026-10-29). It needs an SMTP login (host, port, username, password) from the mail provider, set in `.env` (`MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS=enquiries@nexxbuild.org`). Never commit the password | **Every admin sign-in sends a one-time code by email** (`AuthenticatedSessionController` issues an OTP; the session exists only after the code is entered). With no working mail, nobody can sign in. No bypass was added, on purpose. The mailbox is decided; its SMTP login is still needed, and a test message must be delivered before the first sign-in |
 
 ## 3. Memory plan (2 vCPU, 7.7 GiB)
@@ -29,7 +29,7 @@ Worst case under load stays near 1.5 GiB, which leaves comfortable headroom. **T
 ```
 Internet -> Nginx
   nexxbuild.org        -> Next.js (existing, port 3000)
-  <admin host, TBD>    -> PHP-FPM -> Laravel (backend/public) -> MariaDB (127.0.0.1)
+  admin.nexxbuild.org (planned) -> PHP-FPM -> Laravel (backend/public) -> MariaDB (127.0.0.1)
 ```
 - Laravel at `/srv/nexxbuild-cms/releases/<id>` with `current` symlink, `shared/.env` and `shared/storage`, the same atomic-release pattern as `deploy/scripts/deploy.sh`.
 - The frontend reads the API at `API_BASE_URL`. Prefer the **local address** (`http://127.0.0.1:<port>`) through a private Nginx server block so API reads never leave the machine and need no CORS. The browser never calls the CMS.
@@ -39,7 +39,7 @@ Internet -> Nginx
 ## 5. Secrets and environment (never in git)
 `backend/.env` on the server only:
 ```
-APP_ENV=production        APP_DEBUG=false       APP_URL=https://<admin host>
+APP_ENV=production        APP_DEBUG=false       APP_URL=https://admin.nexxbuild.org
 CMS_HEADLESS=true         DB_CONNECTION=mysql   DB_HOST=127.0.0.1  DB_DATABASE=nexxbuild_cms  DB_USERNAME=...  DB_PASSWORD=...
 QUEUE_CONNECTION=database SESSION_SECURE_COOKIE=true   SESSION_DRIVER=database
 FRONTEND_REVALIDATE_URL=https://nexxbuild.org/api/revalidate
@@ -54,7 +54,7 @@ Frontend `.env` gains `API_BASE_URL`, the same `REVALIDATE_SECRET`, and (only at
 4. Add the private Nginx block for the API and the admin server block; `nginx -t`; reload. **No DNS or live site change yet.**
 5. Smoke-test the API locally on the server; sign in to the admin over an SSH tunnel; confirm `schedule:run` and the revalidation hook (a test save shows a `sent` row).
 6. Only then: the owner records the project permissions in the admin; set `CONTENT_SOURCE=api` and `API_BASE_URL` on the frontend; redeploy the frontend; compare the live site to the previous release; roll back with `deploy/scripts/rollback.sh` if anything differs.
-7. Add the admin DNS name and certificate last.
+7. Add the DNS record for `admin.nexxbuild.org` (an A record to the VPS) and its certificate last.
 
 ## 7. Backups and logs
 - Nightly `mysqldump --single-transaction` plus `storage/app/public` to a directory outside the web root, 14 daily copies, then **copied off the VPS** (destination not chosen: owner decision).
@@ -65,4 +65,4 @@ Frontend `.env` gains `API_BASE_URL`, the same `REVALIDATE_SECRET`, and (only at
 Keep the previous CMS release directory; switch the symlink back. Database changes are additive and have `down()` methods (tested). To take the CMS out of the picture entirely, set `CONTENT_SOURCE=fixtures` on the frontend and redeploy: the site returns to the content built into it.
 
 ## 9. Not done, deliberately
-No installation on the VPS, no DNS, no certificate, no Nginx change, no admin host, no firewall change, no frontend deployment. Waiting for: approval of this plan, D-05 (admin host), a backup destination, and the owner's decision on when to cut over.
+No installation on the VPS, no DNS, no certificate, no Nginx change, no admin host, no firewall change, no frontend deployment. Waiting for: the final review of this plan, a backup destination, and the owner's decision on when to cut over.

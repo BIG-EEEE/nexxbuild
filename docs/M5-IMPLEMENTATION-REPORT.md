@@ -43,7 +43,7 @@ Branch `feature/m5-laravel-cms`, from `origin/main` at `a15d8bd` (verified curre
 - Not tested on MySQL.
 
 ## 5. Decisions needed from the owner
-1. Approve `M5-DEPLOYMENT-PLAN.md`, and choose the admin hostname (D-05), the mailbox for sign-in codes (D-11) and the backup destination.
+1. Finish the final review of `M5-DEPLOYMENT-PLAN.md` (approved in principle 2026-10-29). Decided: admin host `admin.nexxbuild.org`, sign-in mailbox `enquiries@nexxbuild.org`. Still needed: its SMTP login and where backups go.
 2. Record permission for each project in the admin (or confirm the chat instruction is enough, then run the import with `--approve-projects`).
 3. Say whether to restyle and trim the admin before launch.
 4. Merge `feature/m5-laravel-cms` into `main`? It adds `backend/` and the frontend adapter (default behaviour unchanged).
