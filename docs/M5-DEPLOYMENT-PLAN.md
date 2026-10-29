@@ -2,7 +2,7 @@
 
 Status: **approved in principle by the owner on 2026-10-29, subject to final review of this document. It is still only a plan: nothing in it has been run on the server.** M5 changed no production configuration, installed nothing on the VPS, did not touch Nginx, DNS or the live frontend release, and did not expose the admin. The CMS has only been run on the developer's machine.
 
-**Progress (2026-10-29, updated): PHP and MariaDB are installed and verified; outgoing email and the full sign-in flow are verified on the server; off-server backups to Backblaze B2 are prepared and tested except the upload itself, which waits for the B2 key.** Nothing is public and the first CMS release is not done; see section 10.
+**Progress (2026-10-29, updated again): the CMS is installed on the server and verified behind a private (loopback-only) address. It goes public the moment the DNS record for `admin.nexxbuild.org` exists** (one command, section 11). Off-server backups to Backblaze B2 are prepared but need the B2 key. The public website is unchanged and still reads its content from the built-in fixtures.
 
 ## 1. What the server is today (verified 2026-10-28, M2-VPS-READINESS.md; memory and disk re-read 2026-10-29)
 Ubuntu 26.04 LTS, 2 vCPU, 7.7 GiB RAM (about 1.1 GiB in use, the rest mostly cache), 96 GB disk (11 GB used). Nginx, Certbot, Node 22, UFW, fail2ban, the `nexxbuild-web` systemd service. **No PHP, Composer or MySQL is installed.**
@@ -119,3 +119,28 @@ Not run on the server: the login throttle (covered by the suite), two-factor/Goo
 5. **Test a restore once** (section 7): download a `.age` file, `age -d -i NexxBuild-backup-decryption-key.txt file.age > file`, `gunzip`, and import into a scratch database.
 
 **Still needed before the first release:** B2 keys (item B above), a fresh mailbox password, and your go-ahead for the first CMS release (section 6, steps 2 to 5), which stays private (no Nginx block, no DNS) until you approve the admin address going live.
+
+## 11. CMS release installed (2026-10-29): private until DNS
+
+Owner instruction: "deploy it live". Everything that can be done without the DNS record is done and verified. The one thing that cannot: **`admin.nexxbuild.org` does not exist in DNS** (the zone is managed at Hostinger, name servers `*.dns-parking.com`), so no certificate can be issued, and a sign-in page is never served over plain HTTP.
+
+| Item | State |
+|---|---|
+| Release | `20261029T212648Z`, built from commit `abeec6b` of this repository, in `/srv/nexxbuild-cms/releases`, switched atomically through `/srv/nexxbuild-cms/current`. The last 5 releases are kept; rollback is repointing `current` at the previous one and `systemctl reload php8.5-fpm` |
+| Code | owned by root, read-only for the CMS user; only `storage` and `bootstrap/cache` are writable. Nginx can pass through the release folder and read `public/` only: checked that the web server user cannot read `.env` or `app/` |
+| Settings | `/srv/nexxbuild-cms/shared/.env` (mode 600): production, debug off, headless, sessions and cache on files, synchronous sign-in email, secure cookies, database and mail settings from the private files. Contents not shown anywhere |
+| Database | migrated (`nexxbuild_cms`); verified content imported: 6 services, 17 technologies, 12 FAQs, 6 navigation items; **4 projects imported held back** (no publication permission recorded), so the API returns none of them |
+| First administrator | `enquiries@nexxbuild.org`. Its password is a random value **nobody knows** (a temporary one was used for the tests and destroyed). Set your own with "Forgot password" once the site is public |
+| Scheduler | one cron line (`/etc/cron.d/nexxbuild-cms`, every minute). KMD's web-triggered scheduler is switched off in headless mode because the web pool cannot start processes |
+| Nginx | a **loopback-only** site on `127.0.0.1:8082` (the real Nginx and PHP-FPM path, unreachable from outside, also the future address for the website's API reads). The **public** site `deploy/cms/nginx-admin.conf` is written and waiting: HTTPS only, `noindex`, no `/api` exposed, uploads served as inert downloads, rate-limited sign-in steps |
+| Backups | nightly local backup running; B2 copy prepared (section 10), not active until the key is provided |
+
+**Verified through the real stack (Nginx, PHP-FPM, production settings, real email):** the 16-step sign-in test passes 16 of 16 (wrong password refused and no email; code arrives; wrong code refused; right code signs in; dashboard and a CMS page open; a KMD module is 404; a used code cannot be reused). The login and portal respond, `/`.env is 403, `/artisan` is 404, the licensing and commerce modules are 404, the API serves the six services and answers 404 for a held-back project, and the app log has no errors.
+
+**To make it public (needs one action from the owner):**
+1. In Hostinger (hPanel, Domains, DNS zone for nexxbuild.org) add an **A record: name `admin`, value `168.231.112.55`**.
+2. Run `/root/enable-admin.sh` on the server (the agent will do this). It refuses unless DNS points at the server, gets the certificate, installs the HTTPS site and reloads Nginx.
+3. Open `https://admin.nexxbuild.org/forgot-password`, enter `enquiries@nexxbuild.org`, choose a password from the email link, then sign in with the emailed code.
+4. HSTS is added after a clean trial period; not yet.
+
+**Deliberately NOT done: the website still reads its fixtures.** Switching it to the CMS (`CONTENT_SOURCE=api`, `API_BASE_URL=http://127.0.0.1:8082`) would make the four projects disappear from `/work` and the homepage links, because their publication permission is not recorded and the CMS correctly holds them back. Do that only after the permissions are recorded in the admin (each project's edit screen), then switch the website and redeploy it. The website refresh link (`FRONTEND_REVALIDATE_*`) is also off until then.
