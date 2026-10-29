@@ -7,6 +7,7 @@ use App\Models\LicenseState;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Tests\Concerns\BootsHeadless;
 use Tests\TestCase;
 
 /**
@@ -16,24 +17,14 @@ use Tests\TestCase;
  */
 class HeadlessModeTest extends TestCase
 {
+    use BootsHeadless;
     use RefreshDatabase;
 
     protected function setUp(): void
     {
-        putenv('CMS_HEADLESS=true');
-        $_ENV['CMS_HEADLESS'] = $_SERVER['CMS_HEADLESS'] = 'true';
-
         parent::setUp();
 
         $this->assertTrue(config('cms.headless'), 'the application must have booted in headless mode');
-    }
-
-    protected function tearDown(): void
-    {
-        parent::tearDown();
-
-        putenv('CMS_HEADLESS');
-        unset($_ENV['CMS_HEADLESS'], $_SERVER['CMS_HEADLESS']);
     }
 
     public function test_the_root_sends_visitors_to_the_admin_login(): void

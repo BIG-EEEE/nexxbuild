@@ -240,12 +240,12 @@ test.describe("navigation and history", () => {
     await expect(page).toHaveURL(/\/contact$/);
   });
 
-  test("the phone menu offers the new pages and closes with Escape", async ({ page }) => {
+  test("the phone menu offers the configured pages and closes with Escape", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/services");
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.locator("#site-menu");
-    for (const href of ["/services", "/work", "/contact"]) {
+    for (const href of ["/services", "/about", "/contact"]) {
       await expect(menu.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
     await page.keyboard.press("Escape");

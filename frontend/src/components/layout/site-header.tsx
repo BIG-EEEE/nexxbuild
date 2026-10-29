@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import { primaryCta, secondaryCta, type NavItem } from "@/config/navigation";
+import { isPlannedPath } from "@/config/routes";
 import { ButtonLink } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
@@ -74,6 +75,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={isPlannedPath(item.href) ? false : undefined}
                 aria-current={isCurrent(item.href) ? "page" : undefined}
                 className="group relative rounded-full py-3 pr-[22px] pl-5 text-[0.9375rem] font-medium text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground aria-[current]:bg-foreground/10 aria-[current]:text-foreground"
               >
