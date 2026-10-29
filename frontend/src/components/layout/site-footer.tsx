@@ -7,23 +7,30 @@ import { Container } from "@/components/ui/container";
 import { Wordmark } from "./logo";
 
 /**
- * Footer shell. Everything is configuration-driven. Only links that resolve today are rendered:
- * planned pages (About, Process, Privacy, Terms) and contact details are NOT invented here; they
- * appear when their milestone ships and the owner supplies the values (D-11).
+ * Footer, matching the approved homepage footer (same columns, order, watermark and copyright line).
+ * Only links that resolve are rendered: the homepage footer also lists About, Insights, Privacy,
+ * Terms and a placeholder email that have no page or value yet, so they are left out here until
+ * their milestone ships and the owner supplies the values (D-11).
  */
 export async function SiteFooter({ hasWork }: { hasWork: boolean }) {
-  const services = await content().getServices();
+  // Only link a service that is public, so the footer can never point at a hidden page.
+  const visible = new Set((await content().getServices()).map((s) => s.slug));
   const columns = [
     {
       heading: "Services",
       links: [
-        { label: "All services", href: "/services" },
-        ...services.map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
-      ],
+        { label: "Websites", href: "/services/website-design-development" },
+        { label: "E-commerce", href: "/services/ecommerce-development" },
+        { label: "Custom software", href: "/services/custom-software-web-applications" },
+        { label: "AI automation", href: "/services/ai-business-automation" },
+      ].filter((link) => visible.has(link.href.split("/").pop() ?? "")),
     },
     {
       heading: "Company",
-      links: hasWork ? [{ label: "Work", href: "/work" }] : [],
+      links: [
+        ...(hasWork ? [{ label: "Work", href: "/work" }] : []),
+        { label: "Process", href: "/#process" },
+      ],
     },
     {
       heading: "Contact",
@@ -70,17 +77,19 @@ export async function SiteFooter({ hasWork }: { hasWork: boolean }) {
 
         {/* Decorative watermark (WCAG 1.4.3 exempts pure decoration), hence the data-decorative marker
             that the axe test excludes. It carries no information; the real tagline is above. */}
-        <p
-          aria-hidden="true"
-          data-decorative
-          className="mt-16 overflow-hidden pb-[0.06em] font-display text-[clamp(2.6rem,10.4vw,12rem)] leading-[0.95] font-extrabold tracking-[-0.025em] whitespace-nowrap text-foreground/[0.09] select-none [font-variant-ligatures:none]"
-        >
-          Built <em className="text-highlight/30 not-italic">Different.</em>
-        </p>
+        {/* The watermark is sized from its container (cqw) so it spans the full width, as on the homepage. */}
+        <div className="[container-type:inline-size] mt-16">
+          <p
+            aria-hidden="true"
+            data-decorative
+            className="overflow-hidden pb-[0.06em] font-display text-[16.5cqw] leading-[0.95] font-extrabold tracking-[-0.025em] whitespace-nowrap text-foreground/[0.09] select-none [font-variant-ligatures:none]"
+          >
+            Built <em className="text-highlight/30 not-italic">Different.</em>
+          </p>
+        </div>
 
         <div className="mt-14 flex flex-wrap justify-between gap-3 text-label text-muted-foreground">
-          <span>&copy; {new Date().getFullYear()} NexxBuild. All rights reserved.</span>
-          <span>{site.descriptor}</span>
+          <span>&copy; NexxBuild. All rights reserved.</span>
         </div>
       </Container>
     </footer>

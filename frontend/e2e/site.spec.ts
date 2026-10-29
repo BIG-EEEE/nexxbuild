@@ -7,7 +7,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const WIDTHS = [320, 375, 768, 1024, 1440] as const;
-const THEME_KEY = "nexxbuild-theme";
+const THEME_KEY = "nx-theme";
 
 async function noHorizontalOverflow(page: Page) {
   return page.evaluate(
@@ -26,7 +26,7 @@ test.describe("theme", () => {
 
   test("light choice persists across reload with no dark flash", async ({ page }) => {
     await page.goto("/services");
-    await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await page.getByRole("button", { name: /^(switch to )?light theme$/i }).locator("visible=true").click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     expect(await page.evaluate((k) => localStorage.getItem(k), THEME_KEY)).toBe("light");
 
@@ -56,7 +56,7 @@ test.describe("theme", () => {
     });
     await page.goto("/services");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await page.getByRole("button", { name: /^(switch to )?light theme$/i }).locator("visible=true").click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 });

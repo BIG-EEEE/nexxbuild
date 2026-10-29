@@ -170,15 +170,19 @@ test.describe("portfolio in production", () => {
     }
   });
 
-  test("navigation and footer offer Work and the six services", async ({ page }) => {
+  test("navigation offers Work and the footer lists the homepage services", async ({ page }) => {
     await page.goto("/services");
     await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link")).toHaveText([
       "Services",
       "Work",
+      "Stack",
+      "Process",
+      "Reviews",
       "Contact",
     ]);
     await expect(page.locator('footer a[href="/work"]')).toHaveCount(1);
-    await expect(page.locator('footer a[href^="/services/"]')).toHaveCount(SERVICES.length);
+    // The homepage footer lists four services (Websites, E-commerce, Custom software, AI automation).
+    await expect(page.locator('footer a[href^="/services/"]')).toHaveCount(4);
   });
 });
 
@@ -188,7 +192,7 @@ test.describe("sticky header", () => {
       test(`is opaque and nothing shows through it when scrolled: ${theme} at ${width}px`, async ({
         page,
       }) => {
-        await page.addInitScript((t) => localStorage.setItem("nexxbuild-theme", t), theme);
+        await page.addInitScript((t) => localStorage.setItem("nx-theme", t), theme);
         await page.setViewportSize({ width, height: 800 });
         await page.goto("/work");
         await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
@@ -213,6 +217,92 @@ test.describe("sticky header", () => {
       });
     }
   }
+});
+
+test.describe("header, footer and theme match the homepage", () => {
+  test("announcement bar carries the homepage messages", async ({ page }) => {
+    await page.goto("/work");
+    const bar = page.getByRole("region", { name: "Announcement" });
+    await expect(bar).toContainText("Start a project and tell us what you need to build");
+    await expect(bar).toContainText("Websites, custom software and AI automation under one roof");
+  });
+
+  test("header has the homepage nav in the homepage order and the same buttons", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/work");
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    await expect(nav.getByRole("link")).toHaveText([
+      "Services",
+      "Work",
+      "Stack",
+      "Process",
+      "Reviews",
+      "Contact",
+    ]);
+    await expect(page.locator('header a[href="/work"]', { hasText: "Our work" })).toHaveCount(1);
+    await expect(
+      page.locator('header a[href="/contact"]', { hasText: "Start a project" }),
+    ).toHaveCount(1);
+    // Stack, Process and Reviews are sections of the homepage.
+    await expect(nav.locator('a[href="/#stack"]')).toHaveCount(1);
+  });
+
+  test("the theme switch is a left rail on desktop and a header button below 1025px", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/services/mobile-app-development");
+    const rail = page.getByRole("group", { name: "Colour theme" });
+    await expect(rail).toBeVisible();
+    const box = (await rail.boundingBox())!;
+    expect(box.x).toBeLessThan(40);
+    expect(box.y).toBeGreaterThan(300);
+    await expect(page.getByRole("button", { name: /^Switch to (light|dark) theme$/ })).toBeHidden();
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await expect(rail).toBeHidden();
+    await expect(page.getByRole("button", { name: "Switch to light theme" })).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 800 });
+    await expect(page.getByRole("button", { name: "Switch to light theme" })).toBeVisible();
+  });
+
+  test("the chosen theme follows the visitor between the homepage and the inner pages", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/services");
+    await page.getByRole("button", { name: "Light theme" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await page.locator(".toggle .dk").click();
+    await page.goto("/work/qavero");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  });
+
+  test("footer has the homepage columns, logo, statement and copyright", async ({ page }) => {
+    await page.goto("/work/qavero");
+    const footer = page.locator("footer");
+    for (const heading of ["Services", "Company", "Contact"]) {
+      await expect(footer.getByText(heading, { exact: true })).toBeVisible();
+    }
+    const links: Array<[string, string]> = [
+      ["/services/website-design-development", "Websites"],
+      ["/services/ecommerce-development", "E-commerce"],
+      ["/services/custom-software-web-applications", "Custom software"],
+      ["/services/ai-business-automation", "AI automation"],
+      ["/work", "Work"],
+      ["/#process", "Process"],
+      ["/contact", "Start a project"],
+    ];
+    for (const [href, label] of links) {
+      await expect(footer.locator(`a[href="${href}"]`)).toContainText(label);
+    }
+    await expect(footer).toContainText("Built for What's Next. Software, web and automation.");
+    await expect(footer).toContainText("© NexxBuild. All rights reserved.");
+    await expect(footer.locator("[data-decorative]")).toContainText("Built Different.");
+  });
 });
 
 test.describe("sitemap and robots in production", () => {

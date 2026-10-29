@@ -39,13 +39,30 @@ describe("navigation", () => {
     expect(navItems({ hasWork: true }).map((i) => i.label)).toEqual([
       "Services",
       "Work",
+      "Stack",
+      "Process",
+      "Reviews",
       "Contact",
     ]);
-    expect(navItems({ hasWork: false }).map((i) => i.label)).toEqual(["Services", "Contact"]);
+    expect(navItems({ hasWork: false }).map((i) => i.label)).toEqual([
+      "Services",
+      "Stack",
+      "Process",
+      "Reviews",
+      "Contact",
+    ]);
   });
 
-  it("links to real routes, not homepage anchors", () => {
-    for (const item of navItems({ hasWork: true })) expect(item.href.startsWith("/#")).toBe(false);
+  it("keeps the approved homepage order; pages open as pages, sections open the homepage", () => {
+    const hrefs = Object.fromEntries(navItems({ hasWork: true }).map((i) => [i.label, i.href]));
+    expect(hrefs).toEqual({
+      Services: "/services",
+      Work: "/work",
+      Stack: "/#stack",
+      Process: "/#process",
+      Reviews: "/#reviews",
+      Contact: "/contact",
+    });
   });
 });
 

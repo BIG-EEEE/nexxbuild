@@ -1,6 +1,7 @@
 export type Theme = "dark" | "light";
 
-export const THEME_STORAGE_KEY = "nexxbuild-theme";
+/** Same key as the approved homepage (public/m1), so the chosen theme follows the visitor across pages. */
+export const THEME_STORAGE_KEY = "nx-theme";
 export const DEFAULT_THEME: Theme = "dark";
 
 /**
