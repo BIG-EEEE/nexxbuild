@@ -241,6 +241,20 @@ test.describe("homepage is the approved mockup, linked to the new pages", () => 
     }
   });
 
+  test("every start-a-project button leads to the contact page", async ({ page }) => {
+    await page.goto("/");
+    // Header, phone menu, hero, final call to action and footer: none may be a dead "#" or an anchor.
+    expect(await page.locator('a[href="/contact"]').count()).toBe(5);
+    await expect(
+      page.locator('a.btn-a[href="#contact"], a.btn-a[href="#"], a.btn-p[href="#contact"]'),
+    ).toHaveCount(0);
+    await page.getByRole("link", { name: "Start a project" }).first().click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await page.goBack();
+    await page.getByRole("link", { name: "Tell us about your project" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+  });
+
   test("clicking a project title and a service title navigates", async ({ page }) => {
     await page.goto("/");
     await page.locator('#work a.tl[href="/work/qavero"]').click();
