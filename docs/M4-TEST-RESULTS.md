@@ -54,3 +54,11 @@ Inner-page HTML does not mention three.js, so the globe stays on the homepage. T
 
 ## 6. Not performed
 Firefox and Safari/WebKit; real phones; screen readers (NVDA, JAWS, VoiceOver, TalkBack); 400% zoom and text-spacing overrides by hand; Lighthouse; any measurement on the VPS; a clean-checkout re-run of the old shell tests on `main`; pixel comparison of the homepage; a link-checker over the deployed site; any production deployment or production smoke test of the new routes (they do not exist in production).
+
+## 7. Live verification after deployment (2026-10-29, release 20261029T082538Z)
+- **HTTP:** `/`, `/services`, two service pages, `/work` and all four project pages return 200; unknown service and project slugs 404; `/contact`, `/api/health`, `/robots.txt`, `/sitemap.xml` 200.
+- **Sitemap:** 13 URLs: the homepage, `/services`, `/work`, six services, four projects. All absolute, lowercase, no trailing slash.
+- **Metadata:** project pages are `index, follow` in production.
+- **Homepage links:** the live homepage contains the new links (four project titles, six service titles, five `/work` links, footer service links). In a real Chrome at 1440 and 390 px: clicking a project title reached `/work/qavero` (h1 "Qavero", no horizontal overflow, no console errors), Back returned, clicking a service title reached `/services/mobile-app-development`.
+- **Images:** on `/services`, `/work` and the four project pages every visible image loaded (0 broken of 64).
+- **Not done:** no live performance measurement, Firefox or Safari, or real phone check.

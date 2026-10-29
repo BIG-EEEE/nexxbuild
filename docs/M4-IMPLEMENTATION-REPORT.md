@@ -91,4 +91,6 @@ TypeScript, ESLint and Prettier (M4 files) pass; production build passes; unit a
 - the documentation commit that adds this file
 
 ## 15. Deployment
-**Not deployed.** Production was only read. The deploy scripts in `deploy/` require a clean committed `frontend/`; when approved, deploy from the merged `main`, with `APP_ENV=production` and no `CONTENT_PREVIEW`.
+**Deployed on 2026-10-29 at the owner's instruction**, with `deploy/scripts/deploy.sh` from committed code `20f128c` on branch `m4-services-portfolio` (not merged into `main`). New release `20261029T082538Z` is active at https://nexxbuild.org; the previous release `20261029T024402Z` is kept on the server for rollback (`deploy/scripts/rollback.sh`). The release script built on the server, passed its smoke test on a private port, swapped atomically and passed its health check. DNS, TLS, Nginx and the service unit were not touched. Server environment unchanged: `APP_ENV=production`, `CONTENT_PREVIEW` unset (off).
+
+**`main` and production now differ**: production runs the branch, `main` does not contain M4. Merge the branch into `main` (a fast-forward: `main` has not moved since the branch was cut, `7c6f4a1`) before anyone deploys from `main`, or that deploy would remove M4.
