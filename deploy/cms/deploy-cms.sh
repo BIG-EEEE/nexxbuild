@@ -107,6 +107,8 @@ run php artisan migrate --force 2>&1 | tail -3
 run php artisan config:cache 2>&1 | tail -1
 run php artisan route:cache 2>&1 | tail -1 || echo "route cache skipped"
 run php artisan view:cache 2>&1 | tail -1
+# The cached configuration holds the database and mail passwords: only the CMS user may read it.
+chmod 600 "$REL"/bootstrap/cache/*.php
 
 echo "== switch to the new release"
 ln -sfn "$REL" "$ROOT/current.new"
