@@ -316,7 +316,7 @@ test.describe("contact page", () => {
     await expect(
       page.getByRole("heading", { level: 2, name: /Tell us what you need/ }),
     ).toBeVisible();
-    await expect(page.getByRole("heading", { level: 3, name: "What to include" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name: "Straight to us, no one else" })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText(
       "Start a project",
     );
@@ -413,7 +413,7 @@ test.describe("contact page", () => {
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/contact");
-    const word = page.locator("[data-decorative]", { hasText: "CONTACT" });
+    const word = page.locator("[data-decorative]", { hasText: "Get in Touch" });
     await expect(word).toBeVisible();
     const panel = (await page
       .locator('section[aria-labelledby="contact-title"] > div > div')

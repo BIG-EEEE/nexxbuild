@@ -116,7 +116,7 @@ export function FileDrop({ name = "attachments" }: { name?: string }) {
         onDragOver={(e) => e.preventDefault()}
         onDrop={onDrop}
         className={cn(
-          "relative rounded-[14px] border-2 border-dashed border-border bg-background px-5 py-6 text-center transition-colors hover:border-muted-foreground has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-3 has-[input:focus-visible]:outline-ring",
+          "relative rounded-[14px] border-2 border-dashed border-border bg-background px-4 py-3 transition-colors hover:border-muted-foreground has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-3 has-[input:focus-visible]:outline-ring",
           dragging && "border-ring bg-muted",
         )}
       >
@@ -133,16 +133,17 @@ export function FileDrop({ name = "attachments" }: { name?: string }) {
           }}
           className="absolute inset-0 size-full cursor-pointer opacity-0"
         />
-        <div className="pointer-events-none flex flex-col items-center gap-1.5">
-          <Icon3d name="folder" size={64} />
-          <p className="text-body font-medium">
-            Drag and drop files here, or{" "}
-            <span className="underline underline-offset-4">browse</span>
-          </p>
-          <p id={helpId} className="text-label text-muted-foreground">
+        <div className="pointer-events-none flex items-center gap-3 text-left">
+          <Icon3d name="folder" size={40} className="shrink-0" />
+          <div className="min-w-0">
+            <p className="text-small font-medium">
+              Drop files here, or <span className="underline underline-offset-4">browse</span>
+            </p>
+            <p id={helpId} className="text-label text-muted-foreground">
             PDF, Word, Excel, PowerPoint, images, ZIP or text. Up to {FILE_LIMITS.maxFiles} files,{" "}
-            {formatBytes(FILE_LIMITS.maxBytes)} each.
-          </p>
+              {formatBytes(FILE_LIMITS.maxBytes)} each.
+            </p>
+          </div>
         </div>
       </div>
 

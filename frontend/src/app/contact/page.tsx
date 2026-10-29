@@ -21,9 +21,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const include = [
-  "What you want to build, and for whom",
-  "Any date or budget you already have in mind",
-  "A link to your current site or to examples you like",
+  "Your message comes straight to us, the NexxBuild team",
+  "No bots or automated assistants read or answer it",
+  "We do not pass it, or your files, to any third party",
+  "A real person replies. You will not be added to a mailing list",
 ];
 
 /**
@@ -66,7 +67,7 @@ export default async function ContactPage() {
                 know the date, the budget or what you like, add it.
               </p>
               <div className="mt-10 border-t border-border pt-6">
-                <h3 className="mb-4 font-display text-[1.125rem] font-bold">What to include</h3>
+                <h3 className="mb-4 font-display text-[1.125rem] font-bold">Straight to us, no one else</h3>
                 <ul className="m-0 flex list-none flex-col gap-3 p-0 text-muted-foreground">
                   {include.map((item) => (
                     <li key={item} className="flex gap-3">
