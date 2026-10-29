@@ -1,0 +1,13 @@
+# Fallback for shared hosts that don't expose per-subdomain document-root
+# configuration (e.g. Hostinger shared hosting), so the customer has no way
+# to point the web server at public/ directly. On a host that's already
+# configured correctly, the web server's document root IS public/ and this
+# file is never even read — it only does anything when the document root is
+# this directory instead. Confirmed against a real deployment: without this,
+# app.kwesimooredigital.com served a bare directory listing / 403 with no
+# way to fix it short of an unexposed hPanel setting.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
