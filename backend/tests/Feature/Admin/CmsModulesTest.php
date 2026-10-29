@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Support\Cms\Modules;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Tests\Concerns\BootsHeadless;
 use Tests\TestCase;
 
 /**
@@ -22,25 +23,15 @@ use Tests\TestCase;
  */
 class CmsModulesTest extends TestCase
 {
+    use BootsHeadless;
     use RefreshDatabase;
 
     protected function setUp(): void
     {
-        putenv('CMS_HEADLESS=true');
-        $_ENV['CMS_HEADLESS'] = $_SERVER['CMS_HEADLESS'] = 'true';
-
         parent::setUp();
 
         $this->assertTrue(config('cms.headless'));
         Artisan::call('db:seed', ['--class' => 'Database\\Seeders\\RolePermissionSeeder']);
-    }
-
-    protected function tearDown(): void
-    {
-        parent::tearDown();
-
-        putenv('CMS_HEADLESS');
-        unset($_ENV['CMS_HEADLESS'], $_SERVER['CMS_HEADLESS']);
     }
 
     private function superAdmin(): User

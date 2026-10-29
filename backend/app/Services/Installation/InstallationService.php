@@ -273,6 +273,9 @@ class InstallationService
             if (is_link($link)) {
                 unlink($link);
             } else {
+                // directoryHasRealContent() ignores a leftover .gitignore, but rmdir() cannot remove a
+                // directory that still holds one. Found on Linux; on Windows this path is not exercised.
+                @unlink($link.'/.gitignore');
                 rmdir($link);
             }
         }
