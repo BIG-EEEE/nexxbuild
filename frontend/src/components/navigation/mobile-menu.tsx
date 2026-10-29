@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { primaryCta, type NavItem } from "@/config/navigation";
+import { isPlannedPath } from "@/config/routes";
 import { site } from "@/config/site";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
@@ -92,6 +93,7 @@ export function MobileMenu({
             <Link
               key={item.href}
               href={item.href}
+              prefetch={isPlannedPath(item.href) ? false : undefined}
               onClick={onClose}
               style={{ transitionDelay: open ? `${0.05 + i * 0.05}s` : "0s" }}
               className={cn(

@@ -13,6 +13,8 @@ const PORT = MODE === "preview" ? 3101 : 3100;
 
 export default defineConfig({
   testDir: "./e2e",
+  // Warms the fresh build (pages and their assets) so the first tests are not timed out by cold starts.
+  globalSetup: "./e2e/global-setup.ts",
   fullyParallel: true,
   workers: 2,
   retries: 0,
