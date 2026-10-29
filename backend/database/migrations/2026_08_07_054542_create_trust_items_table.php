@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('trust_items', function (Blueprint $table) {
+            $table->id();
+            // lucide-react icon name (e.g. "Package") — a fixed, safe key
+            // list validated server-side, not arbitrary markup (M6 §1).
+            $table->string('icon')->nullable();
+            $table->string('name');
+            $table->string('description');
+            $table->boolean('is_active')->default(true);
+            $table->unsignedInteger('order')->default(0);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('trust_items');
+    }
+};

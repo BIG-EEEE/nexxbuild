@@ -1,5 +1,15 @@
 # M5-CMS-HANDOFF: what the frontend expects from the Laravel CMS and public API
 
+## Outcome of M5 against this handoff (2026-10-29)
+Built in `backend/` and `frontend/src/lib/content/api-source.ts`; verified locally only (`M5-TEST-RESULTS.md`). Where reality differs from the sections below:
+- **Section 1 (swap):** done as `createApiSource` behind `CONTENT_SOURCE` (`fixtures` default, `api` opt-in). The two schema sets were reconciled: `src/lib/api/schemas.ts` now holds only envelopes, pagination, errors and the sitemap entry; `src/lib/content/schema.ts` is the single content schema. The API is built per request (React `cache`), not once per process, so revalidation takes effect.
+- **Section 5 (status):** the API returns published records only and always `status: "published"`. The `review` state exists only as "held back" in the CMS (project without recorded permission). A preview host cannot yet see held-back records through the API; use `CONTENT_SOURCE=fixtures` with `CONTENT_PREVIEW=true` for that.
+- **Section 6 (endpoints):** base path is `/api/v1`. Implemented: site, navigation, services, projects, technologies, faqs, testimonials, sitemap, redirects. Not built: homepage, posts, pages, enquiries.
+- **Section 7 (slug redirects):** done (`redirects` table, created automatically on a slug change, `GET /api/v1/redirects`). The frontend does **not yet apply them**: wiring `redirects` into `next.config` or middleware is an open step.
+- **Section 9 (invalid records):** decided and built: an invalid record is dropped and logged, and references to it are removed from other records; `strict` mode fails instead. With no cache and the API down the page shows the error state, never fixtures.
+- **Section 10 (revalidation):** Laravel sends one signed request per save (`FrontendRevalidator`); failures are recorded in `publish_events`. The frontend's 600 s fallback is unchanged.
+- **Section 12 (decisions):** items 1 to 3 and 9 remain open and gate publication: every project is imported **held back** until permission is recorded in the admin.
+
 Read with `API-CONTRACT.md` (proposed endpoints), `CONTENT-MODEL.md` (mapping to the existing admin) and `CMS-SEO-REQUIREMENTS.md`. This document adds what M4 fixed in code. **None of the endpoints below exist yet**; they are the contract M5 must satisfy so the pages need no rewrite.
 
 ## 1. How the swap works

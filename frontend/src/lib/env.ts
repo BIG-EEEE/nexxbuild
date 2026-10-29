@@ -23,6 +23,12 @@ const schema = z.object({
     .enum(["true", "false"])
     .default("false")
     .transform((v) => v === "true"),
+  /**
+   * Where services, projects and technologies come from. "fixtures" (default) is the content that
+   * ships in src/content; "api" reads the Laravel CMS at API_BASE_URL. Switching is explicit: with
+   * "api" and no API_BASE_URL the site errors loudly instead of quietly showing fixtures.
+   */
+  CONTENT_SOURCE: z.enum(["fixtures", "api"]).default("fixtures"),
 });
 
 export type Env = z.infer<typeof schema>;

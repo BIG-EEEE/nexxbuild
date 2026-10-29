@@ -1,5 +1,7 @@
 import "server-only";
+import { cache } from "react";
 import { getEnv } from "@/lib/env";
+import { createApiSource } from "./api-source";
 import { engagementSteps } from "@/content/process";
 import { projectFixtures } from "@/content/projects";
 import { serviceFixtures } from "@/content/services";
@@ -199,13 +201,23 @@ export function createContent(source: ContentSource, visibility: Visibility) {
   };
 }
 
-let instance: ReturnType<typeof createContent> | undefined;
+function build(source: ContentSource) {
+  const env = getEnv();
+  return createContent(source, { appEnv: env.APP_ENV, preview: env.CONTENT_PREVIEW });
+}
 
-/** The content layer for this deployment: fixtures now, the Laravel API from M5. */
+let fixtureInstance: ReturnType<typeof createContent> | undefined;
+
+/**
+ * API content is built once per request (React `cache`), never once per process: the layer
+ * memoises what it loaded, so a process-wide instance would keep serving the first response and
+ * ignore the CMS's revalidation. The underlying fetches go through Next's tagged data cache, so a
+ * request normally costs no network call.
+ */
+const apiInstance = cache(() => build(createApiSource()));
+
+/** The content layer for this deployment: fixtures by default, the Laravel CMS with CONTENT_SOURCE=api. */
 export function content() {
-  if (!instance) {
-    const env = getEnv();
-    instance = createContent(fixtureSource, { appEnv: env.APP_ENV, preview: env.CONTENT_PREVIEW });
-  }
-  return instance;
+  if (getEnv().CONTENT_SOURCE === "api") return apiInstance();
+  return (fixtureInstance ??= build(fixtureSource));
 }

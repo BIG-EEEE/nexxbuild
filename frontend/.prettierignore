@@ -6,3 +6,4 @@ test-results
 package-lock.json
 public
 src/fonts
+src/lib/content/__fixtures__/

@@ -1,0 +1,959 @@
+{
+  "_generatedBy": "frontend/scripts/export-content.mjs",
+  "site": {
+    "name": "NexxBuild",
+    "tagline": "Built for What's Next.",
+    "descriptor": "Software / Web / Automation",
+    "description": "NexxBuild designs and builds websites, WordPress and e-commerce, custom software, mobile apps and business automation.",
+    "contact": {
+      "email": "enquiries@nexxbuild.org",
+      "emails": [
+        "enquiries@nexxbuild.org",
+        "sales@nexxbuild.org"
+      ],
+      "phones": [
+        {
+          "display": "+233 59 193 2184",
+          "tel": "+233591932184"
+        },
+        {
+          "display": "+233 53 562 5178",
+          "tel": "+233535625178"
+        }
+      ]
+    },
+    "social": []
+  },
+  "navigation": [
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "About us",
+      "href": "/about"
+    },
+    {
+      "label": "Stack",
+      "href": "/#stack"
+    },
+    {
+      "label": "Process",
+      "href": "/#process"
+    },
+    {
+      "label": "Reviews",
+      "href": "/#reviews"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "technologies": [
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "logo": "/tech/color/laravel.svg"
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "logo": "/tech/color/react.svg"
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "logo": "/tech/color/nextjs.svg"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "logo": "/tech/color/typescript.svg"
+    },
+    {
+      "id": "tailwindcss",
+      "name": "Tailwind CSS",
+      "logo": "/tech/color/tailwindcss.svg"
+    },
+    {
+      "id": "framer-motion",
+      "name": "Framer Motion",
+      "logo": "/tech/color/framer.svg"
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "logo": "/tech/color/nodejs.svg"
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "logo": "/tech/color/php.svg"
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "logo": "/tech/color/mysql.svg"
+    },
+    {
+      "id": "wordpress",
+      "name": "WordPress",
+      "logo": "/tech/color/wordpress.svg"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "logo": "/tech/color/stripe.svg"
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "logo": "/tech/color/shopify.svg"
+    },
+    {
+      "id": "inertia",
+      "name": "Inertia"
+    },
+    {
+      "id": "threejs",
+      "name": "three.js"
+    },
+    {
+      "id": "vite",
+      "name": "Vite"
+    },
+    {
+      "id": "pwa",
+      "name": "Installable web app (PWA)"
+    },
+    {
+      "id": "indexeddb",
+      "name": "IndexedDB"
+    }
+  ],
+  "engagementSteps": [
+    {
+      "title": "Discover",
+      "description": "Understand the business, users, goals and constraints before anyone opens a design tool or an editor."
+    },
+    {
+      "title": "Plan",
+      "description": "Define information architecture, scope, functionality and the technical direction."
+    },
+    {
+      "title": "Design",
+      "description": "Interfaces designed to be built, not reinterpreted by whoever picks up the file next."
+    },
+    {
+      "title": "Build",
+      "description": "The stack the product actually calls for: Laravel, React, Next.js or WordPress."
+    },
+    {
+      "title": "Refine",
+      "description": "Test, optimise, correct and polish before anything ships."
+    },
+    {
+      "title": "Launch",
+      "description": "Deployed and verified in production, ready for handover."
+    },
+    {
+      "title": "Hand-off",
+      "description": "Documentation, credentials and a walkthrough, so nothing stays as knowledge only we hold."
+    }
+  ],
+  "services": [
+    {
+      "slug": "website-design-development",
+      "icon": "/3d/icons/computer.webp",
+      "name": "Website design and development",
+      "tier": "primary",
+      "order": 1,
+      "status": "published",
+      "summary": "Business sites and landing pages that load fast and explain what you do.",
+      "headline": "Business websites that explain what you do.",
+      "intro": [
+        "We design and build business websites and landing pages: the pages a customer reads before they decide to call, order or ask for a quote.",
+        "Each site is planned around your content and the one action you want a visitor to take. We agree up front how the content will be edited after launch."
+      ],
+      "problems": [
+        "The current site is out of date, slow, or hard to use on a phone.",
+        "Visitors cannot tell quickly what the business does or how to get in touch.",
+        "Changing a sentence or a photo means waiting for a developer."
+      ],
+      "deliverables": [
+        {
+          "title": "Structure and content plan",
+          "description": "Which pages exist, what each one says, and the action each one leads to."
+        },
+        {
+          "title": "Design for phone and desktop",
+          "description": "Layouts designed for small screens first, then widened, in light and dark themes where the brand calls for it."
+        },
+        {
+          "title": "Build and launch",
+          "description": "Built on the stack the project calls for (Laravel, React, Next.js or WordPress), tested, deployed and verified in production."
+        },
+        {
+          "title": "Content management where it is needed",
+          "description": "An admin for the team to edit pages and content, as on the Afrimall site, when the site will change often."
+        },
+        {
+          "title": "Search-ready foundations",
+          "description": "Page titles and descriptions, a sitemap, clean URLs and structured data that states only what is true."
+        }
+      ],
+      "technologies": [
+        {
+          "id": "nextjs"
+        },
+        {
+          "id": "react"
+        },
+        {
+          "id": "laravel"
+        },
+        {
+          "id": "wordpress"
+        },
+        {
+          "id": "tailwindcss"
+        },
+        {
+          "id": "typescript"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How is the price decided?",
+          "answer": "By scope: the number of pages, the amount of content to prepare, and any features such as a content admin or forms. Tell us what you need and we will explain what the work involves and what we still need to know before giving a figure."
+        },
+        {
+          "question": "What do you need from us to start?",
+          "answer": "A short description of the business, who the site is for, the action you want visitors to take, and any material that already exists, such as a logo, photos or text. If something does not exist yet, we say so in the first conversation."
+        }
+      ],
+      "relatedServices": [
+        "ecommerce-development",
+        "custom-software-web-applications"
+      ],
+      "seo": {
+        "title": "Website design and development",
+        "description": "Business websites and landing pages designed for phone and desktop, built on Laravel, React, Next.js or WordPress, and ready for search."
+      }
+    },
+    {
+      "slug": "ecommerce-development",
+      "icon": "/3d/icons/bag.webp",
+      "name": "E-commerce and marketplaces",
+      "tier": "primary",
+      "order": 2,
+      "status": "published",
+      "summary": "Storefronts, payments and order flows built around how you sell.",
+      "headline": "Online stores built around how you sell.",
+      "intro": [
+        "We build storefronts and the order flow behind them: catalogue, cart, checkout, payments and order tracking.",
+        "Features follow the way you trade. Cadence Storefront, for example, supports pre-orders, quick view, product comparison and image search. Marketplaces, where more than one seller shares a store, start from the same foundations and are scoped case by case."
+      ],
+      "problems": [
+        "Sales depend on messages and phone calls that are hard to track.",
+        "The current store does not fit how you sell, for example pre-orders or made-to-order items.",
+        "Customers cannot find products or check where their order is."
+      ],
+      "deliverables": [
+        {
+          "title": "Catalogue and product pages",
+          "description": "Categories, filters and product pages that make a large range easy to browse."
+        },
+        {
+          "title": "Shopping features that match your trade",
+          "description": "Pre-orders, quick view, comparison, wishlists and search, chosen with you rather than added by default."
+        },
+        {
+          "title": "Customer accounts and order tracking",
+          "description": "Accounts, wishlists and a way for customers to follow an order."
+        },
+        {
+          "title": "Payments and delivery connections",
+          "description": "Payment and delivery providers connected to the store. The provider is chosen with you."
+        },
+        {
+          "title": "Handover for your team",
+          "description": "A walkthrough and documentation so your team can run the store day to day."
+        }
+      ],
+      "technologies": [
+        {
+          "id": "laravel"
+        },
+        {
+          "id": "react"
+        },
+        {
+          "id": "typescript"
+        },
+        {
+          "id": "tailwindcss"
+        },
+        {
+          "id": "framer-motion"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can you build a store for a business that sells only a few products?",
+          "answer": "Yes. The scope follows the business, not the other way round. A small range may need a simpler store than a large catalogue, and we say so when we plan the work."
+        },
+        {
+          "question": "Which payment provider will you use?",
+          "answer": "That depends on where you sell and what your customers use. We confirm the provider with you during planning, then connect and test it before launch."
+        }
+      ],
+      "relatedServices": [
+        "api-systems-integration",
+        "website-design-development"
+      ],
+      "seo": {
+        "title": "E-commerce and marketplace development",
+        "description": "Storefronts with product catalogues, accounts, order tracking and payment connections, built around how your business sells."
+      }
+    },
+    {
+      "slug": "custom-software-web-applications",
+      "icon": "/3d/icons/cube.webp",
+      "name": "Custom software and web apps",
+      "tier": "primary",
+      "order": 3,
+      "status": "published",
+      "summary": "Portals, dashboards and internal systems tailored to your operations.",
+      "headline": "Custom software for the way your business runs.",
+      "intro": [
+        "We build portals, dashboards and internal systems shaped around how an organisation actually works, instead of asking the organisation to adapt to a generic tool.",
+        "Our recent products include a quote and supplier engine with a client portal for an export group, and a workflow automation platform with a visual canvas."
+      ],
+      "problems": [
+        "Operations run on spreadsheets and messages that nobody fully trusts.",
+        "Off-the-shelf tools cover most of the process but not the part that matters.",
+        "Clients or suppliers need a place to see their own information."
+      ],
+      "deliverables": [
+        {
+          "title": "Workflow mapping",
+          "description": "Who does what today, where the time goes, and what the system should take over first."
+        },
+        {
+          "title": "Web apps, portals and dashboards",
+          "description": "Signed-in interfaces for your team, clients or suppliers, built for the tasks they do every day."
+        },
+        {
+          "title": "Business engines",
+          "description": "Rules-based parts such as quote handling and supplier management, as built for Afrimall."
+        },
+        {
+          "title": "Connections to the systems you already use",
+          "description": "Data moves between the new system and the tools you keep, instead of being typed twice."
+        },
+        {
+          "title": "Documentation and hand-off",
+          "description": "Credentials, documentation and a walkthrough, so nothing stays as knowledge only we hold."
+        }
+      ],
+      "technologies": [
+        {
+          "id": "laravel"
+        },
+        {
+          "id": "react"
+        },
+        {
+          "id": "inertia"
+        },
+        {
+          "id": "typescript"
+        },
+        {
+          "id": "tailwindcss"
+        },
+        {
+          "id": "mysql"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "When is custom software worth it over an off-the-shelf tool?",
+          "answer": "When the process that makes your business different does not fit a ready-made tool, or when you are already working around one with spreadsheets. We will tell you if an existing product fits and custom work is not needed."
+        },
+        {
+          "question": "Do we have to define everything before you start?",
+          "answer": "No. The first step is understanding the business and its constraints. Scope is defined in planning, and not every project needs every step."
+        }
+      ],
+      "relatedServices": [
+        "ai-business-automation",
+        "api-systems-integration"
+      ],
+      "seo": {
+        "title": "Custom software and web application development",
+        "description": "Portals, dashboards and internal systems built around how your operations work, on Laravel and React, with documentation and hand-off."
+      }
+    },
+    {
+      "slug": "mobile-app-development",
+      "icon": "/3d/icons/mobile.webp",
+      "name": "Mobile applications",
+      "tier": "primary",
+      "order": 4,
+      "status": "published",
+      "summary": "Phone-first products, from companion apps to standalone tools.",
+      "headline": "Apps designed for the phone first.",
+      "intro": [
+        "We design and build phone-first products, from companion apps to standalone tools.",
+        "Photonnic, a private photo diary that keeps its data on the device, is one we built as an installable web app. The right approach for your product is chosen with you, based on what it needs to do."
+      ],
+      "problems": [
+        "Customers or staff do most of their work on a phone, and the current tool was made for a desktop.",
+        "An idea needs a first working version before it is worth a larger build.",
+        "Data needs to stay on the device, or the app needs to keep working without a connection."
+      ],
+      "deliverables": [
+        {
+          "title": "Product and screen design",
+          "description": "Screens designed for small displays and one-handed use before any code is written."
+        },
+        {
+          "title": "Build for the approach you choose",
+          "description": "An installable web app, as with Photonnic, or another route agreed in planning. The choice follows the product's needs."
+        },
+        {
+          "title": "On-device storage and offline use",
+          "description": "Where the product needs it, data stays on the phone and the app keeps working without a connection."
+        },
+        {
+          "title": "Testing and release",
+          "description": "Tested on real phones where we can, then released and handed over with documentation."
+        }
+      ],
+      "technologies": [
+        {
+          "id": "pwa"
+        },
+        {
+          "id": "indexeddb"
+        },
+        {
+          "id": "vite"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Will it be a native app or a web app?",
+          "answer": "We decide this with you in planning, based on what the product has to do and who will use it. Photonnic is an installable web app; other products may call for a different route."
+        },
+        {
+          "question": "Can you build a first version to test an idea?",
+          "answer": "Yes. A first version with a small set of screens is a common way to learn whether an idea works before committing to more."
+        }
+      ],
+      "relatedServices": [
+        "custom-software-web-applications",
+        "api-systems-integration"
+      ],
+      "seo": {
+        "title": "Mobile application development",
+        "description": "Phone-first apps, from companion apps to standalone tools, designed for small screens and built with on-device storage where it is needed."
+      }
+    },
+    {
+      "slug": "ai-business-automation",
+      "icon": "/3d/icons/setting.webp",
+      "name": "AI and business automation",
+      "tier": "supporting",
+      "order": 5,
+      "status": "published",
+      "summary": "Workflows that remove repeated manual work, with AI where it helps.",
+      "headline": "Automation for work that keeps repeating.",
+      "intro": [
+        "We automate repeated manual work: a new order arrives, the right people are told, the next step starts. Where AI helps with a specific step, we use it for that step.",
+        "Qavero, a workflow automation platform we built, lets people assemble these flows on a visual canvas from a trigger, conditions and actions, and test a flow before it goes live."
+      ],
+      "problems": [
+        "The same information is copied between tools by hand every day.",
+        "Messages and hand-offs depend on someone remembering to send them.",
+        "A process works, but only while one particular person is around."
+      ],
+      "deliverables": [
+        {
+          "title": "Process mapping",
+          "description": "Where the manual steps are, how often they run and what each one costs the team in time."
+        },
+        {
+          "title": "Workflow design and build",
+          "description": "A trigger, the checks that follow it and the actions that complete the work, built and tested."
+        },
+        {
+          "title": "Notifications and hand-offs",
+          "description": "The right person or system is told at the right moment, by email or a web request."
+        },
+        {
+          "title": "AI for a named step",
+          "description": "Where a step needs reading, sorting or drafting, AI is added for that step, agreed in advance and reviewable by a person."
+        },
+        {
+          "title": "Testing with real cases",
+          "description": "Flows are tried against real examples before they run on live work."
+        }
+      ],
+      "technologies": [
+        {
+          "id": "laravel"
+        },
+        {
+          "id": "react"
+        },
+        {
+          "id": "typescript"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do we need AI to automate a process?",
+          "answer": "Often not. Many repeated tasks need clear rules, not AI. We use AI where a step needs judgement that rules cannot express, and we say which step it is."
+        },
+        {
+          "question": "What happens when an automated step fails?",
+          "answer": "We plan for failure from the start: the flow records what happened and tells a person, so work is not silently lost."
+        }
+      ],
+      "relatedServices": [
+        "custom-software-web-applications",
+        "api-systems-integration"
+      ],
+      "seo": {
+        "title": "AI and business process automation",
+        "description": "Workflows that take over repeated manual work, with AI used for a specific step where it helps, tested on real cases before going live."
+      }
+    },
+    {
+      "slug": "api-systems-integration",
+      "icon": "/3d/icons/link.webp",
+      "name": "API and systems integration",
+      "tier": "supporting",
+      "order": 6,
+      "status": "published",
+      "summary": "Payments, stores and third-party services connected and kept in sync.",
+      "headline": "Connect the systems you already use.",
+      "intro": [
+        "We connect payments, stores and third-party services to each other and to your own software, and keep the data between them in sync.",
+        "Integration usually accompanies another piece of work, such as a store or a portal, but it can be a project on its own."
+      ],
+      "problems": [
+        "Orders, stock or customer details have to be entered in more than one place.",
+        "A payment, store or other service does not talk to the rest of the business.",
+        "Your own system needs a clean way for other software to use its data."
+      ],
+      "deliverables": [
+        {
+          "title": "Review of systems and data",
+          "description": "What each system holds, what needs to move and in which direction."
+        },
+        {
+          "title": "Integrations with third-party services",
+          "description": "Payment providers, stores and other services connected through their APIs."
+        },
+        {
+          "title": "Keeping data in sync",
+          "description": "Changes in one system reach the others, with a plan for what happens when a service is unavailable."
+        },
+        {
+          "title": "APIs for your own systems",
+          "description": "A documented interface so other software can use your data in a controlled way."
+        }
+      ],
+      "technologies": [
+        {
+          "id": "stripe"
+        },
+        {
+          "id": "shopify"
+        },
+        {
+          "id": "wordpress"
+        },
+        {
+          "id": "laravel"
+        },
+        {
+          "id": "nodejs"
+        },
+        {
+          "id": "php"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Which services can you integrate with?",
+          "answer": "Any service that offers a documented API. Tell us which systems you use and we will confirm what is possible and what it involves before any work starts."
+        },
+        {
+          "question": "Can you fix an integration that already exists?",
+          "answer": "Often, yes. We start by reading how it works today and finding where data goes missing or arrives wrong, then agree what to change."
+        }
+      ],
+      "relatedServices": [
+        "ecommerce-development",
+        "custom-software-web-applications"
+      ],
+      "seo": {
+        "title": "API and systems integration",
+        "description": "Payments, online stores and third-party services connected to your software and kept in sync, with a plan for when a connected service fails."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "afrimall",
+      "name": "Afrimall",
+      "category": "Website, CMS, quote engine",
+      "summary": "Public site, CMS admin, quote and supplier engine and a client portal for an African agricultural export group.",
+      "status": "published",
+      "order": 1,
+      "cover": {
+        "url": "/work/afrimall-home.webp",
+        "width": 1200,
+        "height": 834,
+        "alt": "Afrimall homepage with the headline Connecting African Products to Global Markets"
+      },
+      "services": [
+        "website-design-development",
+        "custom-software-web-applications"
+      ],
+      "context": [
+        "Afrimall is an agricultural export group that sources and exports products from Ghana. Its website presents the business and gives buyers a clear way to request a quote."
+      ],
+      "work": [
+        {
+          "title": "Public website",
+          "description": "Presents the group and its products, with a request-a-quote button in the header and on the homepage."
+        },
+        {
+          "title": "CMS admin",
+          "description": "An admin area where the team manages the site's content."
+        },
+        {
+          "title": "Quote and supplier engine",
+          "description": "The system behind the quote requests and the suppliers who fulfil them."
+        },
+        {
+          "title": "Client portal",
+          "description": "A signed-in area for clients."
+        }
+      ],
+      "solution": [],
+      "technologies": [
+        {
+          "id": "laravel",
+          "label": "Laravel 13"
+        },
+        {
+          "id": "react",
+          "label": "React 19"
+        },
+        {
+          "id": "inertia"
+        },
+        {
+          "id": "typescript"
+        },
+        {
+          "id": "tailwindcss",
+          "label": "Tailwind CSS 4"
+        }
+      ],
+      "screenshots": [
+        {
+          "media": {
+            "url": "/work/afrimall-home.webp",
+            "width": 1200,
+            "height": 834,
+            "alt": "Afrimall homepage with the headline Connecting African Products to Global Markets and a Request a quote button"
+          },
+          "caption": "The public homepage."
+        }
+      ],
+      "outcomes": [],
+      "seo": {
+        "title": "Afrimall: website, CMS and quote engine",
+        "description": "A public website, CMS admin, quote and supplier engine and client portal built for an African agricultural export group."
+      }
+    },
+    {
+      "slug": "photonnic",
+      "name": "Photonnic",
+      "category": "Mobile app",
+      "summary": "A private, local-first photo diary. One photo a day, kept on your phone.",
+      "status": "published",
+      "order": 2,
+      "cover": {
+        "url": "/work/photonnic-trio.webp",
+        "width": 1600,
+        "height": 1000,
+        "alt": "Photonnic app: a calendar of daily photos, a single day with a caption, and a look-back list"
+      },
+      "services": [
+        "mobile-app-development"
+      ],
+      "context": [
+        "Photonnic is a photo diary for one photo a day. The photos are kept on the phone."
+      ],
+      "work": [
+        {
+          "title": "Calendar of days",
+          "description": "Each day with a photo shows as a tile, month by month."
+        },
+        {
+          "title": "Day view",
+          "description": "A single day with its photo and a short caption, and a strip to move between days."
+        },
+        {
+          "title": "Look back",
+          "description": "The same day in earlier months, shown together."
+        },
+        {
+          "title": "Installable web app",
+          "description": "Installs on a phone like an app and keeps its data on the device."
+        }
+      ],
+      "solution": [
+        "Photos and captions are kept on the phone, in the browser's own database (IndexedDB).",
+        "The interface is designed for one-handed use: a capture button, a calendar, and a bottom bar that switches between the three views."
+      ],
+      "technologies": [
+        {
+          "id": "pwa"
+        },
+        {
+          "id": "indexeddb"
+        },
+        {
+          "id": "vite"
+        }
+      ],
+      "screenshots": [
+        {
+          "media": {
+            "url": "/work/photonnic-calendar.webp",
+            "width": 540,
+            "height": 1174,
+            "alt": "Photonnic calendar view with a tile for each day that has a photo"
+          },
+          "caption": "The calendar."
+        },
+        {
+          "media": {
+            "url": "/work/photonnic-detail.webp",
+            "width": 540,
+            "height": 1174,
+            "alt": "Photonnic day view with a full photo, a caption and a strip of other days"
+          },
+          "caption": "A single day."
+        }
+      ],
+      "outcomes": [],
+      "seo": {
+        "title": "Photonnic: a private, local-first photo diary",
+        "description": "A phone-first photo diary that keeps one photo a day on the device, built as an installable web app with on-device storage."
+      }
+    },
+    {
+      "slug": "qavero",
+      "name": "Qavero",
+      "category": "SaaS, automation",
+      "summary": "A workflow automation platform with a visual canvas, built on Laravel and React.",
+      "status": "published",
+      "order": 3,
+      "cover": {
+        "url": "/work/qavero-canvas.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": "Qavero workflow canvas with an event trigger, a yes or no condition and an email step"
+      },
+      "services": [
+        "custom-software-web-applications",
+        "ai-business-automation"
+      ],
+      "context": [
+        "Qavero lets people build workflows that run on their own: something happens, the flow checks it and then acts."
+      ],
+      "work": [
+        {
+          "title": "Visual workflow canvas",
+          "description": "Flows are built from blocks on a canvas, with a toolbox of logic blocks and action blocks."
+        },
+        {
+          "title": "Step settings",
+          "description": "Each step has plain-language settings, such as the rule a condition checks."
+        },
+        {
+          "title": "Test and publish",
+          "description": "A flow can be tested before it is published."
+        },
+        {
+          "title": "Workspace",
+          "description": "A home view listing workflows, templates and run history."
+        }
+      ],
+      "solution": [
+        "A flow starts from a trigger, such as an event received, passes through logic blocks such as a yes or no condition or a delay, and finishes with action blocks such as sending an email or an HTTP request.",
+        "The canvas is built in the browser with React on a Laravel backend."
+      ],
+      "technologies": [
+        {
+          "id": "laravel",
+          "label": "Laravel 13"
+        },
+        {
+          "id": "react",
+          "label": "React 19"
+        },
+        {
+          "id": "inertia",
+          "label": "Inertia 3"
+        },
+        {
+          "id": "typescript"
+        },
+        {
+          "id": "tailwindcss",
+          "label": "Tailwind CSS 4"
+        },
+        {
+          "id": "threejs"
+        }
+      ],
+      "screenshots": [
+        {
+          "media": {
+            "url": "/work/qavero-canvas.webp",
+            "width": 1280,
+            "height": 800,
+            "alt": "Qavero workflow canvas with an event trigger, a yes or no condition and an email step"
+          },
+          "caption": "The workflow canvas."
+        },
+        {
+          "media": {
+            "url": "/work/qavero-home.webp",
+            "width": 1280,
+            "height": 800,
+            "alt": "Qavero workspace home listing recent workflows and templates"
+          },
+          "caption": "The workspace."
+        },
+        {
+          "media": {
+            "url": "/work/qavero-hero.webp",
+            "width": 1280,
+            "height": 800,
+            "alt": "Qavero marketing page with a globe of connected apps and the headline Turn busywork into workflows that run themselves"
+          },
+          "caption": "The public site."
+        }
+      ],
+      "outcomes": [],
+      "seo": {
+        "title": "Qavero: a workflow automation platform",
+        "description": "A workflow automation platform with a visual canvas for building, testing and publishing flows, built on Laravel and React."
+      }
+    },
+    {
+      "slug": "cadence-storefront",
+      "name": "Cadence Storefront",
+      "category": "E-commerce",
+      "summary": "A storefront with pre-orders, quick view, product comparison and image search.",
+      "status": "published",
+      "order": 4,
+      "cover": {
+        "url": "/work/cadence-shop.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "Cadence Storefront shop page with category filters and a product grid"
+      },
+      "services": [
+        "ecommerce-development"
+      ],
+      "context": [
+        "Cadence Storefront is a customer-facing online store. Shoppers browse by category, compare products, pre-order items and follow their orders."
+      ],
+      "work": [
+        {
+          "title": "Shop and filters",
+          "description": "A product grid with category filters and several layout choices."
+        },
+        {
+          "title": "Pre-orders and availability",
+          "description": "The store has separate Available Now and Pre-Order areas."
+        },
+        {
+          "title": "Quick view and comparison",
+          "description": "Shoppers open a product in place and compare items side by side."
+        },
+        {
+          "title": "Search, wishlist and order tracking",
+          "description": "Text and image search, a wishlist, an account area and a page to track an order."
+        }
+      ],
+      "solution": [
+        "The store is built on Laravel with a React interface."
+      ],
+      "technologies": [
+        {
+          "id": "laravel",
+          "label": "Laravel 13"
+        },
+        {
+          "id": "react",
+          "label": "React 19"
+        },
+        {
+          "id": "inertia",
+          "label": "Inertia 3"
+        },
+        {
+          "id": "typescript"
+        },
+        {
+          "id": "tailwindcss",
+          "label": "Tailwind CSS 4"
+        },
+        {
+          "id": "framer-motion"
+        }
+      ],
+      "screenshots": [
+        {
+          "media": {
+            "url": "/work/cadence-shop.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Cadence Storefront shop page with category filters and a product grid"
+          },
+          "caption": "The shop page."
+        },
+        {
+          "media": {
+            "url": "/work/cadence-home.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Cadence Storefront homepage with a promotional banner and a row of shop categories"
+          },
+          "caption": "The storefront homepage."
+        }
+      ],
+      "outcomes": [],
+      "seo": {
+        "title": "Cadence Storefront: pre-orders, comparison and image search",
+        "description": "An e-commerce storefront with pre-orders, quick view, product comparison, image search and order tracking, built on Laravel and React."
+      }
+    }
+  ]
+}
