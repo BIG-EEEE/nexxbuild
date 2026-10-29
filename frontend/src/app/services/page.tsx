@@ -49,33 +49,7 @@ export default async function ServicesPage() {
           { name: "Services", href: "/services" },
         ]}
         aside={
-          <>
-            <Icon3d name="computer" size={190} float tilt={-4} className="absolute top-2 left-4" />
-            <Icon3d
-              name="bag"
-              size={140}
-              float
-              tilt={8}
-              delay={1.2}
-              className="absolute top-0 right-6"
-            />
-            <Icon3d
-              name="cube"
-              size={130}
-              float
-              tilt={-10}
-              delay={2.4}
-              className="absolute top-52 left-0"
-            />
-            <Icon3d
-              name="mobile"
-              size={150}
-              float
-              tilt={6}
-              delay={0.6}
-              className="absolute top-44 right-14"
-            />
-          </>
+          <Icon3d name="computer" size={240} float tilt={-4} className="absolute top-6 right-16" />
         }
         title="What we build for businesses."
         lead="From a first website to the software and automation that runs the business behind it. Pick the service closest to what you need, or tell us the problem and we will help you choose."

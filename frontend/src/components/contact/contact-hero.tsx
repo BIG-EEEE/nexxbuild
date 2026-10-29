@@ -4,8 +4,8 @@ import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 
 /**
- * Contact opening: a Deep Teal panel with the title, 3D icons that say "get in touch" (a chat
- * bubble, a letter, a ringing phone), the words "Get in Touch" set vertically and outlined on
+ * Contact opening: a Deep Teal panel with the title, one 3D chat bubble that says "get in
+ * touch", the words "Get in Touch" set vertically and outlined on
  * the far right edge, and a breadcrumb tab cut into the bottom-right corner. Every decoration is
  * aria-hidden; the heading and the breadcrumb carry the meaning.
  */
@@ -35,22 +35,6 @@ export function ContactHero() {
               tilt={-6}
               priority
               className="absolute top-3 right-3 w-[8.5rem]! md:top-auto md:right-32 md:bottom-28 md:w-[12.5rem]!"
-            />
-            <Icon3d
-              name="mail"
-              size={120}
-              float
-              tilt={10}
-              delay={1.3}
-              className="absolute right-[8.5rem] bottom-32 hidden md:block lg:right-[22rem]"
-            />
-            <Icon3d
-              name="call"
-              size={110}
-              float
-              tilt={-8}
-              delay={2.2}
-              className="absolute bottom-28 right-[11rem] hidden lg:block xl:right-[17rem]"
             />
             <span
               data-decorative

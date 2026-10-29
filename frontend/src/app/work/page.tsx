@@ -61,31 +61,7 @@ export default async function WorkPage() {
           { name: "Work", href: "/work" },
         ]}
         aside={
-          <>
-            <Icon3d
-              name="folder-fav"
-              size={200}
-              float
-              tilt={-5}
-              className="absolute top-4 left-6"
-            />
-            <Icon3d
-              name="chart"
-              size={150}
-              float
-              tilt={7}
-              delay={1.4}
-              className="absolute top-2 right-10"
-            />
-            <Icon3d
-              name="chat-text"
-              size={120}
-              float
-              tilt={-8}
-              delay={2.6}
-              className="absolute top-52 right-24"
-            />
-          </>
+          <Icon3d name="folder-fav" size={240} float tilt={-5} className="absolute top-6 right-16" />
         }
         title="Products we built, end to end."
         lead="A website with a quote engine, a mobile app, a workflow automation platform and an online store. Each page shows what was built, how, and which of our services it evidences."
