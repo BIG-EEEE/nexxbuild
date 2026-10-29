@@ -1,6 +1,8 @@
 # M4-IMPLEMENTATION-REPORT: Services and portfolio pages
 
-Status: **built, tested and pushed to branch `m4-services-portfolio`; not merged, not deployed.** Awaiting owner review. Evidence is in `M4-TEST-RESULTS.md`; the content contract for the CMS is in `M5-CMS-HANDOFF.md`.
+> **Update, later on 2026-10-29: the owner instructed (in chat) that the homepage buttons link to the new pages and that the work be deployed.** Consequences, all done: (1) the four projects were switched from `review` to `published` (written client permission D-09 and the KMD credit D-22 are still not recorded, as with the homepage on 2026-10-28; to withdraw a project set it back to `review`); (2) the approved homepage file `frontend/public/m1/index.html` was edited **links only** (project titles to `/work/<slug>`, service titles to `/services/<slug>`, the work buttons and "See all work" to `/work`, footer service links and "Work"); no copy, markup structure or style changed; (3) `Start a project` buttons and the nav anchors were left alone (the enquiry form is a disabled foundation until M6); (4) the sections below that describe projects as hidden in production describe the mechanism, which still works and is unit-tested, but **no project is hidden now**; (5) deployment is recorded in section 15. Decision 1 and 2 in section 12 are therefore resolved by the owner's instruction.
+
+Status (original, before that instruction): **built, tested and pushed to branch `m4-services-portfolio`; not merged, not deployed.** Awaiting owner review. Evidence is in `M4-TEST-RESULTS.md`; the content contract for the CMS is in `M5-CMS-HANDOFF.md`.
 
 ## 1. Objective
 Turn the approved homepage into a multi-page site: a services overview, six service pages, a portfolio overview and one page per approved project, all fed by a typed content layer that the Laravel CMS can replace in M5 without any layout change. The approved M1 homepage must not change.

@@ -1,18 +1,17 @@
 import type { Project } from "@/lib/content/schema";
 
 /**
- * DEVELOPMENT FIXTURES for the four approved projects (decision D-08: Afrimall, Photonnic, Qavero,
- * Cadence Storefront). Bizma and the Cadence admin are never part of this portfolio.
+ * The four approved projects (decision D-08: Afrimall, Photonnic, Qavero, Cadence Storefront).
+ * Bizma and the Cadence admin are never part of this portfolio.
  *
- * Every record is `status: "review"`, NOT "published". Written client permission to show these
- * screenshots (D-09) and the way KMD-built work is credited to NexxBuild (D-22) are not recorded,
- * and the owner approves each project separately. Review records appear only in a non-production
- * preview (CONTENT_PREVIEW=true) and never in production pages, links or the sitemap. To publish a
- * project: record the permission in docs/M1-DECISIONS-AND-OPEN-QUESTIONS.md, then change that one
- * record's status to "published".
+ * Published on the owner's instruction of 2026-10-29 (a chat instruction to link the homepage to
+ * these pages and deploy). Written client permission to show the screenshots (D-09) and the credit
+ * for KMD-built work (D-22) are STILL NOT RECORDED: see docs/M1-DECISIONS-AND-OPEN-QUESTIONS.md.
+ * To withdraw a project, set its status to "review" (hidden in production, previewable) or "draft";
+ * its page, card, links and sitemap entry then disappear everywhere.
  *
  * Copy states only what the product visibly does or the owner has verified. `outcomes` stays empty
- * because no measured result with a source and a permission exists. `challenge`-style claims are not
+ * because no measured result with a source and a permission exists. Challenge-style claims are not
  * written for the same reason. Technology labels (versions) come from the homepage project details.
  */
 export const projectFixtures: Project[] = [
@@ -22,7 +21,7 @@ export const projectFixtures: Project[] = [
     category: "Website, CMS, quote engine",
     summary:
       "Public site, CMS admin, quote and supplier engine and a client portal for an African agricultural export group.",
-    status: "review",
+    status: "published",
     order: 1,
     cover: {
       url: "/work/afrimall-home.webp",
@@ -84,7 +83,7 @@ export const projectFixtures: Project[] = [
     name: "Photonnic",
     category: "Mobile app",
     summary: "A private, local-first photo diary. One photo a day, kept on your phone.",
-    status: "review",
+    status: "published",
     order: 2,
     cover: {
       url: "/work/photonnic-trio.webp",
@@ -150,7 +149,7 @@ export const projectFixtures: Project[] = [
     name: "Qavero",
     category: "SaaS, automation",
     summary: "A workflow automation platform with a visual canvas, built on Laravel and React.",
-    status: "review",
+    status: "published",
     order: 3,
     cover: {
       url: "/work/qavero-canvas.webp",
@@ -234,7 +233,7 @@ export const projectFixtures: Project[] = [
     name: "Cadence Storefront",
     category: "E-commerce",
     summary: "A storefront with pre-orders, quick view, product comparison and image search.",
-    status: "review",
+    status: "published",
     order: 4,
     cover: {
       url: "/work/cadence-shop.webp",

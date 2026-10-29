@@ -70,11 +70,10 @@ describe("fixtures", () => {
     ]);
   });
 
-  it("never include Bizma or the Cadence admin, and every project waits for approval", () => {
+  it("never include Bizma or the Cadence admin", () => {
     const text = JSON.stringify(projectFixtures).toLowerCase();
     expect(text).not.toContain("bizma");
     expect(text).not.toMatch(/cadence[- ]admin/);
-    for (const p of projectFixtures) expect(p.status).toBe("review");
   });
 
   it("state no invented outcomes, prices or statistics", () => {
@@ -102,8 +101,36 @@ describe("slug rule", () => {
   });
 });
 
-describe("content layer, production", () => {
+/** The shipped fixtures, but with every project held back, as before the owner approved them. */
+const heldBack: ContentSource = {
+  ...fixtureSource,
+  projects: async () => projectFixtures.map((p) => ({ ...p, status: "review" })),
+};
+
+describe("content layer, production with the shipped fixtures", () => {
   const c = createContent(fixtureSource, production);
+
+  it("shows the four approved projects and puts them in the sitemap source", async () => {
+    expect((await c.getProjects()).map((p) => p.slug)).toEqual([
+      "afrimall",
+      "photonnic",
+      "qavero",
+      "cadence-storefront",
+    ]);
+    const paths = await c.getSitemapPaths();
+    for (const p of projectFixtures) expect(paths).toContain(`/work/${p.slug}`);
+  });
+
+  it("attaches each project only to the services it evidences", async () => {
+    expect((await c.getProjectsForService("ecommerce-development")).map((p) => p.slug)).toEqual([
+      "cadence-storefront",
+    ]);
+    expect(await c.getProjectsForService("api-systems-integration")).toEqual([]);
+  });
+});
+
+describe("content layer, production with projects held back", () => {
+  const c = createContent(heldBack, production);
 
   it("lists all published services in order", async () => {
     const services = await c.getServices();

@@ -2,6 +2,8 @@
 
 All results were produced on 2026-10-29 on the author's Windows 11 machine (Node 22.19, system Chrome) from branch `m4-services-portfolio` (code at `bdfb353`). Nothing is estimated. Where a check was not run, it says so.
 
+> **Update, later on 2026-10-29:** after the owner approved linking the homepage and deploying, the four projects became `published` and the homepage links were rewired. The suites were re-run on the final code: **unit and component 69 passed; end-to-end production mode 55 passed (53 preview-only skipped); end-to-end preview mode 53 passed.** The production spec now asserts the public state (four projects public and indexable, Work in the nav, sitemap with 6 services and 4 projects, homepage links lead to the new pages and clicking them navigates). The hiding of an unapproved project is no longer exercised end to end (nothing is hidden); it is covered by unit tests with a held-back fixture source. The figures in section 2 describe the earlier run where the projects were hidden, and that run's production-mode checks passed too.
+
 ## 1. Commands and outcomes
 | Check | Command | Result |
 |---|---|---|

@@ -273,12 +273,17 @@ test.describe("seo (production build)", () => {
     expect(locs).toEqual([
       "http://127.0.0.1:3100",
       "http://127.0.0.1:3100/services",
+      "http://127.0.0.1:3100/work",
       "http://127.0.0.1:3100/services/website-design-development",
       "http://127.0.0.1:3100/services/ecommerce-development",
       "http://127.0.0.1:3100/services/custom-software-web-applications",
       "http://127.0.0.1:3100/services/mobile-app-development",
       "http://127.0.0.1:3100/services/ai-business-automation",
       "http://127.0.0.1:3100/services/api-systems-integration",
+      "http://127.0.0.1:3100/work/afrimall",
+      "http://127.0.0.1:3100/work/photonnic",
+      "http://127.0.0.1:3100/work/qavero",
+      "http://127.0.0.1:3100/work/cadence-storefront",
     ]);
   });
 

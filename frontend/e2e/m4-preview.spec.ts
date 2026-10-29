@@ -2,8 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * M4 in PREVIEW mode (APP_ENV=staging, CONTENT_PREVIEW=true): the four projects are visible so the
- * owner can review them, clearly marked "Preview only" and not indexable. Run with E2E_MODE=preview.
+ * M4 in PREVIEW mode (APP_ENV=staging, CONTENT_PREVIEW=true): a non-production host. Every page is
+ * visible but never indexable, whatever the content status. Run with E2E_MODE=preview.
  */
 test.skip(process.env.E2E_MODE !== "preview", "preview-mode checks");
 
@@ -41,11 +41,8 @@ async function loadEverything(page: Page) {
 }
 
 test.describe("portfolio in preview", () => {
-  test("lists the four approved projects, each linking to its page, marked preview-only", async ({
-    page,
-  }) => {
+  test("lists the four approved projects, each linking to its page", async ({ page }) => {
     await page.goto("/work");
-    await expect(page.getByText("Preview only")).toBeVisible();
     for (const slug of ["afrimall", "photonnic", "qavero", "cadence-storefront"]) {
       await expect(page.locator(`main a[href="/work/${slug}"]`)).toHaveCount(1);
     }
@@ -78,7 +75,6 @@ test.describe("portfolio in preview", () => {
       expect(response?.status()).toBe(200);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
       await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Work");
-      await expect(page.getByText("Preview only")).toBeVisible();
       await loadEverything(page);
       // Every image has alt text and really loaded: no broken-image icons.
       const images = await page.locator("main img").evaluateAll((els) =>
@@ -172,12 +168,11 @@ test.describe("portfolio in preview", () => {
 });
 
 test.describe("services in preview", () => {
-  test("overview lists related work and marks it preview-only", async ({ page }) => {
+  test("overview lists the related work", async ({ page }) => {
     await page.goto("/services");
     await expect(
       page.getByRole("heading", { level: 2, name: /Work behind these services/ }),
     ).toBeVisible();
-    await expect(page.getByText("Preview only")).toBeVisible();
     await expect(page.locator("#work a[href^='/work/']")).toHaveCount(4);
   });
 
