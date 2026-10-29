@@ -77,8 +77,8 @@ const flags = [
 
 export function WorkWith() {
   return (
-    <div className="flex items-center gap-3">
-      <p className="m-0">We work with:</p>
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <p className="m-0 whitespace-nowrap">We work with:</p>
       <ul className="m-0 flex list-none items-center p-0">
         {flags.map((flag, i) => (
           <li key={flag.name} className="flex items-center">

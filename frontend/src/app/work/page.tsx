@@ -109,7 +109,12 @@ export default async function WorkPage() {
           <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
             {linkedServices.map((s) => (
               <li key={s.slug}>
-                <ButtonLink href={`/services/${s.slug}`} variant="secondary" showArrow>
+                <ButtonLink
+                  href={`/services/${s.slug}`}
+                  variant="secondary"
+                  showArrow
+                  className="h-auto min-h-12 max-w-full py-3 leading-tight whitespace-normal"
+                >
                   {s.name}
                 </ButtonLink>
               </li>

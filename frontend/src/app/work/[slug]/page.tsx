@@ -144,7 +144,7 @@ export default async function ProjectPage({ params }: Props) {
                     <li key={service.slug}>
                       <Link
                         href={`/services/${service.slug}`}
-                        className="group nx-control inline-flex items-center rounded-chip underline decoration-highlight decoration-1 underline-offset-4 hover:text-muted-foreground"
+                        className="group nx-control inline-flex min-h-11 items-center rounded-chip underline decoration-highlight decoration-1 underline-offset-4 hover:text-muted-foreground"
                       >
                         {service.name}
                         <ArrowIcon />
