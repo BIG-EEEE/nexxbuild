@@ -5,7 +5,7 @@ import { Heading } from "@/components/ui/heading";
 
 /**
  * Contact opening: a Deep Teal panel with the title, 3D icons that say "get in touch" (a chat
- * bubble, a letter, a ringing phone), the word CONTACT set vertically and outlined on
+ * bubble, a letter, a ringing phone), the words "Get in Touch" set vertically and outlined on
  * the far right edge, and a breadcrumb tab cut into the bottom-right corner. Every decoration is
  * aria-hidden; the heading and the breadcrumb carry the meaning.
  */
@@ -34,7 +34,7 @@ export function ContactHero() {
               float
               tilt={-6}
               priority
-              className="absolute top-3 right-3 w-[8.5rem]! md:top-6 md:right-32 md:w-[12.5rem]!"
+              className="absolute top-3 right-3 w-[8.5rem]! md:top-auto md:right-32 md:bottom-28 md:w-[12.5rem]!"
             />
             <Icon3d
               name="mail"
@@ -42,7 +42,7 @@ export function ContactHero() {
               float
               tilt={10}
               delay={1.3}
-              className="absolute top-16 right-[8.5rem] hidden md:block lg:right-[22rem]"
+              className="absolute right-[8.5rem] bottom-32 hidden md:block lg:right-[22rem]"
             />
             <Icon3d
               name="call"
@@ -50,13 +50,13 @@ export function ContactHero() {
               float
               tilt={-8}
               delay={2.2}
-              className="absolute top-40 right-[11rem] hidden lg:block xl:right-[17rem]"
+              className="absolute bottom-28 right-[11rem] hidden lg:block xl:right-[17rem]"
             />
             <span
               data-decorative
-              className="absolute top-6 right-5 hidden rotate-180 font-display text-[4.75rem] leading-none font-bold tracking-[-0.02em] text-transparent [-webkit-text-stroke:2px_rgb(255_255_255/0.7)] [writing-mode:vertical-rl] md:block lg:text-[5.5rem]"
+              className="absolute top-12 right-5 hidden rotate-180 font-display text-[3rem] leading-none font-bold tracking-[-0.02em] whitespace-nowrap text-transparent [-webkit-text-stroke:1.5px_rgb(255_255_255/0.7)] [writing-mode:vertical-rl] md:block lg:text-[3.5rem]"
             >
-              CONTACT
+              Get in Touch
             </span>
           </div>
 
