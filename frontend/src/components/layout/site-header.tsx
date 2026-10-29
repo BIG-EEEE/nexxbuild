@@ -1,28 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
-import { primaryCta, primaryNav, secondaryCta } from "@/config/navigation";
+import { primaryCta, secondaryCta, type NavItem } from "@/config/navigation";
 import { ButtonLink } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { MobileMenu } from "@/components/navigation/mobile-menu";
-import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { cn } from "@/lib/utils/cn";
 import { Mark, Wordmark } from "./logo";
 
-const sectionIds = primaryNav.flatMap((i) => (i.section ? [i.section] : []));
-
 /**
- * Sticky header: round menu button, logo, centre pill nav with scroll-spy, theme toggle and the
+ * Sticky header: round menu button, logo, centre pill nav (current page marked), theme toggle and the
  * two actions. Under 1024px the pill nav lives in the full-screen menu; under 768px the wordmark
  * becomes the mark and the secondary action hides. The header is above the menu (z-60 vs z-40) so
  * the menu button stays operable while the menu is open.
  */
-export function SiteHeader() {
+export function SiteHeader({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
-  const active = useScrollSpy(sectionIds);
+  const pathname = usePathname();
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const close = useCallback(() => setOpen(false), []);
 
   return (
@@ -71,11 +70,11 @@ export function SiteHeader() {
             aria-label="Primary"
             className="nx-blur hidden gap-0.5 rounded-full border border-border bg-surface/90 p-1.5 backdrop-blur-sm lg:flex"
           >
-            {primaryNav.map((item) => (
+            {items.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={item.section && item.section === active ? "location" : undefined}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
                 className="group rounded-full px-5 py-3 text-[0.9375rem] font-medium text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground aria-[current]:bg-foreground/10 aria-[current]:text-foreground"
               >
                 {item.label}
@@ -109,7 +108,7 @@ export function SiteHeader() {
           </div>
         </div>
       </header>
-      <MobileMenu open={open} onClose={close} items={primaryNav} returnFocusTo={burgerRef} />
+      <MobileMenu open={open} onClose={close} items={items} returnFocusTo={burgerRef} />
     </>
   );
 }

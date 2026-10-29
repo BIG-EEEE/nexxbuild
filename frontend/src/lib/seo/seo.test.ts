@@ -34,7 +34,7 @@ describe("indexing policy", () => {
 describe("sitemap source", () => {
   it("lists only live, indexable routes", () => {
     const paths = sitemapRoutes().map((r) => r.path);
-    expect(paths).toEqual(["/"]);
+    expect(paths).toEqual(["/", "/services", "/work"]);
   });
 
   it("never exposes planned routes or noindex pages", () => {

@@ -4,7 +4,9 @@ import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { navItems } from "@/config/navigation";
 import { site } from "@/config/site";
+import { content } from "@/lib/content/repository";
 import { getEnv } from "@/lib/env";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
@@ -41,7 +43,9 @@ export const viewport: Viewport = {
   themeColor: "#111a18",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const hasWork = (await content().getProjects()).length > 0;
+  const items = navItems({ hasWork });
   return (
     // Dark is rendered by the server for every visitor (owner decision D-24). The init script
     // switches to light only for a stored explicit choice, hence suppressHydrationWarning.
@@ -62,11 +66,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         <AnnouncementBar />
-        <SiteHeader />
+        <SiteHeader items={items} />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <SiteFooter />
+        <SiteFooter hasWork={hasWork} />
         <BackToTop />
       </body>
     </html>
