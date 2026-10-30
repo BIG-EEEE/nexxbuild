@@ -6,7 +6,7 @@ import { getBrand } from "@/lib/brand";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeRail } from "@/components/theme/theme-rail";
-import { navItems } from "@/config/navigation";
+import { menuNav, navItems } from "@/config/navigation";
 import { site } from "@/config/site";
 import { content } from "@/lib/content/repository";
 import { getEnv } from "@/lib/env";
@@ -72,7 +72,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to main content
         </a>
         <AnnouncementBar />
-        <SiteHeader items={items} logo={logo} />
+        <SiteHeader items={items} menuItems={menuNav} logo={logo} />
         <ThemeRail />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}

@@ -117,7 +117,7 @@ export function MobileMenu({
             {primaryCta.label}
           </ButtonLink>
           <p className="text-muted-foreground">
-            {site.tagline} {site.descriptor.replaceAll(" / ", ", ")}.
+            {site.tagline} Software, web and automation.
           </p>
         </div>
       </div>
