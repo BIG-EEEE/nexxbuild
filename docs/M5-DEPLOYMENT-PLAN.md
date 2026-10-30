@@ -2,7 +2,7 @@
 
 Status: **approved in principle by the owner on 2026-10-29, subject to final review of this document. It is still only a plan: nothing in it has been run on the server.** M5 changed no production configuration, installed nothing on the VPS, did not touch Nginx, DNS or the live frontend release, and did not expose the admin. The CMS has only been run on the developer's machine.
 
-**Progress (2026-10-29, updated again): the CMS is installed on the server and verified behind a private (loopback-only) address. It goes public the moment the DNS record for `admin.nexxbuild.org` exists** (one command, section 11). Off-server backups to Backblaze B2 are prepared but need the B2 key. The public website is unchanged and still reads its content from the built-in fixtures.
+**Progress (2026-10-30): the CMS is LIVE at https://admin.nexxbuild.org** (section 12). Off-server backups to Backblaze B2 are prepared but need the B2 key. The public website is unchanged and still reads its content from the built-in fixtures.
 
 ## 1. What the server is today (verified 2026-10-28, M2-VPS-READINESS.md; memory and disk re-read 2026-10-29)
 Ubuntu 26.04 LTS, 2 vCPU, 7.7 GiB RAM (about 1.1 GiB in use, the rest mostly cache), 96 GB disk (11 GB used). Nginx, Certbot, Node 22, UFW, fail2ban, the `nexxbuild-web` systemd service. **No PHP, Composer or MySQL is installed.**
@@ -144,3 +144,19 @@ Owner instruction: "deploy it live". Everything that can be done without the DNS
 4. HSTS is added after a clean trial period; not yet.
 
 **Deliberately NOT done: the website still reads its fixtures.** Switching it to the CMS (`CONTENT_SOURCE=api`, `API_BASE_URL=http://127.0.0.1:8082`) would make the four projects disappear from `/work` and the homepage links, because their publication permission is not recorded and the CMS correctly holds them back. Do that only after the permissions are recorded in the admin (each project's edit screen), then switch the website and redeploy it. The website refresh link (`FRONTEND_REVALIDATE_*`) is also off until then.
+
+## 12. Live at https://admin.nexxbuild.org (2026-10-30)
+
+The owner added the DNS record (`admin` A `168.231.112.55`). It was confirmed at Hostinger's name servers, Google and Cloudflare, the server's resolver cache was flushed, and `deploy/cms/enable-admin.sh` ran: a Let's Encrypt certificate was issued (expires 2027-01-28, renewed automatically by certbot) and the HTTPS site was installed. The main website's certificate and site were not touched.
+
+**A fault found and fixed on the public address only:** the rate-limited sign-in rule used `try_files` with a query string, which Nginx treats as a file name, so `/login` answered 404 publicly while it worked on the loopback site. It now uses `rewrite ^ /index.php last;` (`deploy/cms/nginx-admin.conf`).
+
+**Verified from the internet:**
+- `/login` and `/forgot-password` load; `/portal` redirects to the login; `http://` redirects to `https://`; the licensing and commerce modules are 404; `/api/*` is 404 (the API is not exposed publicly); `/.env` is 403; `/artisan` is 404.
+- Headers: `X-Robots-Tag: noindex, nofollow, noarchive`, `X-Frame-Options: DENY`, `nosniff`, strict referrer policy. Cookies: session and CSRF are `secure`, the session is `httponly`, `samesite=lax`. HSTS is not set yet (after a clean trial period).
+- **Password reset by email works end to end** over https (request, email with a link to the admin address, reset page, new password accepted).
+- **Sign-in over https, 16 of 16:** wrong password refused with no email; right password leads to the code step; the emailed code arrives; a wrong code is refused; the right code signs in; dashboard and a CMS page open; a KMD module is 404; a used code cannot be reused.
+- No errors in the application log.
+The throwaway password used for these tests was replaced by another random value that nobody knows, so the administrator sets their own through "Forgot password".
+
+**Still open:** the mailbox password (shared in a chat) should be changed; off-server backups need the B2 key (section 10); the four projects stay held back until each permission is recorded; the website keeps reading its fixtures until then; HSTS to be added after a trial period.
