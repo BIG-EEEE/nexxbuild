@@ -75,13 +75,17 @@ export function ButtonLink({
   className,
   children,
   showArrow = false,
+  arrowClassName = "-ml-1.5",
   ...props
-}: Common & { showArrow?: boolean } & Omit<ComponentProps<typeof Link>, "children">) {
+}: Common & { showArrow?: boolean; arrowClassName?: string } & Omit<
+    ComponentProps<typeof Link>,
+    "children"
+  >) {
   return (
     <Link className={cn(buttonVariants({ variant, size, withIcon }), className)} {...props}>
       {withIcon && <LeadingIcon variant={variant} />}
       <span>{children}</span>
-      {showArrow && <ArrowIcon className="-ml-1.5" />}
+      {showArrow && <ArrowIcon className={arrowClassName} />}
     </Link>
   );
 }

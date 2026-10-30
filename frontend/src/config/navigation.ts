@@ -9,14 +9,24 @@
 export type NavItem = { label: string; href: string; section?: string };
 
 export const primaryNav: NavItem[] = [
-  { label: "Services", href: "/services" },
   // "Our work" is the header button, so the bar offers About us instead of a second Work link.
   // The /about page is not built yet (owner: the link is in place, the page comes later).
   { label: "About us", href: "/about" },
   { label: "Stack", href: "/#stack" },
+  { label: "Services", href: "/services" },
   { label: "Process", href: "/#process" },
   { label: "Reviews", href: "/#reviews" },
   { label: "Contact", href: "/contact" },
+];
+
+/**
+ * The full-screen menu is the homepage's: the bar's six items with Work after Services (the bar has
+ * the "Our work" button instead).
+ */
+export const menuNav: NavItem[] = [
+  ...primaryNav.slice(0, 3),
+  { label: "Work", href: "/work" },
+  ...primaryNav.slice(3),
 ];
 
 /** Primary navigation for this deployment. */

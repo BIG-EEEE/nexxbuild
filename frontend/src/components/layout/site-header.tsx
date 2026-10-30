@@ -19,7 +19,15 @@ import { Mark, Wordmark } from "./logo";
  * becomes the mark and the secondary action hides. The header is above the menu (z-60 vs z-40) so
  * the menu button stays operable while the menu is open.
  */
-export function SiteHeader({ items, logo }: { items: NavItem[]; logo?: BrandLogo }) {
+export function SiteHeader({
+  items,
+  menuItems = items,
+  logo,
+}: {
+  items: NavItem[];
+  menuItems?: NavItem[];
+  logo?: BrandLogo;
+}) {
   const [open, setOpen] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -28,7 +36,7 @@ export function SiteHeader({ items, logo }: { items: NavItem[]; logo?: BrandLogo
 
   return (
     <>
-      <header className="sticky top-0 z-[60] bg-background py-2.5">
+      <header className="sticky top-0 z-[60] bg-background/[.88] py-2.5 backdrop-blur-[16px]">
         <div className="mx-auto flex w-[min(96vw,1480px)] items-center justify-between gap-2 md:gap-3">
           <button
             ref={burgerRef}
@@ -58,7 +66,7 @@ export function SiteHeader({ items, logo }: { items: NavItem[]; logo?: BrandLogo
           <Link
             href="/"
             aria-label="NexxBuild home"
-            className="nx-blur flex h-12 items-center rounded-full px-3 md:h-[54px] md:px-5"
+            className="nx-blur flex h-12 items-center rounded-full px-3 md:h-[54px] md:max-[1024px]:px-5 min-[1025px]:px-1.5"
           >
             <span className="hidden md:block">
               <Wordmark logo={logo} />
@@ -92,6 +100,7 @@ export function SiteHeader({ items, logo }: { items: NavItem[]; logo?: BrandLogo
               href={secondaryCta.href}
               variant="secondary"
               showArrow
+              arrowClassName="ml-0.5 size-3.5"
               className="hidden md:inline-flex"
             >
               {secondaryCta.label.replace("Explore our", "Our")}
@@ -111,7 +120,7 @@ export function SiteHeader({ items, logo }: { items: NavItem[]; logo?: BrandLogo
           </div>
         </div>
       </header>
-      <MobileMenu open={open} onClose={close} items={items} returnFocusTo={burgerRef} />
+      <MobileMenu open={open} onClose={close} items={menuItems} returnFocusTo={burgerRef} />
     </>
   );
 }

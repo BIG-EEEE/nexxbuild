@@ -175,9 +175,9 @@ test.describe("portfolio in production", () => {
   }) => {
     await page.goto("/services");
     await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link")).toHaveText([
-      "Services",
       "About us",
       "Stack",
+      "Services",
       "Process",
       "Reviews",
       "Contact",

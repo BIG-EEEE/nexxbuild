@@ -23,8 +23,9 @@ export function ThemeToggle({ className }: { className?: string }) {
         className,
       )}
     >
-      <Moon className="size-5 light:hidden" aria-hidden="true" />
-      <Sun className="hidden size-5 light:block" aria-hidden="true" />
+      {/* Shows the theme it switches to, as the homepage header does. */}
+      <Sun className="size-5 light:hidden" aria-hidden="true" />
+      <Moon className="hidden size-5 light:block" aria-hidden="true" />
     </button>
   );
 }
