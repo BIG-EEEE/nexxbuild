@@ -22,3 +22,18 @@ describe("siteBrandSchema", () => {
     expect(parsed).toEqual({ favicon: "/f.svg" });
   });
 });
+
+describe("siteBrandSchema social image", () => {
+  it("reads the default social image with its size and alt text", () => {
+    const parsed = siteBrandSchema.parse({
+      seoDefaults: {
+        ogImage: "https://admin.nexxbuild.org/storage/media/og/og-image-1200x630.png",
+        ogImageWidth: 1200,
+        ogImageHeight: 630,
+        ogImageAlt: "NexxBuild social sharing image",
+        robots: "index,follow",
+      },
+    });
+    expect(parsed.seoDefaults?.ogImageWidth).toBe(1200);
+  });
+});

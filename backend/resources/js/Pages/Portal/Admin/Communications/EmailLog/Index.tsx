@@ -1,4 +1,4 @@
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { ArrowLeft, CheckCircle2, XCircle } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import PortalLayout from '@/Layouts/PortalLayout';
@@ -27,6 +27,7 @@ export default function EmailLogIndex({
     logs: Paginated<EmailLogEntry>;
     filters: { status?: string; search?: string };
 }) {
+    const headless = usePage<{ headless?: boolean }>().props.headless ?? false;
     const [search, setSearch] = useState(filters.search ?? '');
 
     function applyFilter(key: string, value: string) {
@@ -98,12 +99,16 @@ export default function EmailLogIndex({
                                 {log.client && (
                                     <>
                                         {' · '}
-                                        <Link
-                                            href={`/portal/admin/clients/${log.client.id}`}
-                                            className="text-accent hover:underline"
-                                        >
-                                            {log.client.name}
-                                        </Link>
+                                        {headless ? (
+                                            <span>{log.client.name}</span>
+                                        ) : (
+                                            <Link
+                                                href={`/portal/admin/clients/${log.client.id}`}
+                                                className="text-accent hover:underline"
+                                            >
+                                                {log.client.name}
+                                            </Link>
+                                        )}
                                     </>
                                 )}
                             </p>

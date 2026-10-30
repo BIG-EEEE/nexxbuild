@@ -1,4 +1,4 @@
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { ArrowLeft, Power, UserCog } from 'lucide-react';
 import { useState } from 'react';
 import PortalLayout from '@/Layouts/PortalLayout';
@@ -44,6 +44,7 @@ export default function TeamMemberShow({
     assignedProjects: AssignedProject[];
     recentActivity: ActivityItem[];
 }) {
+    const headless = usePage<{ headless?: boolean }>().props.headless ?? false;
     const [currentRole, setCurrentRole] = useState(role ?? 'Developer');
 
     function saveRole(nextRole: string) {
@@ -141,7 +142,11 @@ export default function TeamMemberShow({
                                 {assignedProjects.map((project) => (
                                     <li key={project.id} className="py-2.5">
                                         <Link
-                                            href={`/portal/admin/projects/${project.slug}`}
+                                            href={
+                                                headless
+                                                    ? `/portal/admin/website/projects/${project.slug}/edit`
+                                                    : `/portal/admin/projects/${project.slug}`
+                                            }
                                             className="flex items-center justify-between gap-3"
                                         >
                                             <span className="min-w-0 truncate text-sm text-ink hover:text-accent">

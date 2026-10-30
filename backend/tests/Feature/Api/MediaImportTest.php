@@ -116,8 +116,17 @@ class MediaImportTest extends TestCase
         foreach (['nexxbuild-horizontal-compact-light', 'nexxbuild-horizontal-compact-dark', 'nexxbuild-icon', 'nexxbuild-icon-onink', 'favicon'] as $name) {
             File::put($this->source.'/brand/'.$name.'.svg', $svg);
         }
+        File::makeDirectory($this->source.'/og', 0777, true, true);
+        File::put($this->source.'/og/og-image-1200x630.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEUlEQVR4nGP8z8Dwn4EIAAA9CgEC0iEX1AAAAABJRU5ErkJggg=='));
 
         (new MediaImporter($this->source))->import();
+
+        // The default social image is served with its size and alt text, so the website can describe it.
+        $this->getJson('/api/v1/site')->assertOk()
+            ->assertJsonPath('data.seoDefaults.ogImage', 'https://admin.example.org/storage/media/og/og-image-1200x630.png')
+            ->assertJsonPath('data.seoDefaults.ogImageWidth', 2)
+            ->assertJsonPath('data.seoDefaults.ogImageHeight', 3)
+            ->assertJsonPath('data.seoDefaults.ogImageAlt', 'NexxBuild social sharing image');
 
         $this->getJson('/api/v1/site')->assertOk()
             ->assertJsonPath('data.logo.light', 'https://admin.example.org/storage/media/brand/nexxbuild-horizontal-compact-light.svg')

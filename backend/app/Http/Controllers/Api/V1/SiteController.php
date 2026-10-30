@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Models\SiteSetting;
 use App\Models\SocialLink;
 use App\Support\Api\PublicMedia;
+use App\Support\Media\MediaMeta;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -19,6 +20,7 @@ class SiteController extends ApiController
         $s = SiteSetting::current();
 
         $phones = array_values(array_filter([$s->contact_phone, $s->secondary_phone]));
+        $og = MediaMeta::lookup($s->seo_default_og_image);
 
         $data = [
             'name' => $s->brand_name,
@@ -51,6 +53,9 @@ class SiteController extends ApiController
                 'title' => $s->seo_default_title,
                 'description' => $s->seo_default_description,
                 'ogImage' => $s->seo_default_og_image ? PublicMedia::url($s->seo_default_og_image) : null,
+                'ogImageWidth' => $og['width'] ?? null,
+                'ogImageHeight' => $og['height'] ?? null,
+                'ogImageAlt' => $og['alt'] ?? null,
                 'robots' => $s->seo_robots_default,
             ]),
         ];

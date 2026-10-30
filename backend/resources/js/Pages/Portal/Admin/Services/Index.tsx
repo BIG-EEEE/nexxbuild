@@ -1,4 +1,4 @@
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { Plus, Trash2 } from 'lucide-react';
 import PortalLayout from '@/Layouts/PortalLayout';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,7 @@ const STATUS_STYLES: Record<string, string> = {
 };
 
 export default function ServicesIndex({ services }: { services: AdminService[] }) {
+    const { frontendUrl } = usePage<{ frontendUrl: string }>().props;
     function destroy(service: AdminService) {
         if (!confirm(`Delete "${service.name}"? This cannot be undone.`)) return;
         router.delete(`/portal/admin/website/services/${service.slug}`, { preserveScroll: true });
@@ -82,13 +83,17 @@ export default function ServicesIndex({ services }: { services: AdminService[] }
                             </div>
                         </div>
                         <div className="flex items-center gap-3">
-                            <Link
-                                href={`/services/${service.slug}`}
-                                onClick={(e) => e.stopPropagation()}
-                                className="text-sm text-muted hover:text-ink"
-                            >
-                                View
-                            </Link>
+                            {service.status === 'published' && (
+                                <a
+                                    href={`${frontendUrl}/services/${service.slug}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="text-sm text-muted hover:text-ink"
+                                >
+                                    View live
+                                </a>
+                            )}
                             <Link
                                 href={`/portal/admin/website/services/${service.slug}/edit`}
                                 onClick={(e) => e.stopPropagation()}

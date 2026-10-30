@@ -21,7 +21,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
  */
 export async function generateMetadata(): Promise<Metadata> {
   const hasProjects = (await content().getProjects()).length > 0;
-  return buildMetadata({
+  return await buildMetadata({
     path: "/work",
     title: "Work",
     description:
