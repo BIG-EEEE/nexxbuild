@@ -31,18 +31,20 @@
     --muted: #9fb0a7;
     --dim: #86978e; /* 5.6:1 on --canvas */
     --divider: rgba(247, 248, 242, 0.1);
+    --hover: #111a18; /* hover/active row on a surface */
     --accent: #d5f36b; /* Signal Lime */
     --accent-ink: #111a18;
     --focus-ring: #d5f36b;
 }
 
 :root[data-theme='light'] {
-    --canvas: #f7f8f2; /* Warm Canvas */
+    --canvas: #fbfcfb; /* near white (owner request); the brand Warm Canvas stays on the website */
     --surface: #ffffff;
     --ink: #111a18;
     --muted: #59665f;
     --dim: #66736c; /* 4.8:1 on --canvas */
-    --divider: #dce3d6;
+    --divider: #e2e7de;
+    --hover: #eef2ec; /* hover/active row on a white surface */
     --accent: #075e54; /* Deep Teal */
     --accent-ink: #ffffff;
     --focus-ring: #075e54;
@@ -63,6 +65,7 @@
     --color-muted: var(--muted);
     --color-dim: var(--dim);
     --color-divider: var(--divider);
+    --color-hover: var(--hover);
     --color-accent: var(--accent);
     --color-accent-ink: var(--accent-ink);
 
