@@ -1,6 +1,6 @@
 import "server-only";
 import { apiGet } from "./client";
-import { itemEnvelope, sitemapEntrySchema } from "./schemas";
+import { itemEnvelope, siteBrandSchema, sitemapEntrySchema } from "./schemas";
 
 /**
  * Cache tags shared with the revalidate route (src/app/api/revalidate/route.ts) and sent by the
@@ -10,6 +10,7 @@ export const cacheTags = {
   services: "services",
   projects: "projects",
   sitemap: "sitemap",
+  site: "site",
 } as const;
 
 /**
@@ -18,6 +19,7 @@ export const cacheTags = {
  * schemas.
  */
 export const api = {
+  site: () => apiGet("/site", itemEnvelope(siteBrandSchema), { tags: [cacheTags.site] }),
   sitemap: () =>
     apiGet("/sitemap", itemEnvelope(sitemapEntrySchema.array()), { tags: [cacheTags.sitemap] }),
 };

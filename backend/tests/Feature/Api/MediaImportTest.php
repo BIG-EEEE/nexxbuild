@@ -5,6 +5,7 @@ namespace Tests\Feature\Api;
 use App\Models\Media;
 use App\Models\Project;
 use App\Models\ProjectMedia;
+use App\Models\SiteSetting;
 use App\Models\Technology;
 use App\Support\Import\MediaImporter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -106,5 +107,28 @@ class MediaImportTest extends TestCase
         $this->assertSame('/work/not-imported.webp', MediaImporter::resolve('/work/not-imported.webp'));
         $this->assertSame('https://example.org/a.png', MediaImporter::resolve('https://example.org/a.png'));
         $this->assertNull(MediaImporter::libraryPath('/work/../../etc/passwd'));
+    }
+
+    public function test_the_site_brand_pictures_are_set_once_and_served_by_the_site_endpoint(): void
+    {
+        config(['app.url' => 'https://admin.example.org']);
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"></svg>';
+        foreach (['nexxbuild-horizontal-compact-light', 'nexxbuild-horizontal-compact-dark', 'nexxbuild-icon', 'nexxbuild-icon-onink', 'favicon'] as $name) {
+            File::put($this->source.'/brand/'.$name.'.svg', $svg);
+        }
+
+        (new MediaImporter($this->source))->import();
+
+        $this->getJson('/api/v1/site')->assertOk()
+            ->assertJsonPath('data.logo.light', 'https://admin.example.org/storage/media/brand/nexxbuild-horizontal-compact-light.svg')
+            ->assertJsonPath('data.logo.dark', 'https://admin.example.org/storage/media/brand/nexxbuild-horizontal-compact-dark.svg')
+            ->assertJsonPath('data.logo.mark', 'https://admin.example.org/storage/media/brand/nexxbuild-icon.svg')
+            ->assertJsonPath('data.logo.darkMark', 'https://admin.example.org/storage/media/brand/nexxbuild-icon-onink.svg')
+            ->assertJsonPath('data.favicon', 'https://admin.example.org/storage/media/brand/favicon.svg');
+
+        // An editor's choice in the admin survives a re-import.
+        SiteSetting::query()->first()->update(['mark_path' => '/storage/media/chosen.svg']);
+        (new MediaImporter($this->source))->import();
+        $this->assertSame('/storage/media/chosen.svg', SiteSetting::query()->first()->mark_path);
     }
 }

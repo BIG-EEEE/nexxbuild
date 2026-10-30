@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use App\Models\Concerns\FlushesContentCache;
+use App\Models\Concerns\NotifiesFrontend;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable([
-    'brand_name', 'short_name', 'logo_path', 'dark_logo_path', 'favicon_path',
+    'brand_name', 'short_name', 'logo_path', 'dark_logo_path', 'mark_path', 'dark_mark_path', 'favicon_path',
     'tagline', 'company_description', 'sales_email', 'secondary_phone',
     'accent_color', 'default_theme', 'allow_theme_toggle',
     'footer_text', 'footer_copyright',
@@ -31,7 +32,13 @@ use Illuminate\Database\Eloquent\Model;
 ])]
 class SiteSetting extends Model
 {
-    use FlushesContentCache;
+    use FlushesContentCache, NotifiesFrontend;
+
+    /** @return list<string> The brand pictures and contact details feed the website's header, footer and metadata. */
+    public function frontendTags(): array
+    {
+        return ['site'];
+    }
 
     /** Container key holding this request's settings row (see current()). */
     private const CURRENT = 'site-settings.current';

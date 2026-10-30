@@ -107,7 +107,10 @@ final class MediaImporter
             $map[$old] = $new;
         }
 
-        DB::transaction(fn () => $this->relink($map));
+        DB::transaction(function () use ($map): void {
+            $this->relink($map);
+            $this->siteBrand();
+        });
 
         return ['counts' => $this->counts, 'warnings' => $this->warnings];
     }
@@ -248,6 +251,29 @@ final class MediaImporter
         foreach (['logo_path', 'dark_logo_path', 'favicon_path', 'seo_default_og_image'] as $column) {
             $rewrite((new SiteSetting)->getTable(), $column);
         }
+    }
+
+    /** The brand pictures the website shows, set once from the imported files; later edits in the admin are kept. */
+    private function siteBrand(): void
+    {
+        $defaults = [
+            'logo_path' => '/brand/nexxbuild-horizontal-compact-light.svg',
+            'dark_logo_path' => '/brand/nexxbuild-horizontal-compact-dark.svg',
+            'mark_path' => '/brand/nexxbuild-icon.svg',
+            'dark_mark_path' => '/brand/nexxbuild-icon-onink.svg',
+            'favicon_path' => '/brand/favicon.svg',
+            'seo_default_og_image' => '/og/og-image-1200x630.png',
+        ];
+
+        $settings = SiteSetting::current();
+        foreach ($defaults as $column => $old) {
+            $library = self::libraryPath($old);
+            if (blank($settings->{$column}) && $library !== null && Media::query()->where('path', $library)->exists()) {
+                $settings->{$column} = $library;
+                $this->bump('site brand pictures set');
+            }
+        }
+        $settings->save();
     }
 
     private function bump(string $what): void

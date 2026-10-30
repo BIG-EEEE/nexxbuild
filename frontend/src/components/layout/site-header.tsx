@@ -10,6 +10,7 @@ import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { MobileMenu } from "@/components/navigation/mobile-menu";
 import { cn } from "@/lib/utils/cn";
+import type { BrandLogo } from "@/lib/brand-types";
 import { Mark, Wordmark } from "./logo";
 
 /**
@@ -18,7 +19,7 @@ import { Mark, Wordmark } from "./logo";
  * becomes the mark and the secondary action hides. The header is above the menu (z-60 vs z-40) so
  * the menu button stays operable while the menu is open.
  */
-export function SiteHeader({ items }: { items: NavItem[] }) {
+export function SiteHeader({ items, logo }: { items: NavItem[]; logo?: BrandLogo }) {
   const [open, setOpen] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -60,10 +61,10 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
             className="nx-blur flex h-12 items-center rounded-full px-3 md:h-[54px] md:px-5"
           >
             <span className="hidden md:block">
-              <Wordmark />
+              <Wordmark logo={logo} />
             </span>
             <span className="md:hidden">
-              <Mark />
+              <Mark logo={logo} />
             </span>
           </Link>
 
