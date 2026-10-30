@@ -368,7 +368,8 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
     }>();
     const permissions = props.auth.permissions ?? [];
     const isClient = props.auth.roles?.includes('Client') ?? false;
-    const isActive = (href: string) => url === href || url.startsWith(`${href}/`);
+    const isActive = (href: string) =>
+        href === '/portal' ? url === '/portal' : url === href || url.startsWith(`${href}/`);
     const groups = isClient ? CLIENT_NAV_GROUPS : props.headless ? CMS_NAV_GROUPS : NAV_GROUPS;
     const hasPermission = (required?: string | string[]) => {
         if (!required) return true;

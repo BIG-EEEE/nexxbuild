@@ -103,7 +103,7 @@ final class NexxBuildContentImporter
         foreach ($this->data['technologies'] ?? [] as $i => $t) {
             Technology::query()->updateOrCreate(['slug' => $t['id']], [
                 'name' => $t['name'],
-                'logo_path' => $t['logo'] ?? null,
+                'logo_path' => MediaImporter::resolve($t['logo'] ?? null),
                 'order' => $i,
                 'is_active' => true,
             ]);
@@ -134,7 +134,7 @@ final class NexxBuildContentImporter
                 'related_services' => $s['relatedServices'] ?? [],
                 'cta_label' => $s['cta']['label'] ?? null,
                 'cta_href' => $s['cta']['href'] ?? null,
-                'icon' => $s['icon'] ?? null,
+                'icon' => MediaImporter::resolve($s['icon'] ?? null),
                 'status' => $s['status'] === 'published' ? 'published' : 'draft',
                 'order' => $s['order'],
             ]);
@@ -173,7 +173,7 @@ final class NexxBuildContentImporter
                 'work' => $p['work'] ?? [],
                 'solution' => $p['solution'] ?? [],
                 'outcomes' => $p['outcomes'] ?? [],
-                'featured_image' => $cover['url'] ?? null,
+                'featured_image' => MediaImporter::resolve($cover['url'] ?? null),
                 'cover_alt' => $cover['alt'] ?? null,
                 'cover_width' => $cover['width'] ?? null,
                 'cover_height' => $cover['height'] ?? null,
@@ -206,7 +206,7 @@ final class NexxBuildContentImporter
                 $m = $shot['media'];
                 ProjectMedia::query()->create([
                     'project_id' => $project->id,
-                    'path' => $m['url'],
+                    'path' => MediaImporter::resolve($m['url']),
                     'type' => 'screenshot',
                     'alt_text' => $m['alt'],
                     'caption' => $shot['caption'] ?? null,
@@ -277,7 +277,7 @@ final class NexxBuildContentImporter
 
     private function checkImage(?string $path, string $what): void
     {
-        if (! $path || ! $this->frontendPublic || ! str_starts_with($path, '/')) {
+        if (! $path || ! $this->frontendPublic || ! str_starts_with($path, '/') || str_starts_with($path, '/storage/')) {
             return;
         }
         if (! is_file(rtrim($this->frontendPublic, '/\\').$path)) {

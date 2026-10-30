@@ -18,7 +18,7 @@ class TechnologyController extends ApiController
             ->map(static fn (Technology $t) => array_filter([
                 'id' => $t->slug,
                 'name' => $t->name,
-                'logo' => PublicMedia::localPath($t->logo_path),
+                'logo' => PublicMedia::asset($t->logo_path),
             ]))
             ->values()
             ->all();

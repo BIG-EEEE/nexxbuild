@@ -40,11 +40,24 @@ final class PublicMedia
         return str_starts_with($path, '/') ? $path : '/'.$path;
     }
 
-    /** Only root-relative paths are accepted for catalogue logos and icons. */
-    public static function localPath(?string $path): ?string
+    /**
+     * A catalogue logo or icon: a media library file (absolute on the CMS origin, so the website can
+     * display it) or a root-relative path that belongs to the website. Anything else is not emitted.
+     */
+    public static function asset(?string $path): ?string
     {
         $path = trim((string) $path);
 
+        if (str_starts_with($path, '/storage/')) {
+            return self::url($path);
+        }
+
         return str_starts_with($path, '/') && ! str_starts_with($path, '//') ? $path : null;
+    }
+
+    /** @deprecated use asset(): kept for callers that only accept website paths. */
+    public static function localPath(?string $path): ?string
+    {
+        return self::asset($path);
     }
 }
