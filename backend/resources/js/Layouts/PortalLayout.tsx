@@ -377,7 +377,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
     };
 
     return (
-        <nav aria-label="Primary" className="flex flex-1 flex-col gap-5 overflow-y-auto">
+        <nav aria-label="Primary" className="scrollbar-hide flex flex-1 flex-col gap-5 overflow-y-auto">
             <div className="flex flex-col gap-1">
                 <NavLink item={TOP_ITEM} active={isActive(TOP_ITEM.href)} onNavigate={onNavigate} />
             </div>
