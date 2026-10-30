@@ -1,4 +1,4 @@
-import { Link, useForm } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import { type FormEvent } from 'react';
 import PortalLayout from '@/Layouts/PortalLayout';
@@ -13,6 +13,7 @@ const inputClasses =
     'input-inset h-auto w-full rounded-[12px] border border-divider bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-dim transition-colors focus-visible:border-accent';
 
 export default function SettingsEdit({ settings }: { settings: SiteSetting }) {
+    const headless = usePage<{ headless?: boolean }>().props.headless ?? false;
     const { data, setData, put, processing, errors } = useForm({
         brand_name: settings.brand_name,
         short_name: settings.short_name,
@@ -53,11 +54,11 @@ export default function SettingsEdit({ settings }: { settings: SiteSetting }) {
     return (
         <PortalLayout>
             <Link
-                href="/portal/admin/website-manager"
+                href={headless ? '/portal' : '/portal/admin/website-manager'}
                 className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink"
             >
                 <ArrowLeft size={14} />
-                Website Manager
+                {headless ? 'Dashboard' : 'Website Manager'}
             </Link>
 
             <div className="mt-3 flex flex-wrap items-start justify-between gap-4">

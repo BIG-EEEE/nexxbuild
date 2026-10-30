@@ -9,7 +9,9 @@ import { getEnv } from "@/lib/env";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = buildMetadata({ path: "/" });
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMetadata({ path: "/" });
+}
 
 /**
  * Representative homepage SHELL for M2: it proves the foundation (tokens, themes, components,

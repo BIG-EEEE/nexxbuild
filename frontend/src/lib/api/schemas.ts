@@ -39,6 +39,14 @@ export const siteBrandSchema = z.object({
     })
     .optional(),
   favicon: assetUrl.optional(),
+  seoDefaults: z
+    .object({
+      ogImage: assetUrl.optional(),
+      ogImageWidth: z.number().int().positive().optional(),
+      ogImageHeight: z.number().int().positive().optional(),
+      ogImageAlt: z.string().min(1).optional(),
+    })
+    .optional(),
 });
 
 /** Error envelope: { message, errors?: { field: string[] } } (API-CONTRACT section 3). */

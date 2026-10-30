@@ -1,4 +1,4 @@
-import { Link, useForm } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import PortalLayout from '@/Layouts/PortalLayout';
@@ -64,6 +64,7 @@ export default function ProjectForm({
     services: Service[];
     checks?: Check[];
 }) {
+    const { headless = false, frontendUrl } = usePage<{ headless?: boolean; frontendUrl: string }>().props;
     const isEdit = Boolean(project);
     const selectedTech = [...(project?.technologies ?? [])].sort(
         (a, b) => (a.pivot?.position ?? 0) - (b.pivot?.position ?? 0),
@@ -163,7 +164,7 @@ export default function ProjectForm({
                     {isEdit ? `Edit ${project?.name}` : 'New project'}
                 </h1>
                 <div className="flex items-center gap-4">
-                    {isEdit && project && (
+                    {isEdit && project && !headless && (
                         <Link
                             href={`/portal/admin/projects/${project.slug}`}
                             className="text-sm text-muted hover:text-ink"
@@ -172,9 +173,14 @@ export default function ProjectForm({
                         </Link>
                     )}
                     {isEdit && project?.is_public && project.published_at && (
-                        <Link href={`/work/${project.slug}`} className="text-sm text-muted hover:text-ink">
+                        <a
+                            href={`${frontendUrl}/work/${project.slug}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm text-muted hover:text-ink"
+                        >
                             View live →
-                        </Link>
+                        </a>
                     )}
                     <Button type="submit" form="project-form" disabled={processing}>
                         {isEdit ? 'Save changes' : 'Create project'}

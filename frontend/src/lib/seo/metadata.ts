@@ -1,6 +1,7 @@
 import "server-only";
 import type { Metadata } from "next";
 import { site } from "@/config/site";
+import { getBrand } from "@/lib/brand";
 import { getEnv } from "@/lib/env";
 import { pageRobots } from "./indexing";
 import { absoluteUrl } from "./urls";
@@ -17,24 +18,18 @@ export type PageSeo = {
   indexable?: boolean;
 };
 
-const defaultImage = {
-  path: "/og/og-image-1200x630.png",
-  width: 1200,
-  height: 630,
-  alt: `${site.name}: ${site.tagline}`,
-};
-
 /**
  * One function builds every page's metadata, so titles, canonicals, Open Graph, Twitter and robots
  * cannot drift apart. Later, `title`, `description`, `image` and `indexable` come from the Laravel
  * `seo_meta` record (docs/CMS-SEO-REQUIREMENTS.md) via the same signature.
  */
-export function buildMetadata(seo: PageSeo): Metadata {
+export async function buildMetadata(seo: PageSeo): Promise<Metadata> {
   const env = getEnv();
   const canonical = absoluteUrl(env.SITE_URL, seo.path);
   const description = seo.description ?? site.description;
-  const image = seo.image ?? defaultImage;
-  const imageUrl = absoluteUrl(env.SITE_URL, image.path);
+  const image = seo.image ?? (await getBrand()).ogImage;
+  // Pictures from the media library are already absolute; only the website's own paths get the origin.
+  const imageUrl = image.path.startsWith("https://") ? image.path : absoluteUrl(env.SITE_URL, image.path);
   const title = seo.title ?? `${site.name}: ${site.tagline}`;
   const robots = pageRobots(env.APP_ENV, seo.indexable ?? true);
 
