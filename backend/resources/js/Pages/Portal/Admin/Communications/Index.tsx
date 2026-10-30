@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { AlertTriangle, FileText, ListChecks, Mail, MessageSquare } from 'lucide-react';
+import { AlertTriangle, FileText, FileSpreadsheet, ListChecks, Mail, MessageSquare } from 'lucide-react';
 import PortalLayout from '@/Layouts/PortalLayout';
 
 export default function CommunicationsIndex({
@@ -21,6 +21,12 @@ export default function CommunicationsIndex({
             icon: FileText,
             label: 'Email templates',
             description: 'Customize subject, intro, and sign-off for platform emails.',
+        },
+        {
+            href: '/portal/admin/communications/documents',
+            icon: FileSpreadsheet,
+            label: 'Documents',
+            description: 'Preview the order confirmation, invoice and receipt, as an email and as a PDF.',
         },
         {
             href: '/portal/admin/communications/email/log',

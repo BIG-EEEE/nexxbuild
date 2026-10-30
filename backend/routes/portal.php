@@ -6,6 +6,7 @@ use App\Http\Controllers\Portal\Admin\ClientController;
 use App\Http\Controllers\Portal\Admin\CommerceController;
 use App\Http\Controllers\Portal\Admin\CommunicationsController;
 use App\Http\Controllers\Portal\Admin\ContactSubmissionController;
+use App\Http\Controllers\Portal\Admin\DocumentPreviewController;
 use App\Http\Controllers\Portal\Admin\EmailLogController;
 use App\Http\Controllers\Portal\Admin\EmailSettingController;
 use App\Http\Controllers\Portal\Admin\EmailTemplateController;
@@ -364,6 +365,14 @@ Route::middleware(['auth', 'verified', EnsureUserIsActive::class])->prefix('port
             Route::put('email/templates/{email_template}', [EmailTemplateController::class, 'update'])->name('email.templates.update');
 
             Route::get('email/log', [EmailLogController::class, 'index'])->name('email.log.index');
+
+            // Order confirmation, invoice and receipt: email and PDF previews built from sample data only.
+            Route::get('documents', [DocumentPreviewController::class, 'index'])->name('documents.index');
+            Route::get('documents/{type}/email', [DocumentPreviewController::class, 'email'])->name('documents.email');
+            Route::get('documents/{type}/pdf', [DocumentPreviewController::class, 'pdf'])->name('documents.pdf');
+            Route::post('documents/{type}/test', [DocumentPreviewController::class, 'test'])
+                ->middleware('throttle:5,1,document-test')
+                ->name('documents.test');
 
             // M18 follow-up §4 -- generic, configurable SMS provider.
             // Same permission boundary as email above.
