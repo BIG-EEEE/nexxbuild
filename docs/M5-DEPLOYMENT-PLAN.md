@@ -160,3 +160,11 @@ The owner added the DNS record (`admin` A `168.231.112.55`). It was confirmed at
 The throwaway password used for these tests was replaced by another random value that nobody knows, so the administrator sets their own through "Forgot password".
 
 **Still open:** the mailbox password (shared in a chat) should be changed; off-server backups need the B2 key (section 10); the four projects stay held back until each permission is recorded; the website keeps reading its fixtures until then; HSTS to be added after a trial period.
+
+## 13. Media library import (2026-10-30)
+
+The website's pictures, logos and icons were imported into the admin media library with `php artisan nexxbuild:import-media --source=<frontend/public>`: 150 files (work screenshots 9, technology logos 29, 3D icons 13, brand 7, interface icons 29, homepage pictures 62, social image 1). Technologies, services, projects, screenshots and site settings now point at library files, which the API returns as absolute URLs on `https://admin.nexxbuild.org/storage/media/...` (served as static files, cached 7 days, no `noindex`). The interface sprite, fonts and scripts stay in the website code. The website contains no video files. The import is re-runnable and `nexxbuild:import-content` keeps library paths.
+
+**Fault found and fixed:** the deploy script reset every folder under `storage/app/public` to a mode Nginx could not enter, so new media folders answered 404. The public tree is now group-readable by Nginx with setgid folders (`deploy/cms/deploy-cms.sh`).
+
+The website still reads its built-in content (`CONTENT_SOURCE=fixtures`). Switching it to the CMS (`CONTENT_SOURCE=api`) would hide the four held-back projects until each publication permission is recorded.
