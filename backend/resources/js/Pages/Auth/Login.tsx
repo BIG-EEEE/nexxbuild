@@ -5,6 +5,7 @@ import AuthLayout from '@/Layouts/AuthLayout';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 
 type Audience = 'staff' | 'client';
 
@@ -193,9 +194,8 @@ export default function Login({
                 </Field>
 
                 <Field label="Password" htmlFor="password" error={errors.password}>
-                    <Input
+                    <PasswordInput
                         id="password"
-                        type="password"
                         autoComplete="current-password"
                         value={data.password}
                         onChange={(e) => setData('password', e.target.value)}

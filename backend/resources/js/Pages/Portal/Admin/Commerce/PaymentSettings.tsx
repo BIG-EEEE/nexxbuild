@@ -5,6 +5,7 @@ import PortalLayout from '@/Layouts/PortalLayout';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 
 const inputClasses =
     'input-inset h-auto w-full rounded-[12px] border border-divider bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-dim transition-colors focus-visible:border-accent';
@@ -219,9 +220,8 @@ export default function PaymentSettings({ providers }: { providers: ProviderSett
                     </Field>
 
                     <Field label="Secret key" htmlFor="secret_key">
-                        <Input
+                        <PasswordInput
                             id="secret_key"
-                            type="password"
                             autoComplete="off"
                             className={inputClasses}
                             value={data.secret_key}
@@ -239,9 +239,8 @@ export default function PaymentSettings({ providers }: { providers: ProviderSett
 
                     {current.provider === 'stripe' && (
                         <Field label="Webhook signing secret" htmlFor="webhook_secret">
-                            <Input
+                            <PasswordInput
                                 id="webhook_secret"
-                                type="password"
                                 autoComplete="off"
                                 className={inputClasses}
                                 value={data.webhook_secret}

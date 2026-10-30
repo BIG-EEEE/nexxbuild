@@ -5,6 +5,7 @@ import { InstallLayout } from '@/Layouts/InstallLayout';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 
 const inputClasses =
     'input-inset h-auto w-full rounded-[12px] border border-divider bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-dim transition-colors focus-visible:border-accent';
@@ -142,9 +143,8 @@ export default function InstallDatabase({ databaseReady }: { databaseReady: bool
                             />
                         </Field>
                         <Field label="Password" htmlFor="password" error={errors.password}>
-                            <Input
+                            <PasswordInput
                                 id="password"
-                                type="password"
                                 className={inputClasses}
                                 value={data.password}
                                 onChange={(e) => setData('password', e.target.value)}

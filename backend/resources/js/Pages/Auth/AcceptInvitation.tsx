@@ -4,6 +4,7 @@ import AuthLayout from '@/Layouts/AuthLayout';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 
 export default function AcceptInvitation({
     token,
@@ -40,18 +41,16 @@ export default function AcceptInvitation({
                 </Field>
 
                 <Field label="Password" htmlFor="password" error={errors.password}>
-                    <Input
+                    <PasswordInput
                         id="password"
-                        type="password"
                         value={data.password}
                         onChange={(e) => setData('password', e.target.value)}
                     />
                 </Field>
 
                 <Field label="Confirm password" htmlFor="password_confirmation">
-                    <Input
+                    <PasswordInput
                         id="password_confirmation"
-                        type="password"
                         value={data.password_confirmation}
                         onChange={(e) => setData('password_confirmation', e.target.value)}
                     />

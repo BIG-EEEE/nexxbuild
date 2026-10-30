@@ -5,6 +5,7 @@ import PortalLayout from '@/Layouts/PortalLayout';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 
 const inputClasses =
     'input-inset h-auto w-full rounded-[12px] border border-divider bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-dim transition-colors focus-visible:border-accent';
@@ -182,9 +183,8 @@ export default function SmsSettings({
                     )}
 
                     <Field label="API key" htmlFor="api_key">
-                        <Input
+                        <PasswordInput
                             id="api_key"
-                            type="password"
                             autoComplete="off"
                             className={inputClasses}
                             value={data.api_key}
@@ -203,9 +203,8 @@ export default function SmsSettings({
 
                     {data.auth_method === 'basic' && (
                         <Field label="API secret" htmlFor="api_secret">
-                            <Input
+                            <PasswordInput
                                 id="api_secret"
-                                type="password"
                                 autoComplete="off"
                                 className={inputClasses}
                                 value={data.api_secret}

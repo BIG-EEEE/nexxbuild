@@ -4,6 +4,7 @@ import { InstallLayout } from '@/Layouts/InstallLayout';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 
 const inputClasses =
     'input-inset h-auto w-full rounded-[12px] border border-divider bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-dim transition-colors focus-visible:border-accent';
@@ -52,9 +53,8 @@ export default function InstallAdmin() {
                 </Field>
                 <div className="grid gap-5 sm:grid-cols-2">
                     <Field label="Password" htmlFor="password" error={errors.password}>
-                        <Input
+                        <PasswordInput
                             id="password"
-                            type="password"
                             className={inputClasses}
                             value={data.password}
                             onChange={(e) => setData('password', e.target.value)}
@@ -62,9 +62,8 @@ export default function InstallAdmin() {
                         />
                     </Field>
                     <Field label="Confirm password" htmlFor="password_confirmation">
-                        <Input
+                        <PasswordInput
                             id="password_confirmation"
-                            type="password"
                             className={inputClasses}
                             value={data.password_confirmation}
                             onChange={(e) => setData('password_confirmation', e.target.value)}

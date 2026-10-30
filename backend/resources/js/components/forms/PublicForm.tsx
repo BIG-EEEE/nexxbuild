@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Eye, EyeOff, Loader2, Plus, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { FormFileDropzone } from '@/components/forms/FormFileDropzone';
@@ -96,8 +96,31 @@ function FieldInput({
 }) {
     const id = `field-${name}`;
     const accept = (fileTypes ?? []).map((t) => `.${t}`).join(',') || undefined;
+    const [passwordVisible, setPasswordVisible] = useState(false);
 
     switch (type) {
+        case 'password':
+            return (
+                <div className="relative">
+                    <input
+                        id={id}
+                        type={passwordVisible ? 'text' : 'password'}
+                        className={`${inputClasses} pr-10`}
+                        placeholder={placeholder ?? undefined}
+                        value={(value as string) ?? ''}
+                        onChange={(e) => onChange(e.target.value)}
+                    />
+                    <button
+                        type="button"
+                        onClick={() => setPasswordVisible((v) => !v)}
+                        className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-dim hover:text-ink focus-visible:text-ink"
+                        aria-label={passwordVisible ? 'Hide password' : 'Show password'}
+                        aria-pressed={passwordVisible}
+                    >
+                        {passwordVisible ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
+                    </button>
+                </div>
+            );
         case 'textarea':
             return (
                 <textarea

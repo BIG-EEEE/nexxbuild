@@ -4,6 +4,7 @@ import PortalLayout from '@/Layouts/PortalLayout';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 
 const inputClasses =
     'input-inset h-auto w-full rounded-[12px] border border-divider bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-dim transition-colors focus-visible:border-accent';
@@ -73,27 +74,24 @@ export default function ProfileEdit({ user }: { user: ProfileUser }) {
                         htmlFor="current_password"
                         error={passwordForm.errors.current_password}
                     >
-                        <Input
+                        <PasswordInput
                             id="current_password"
-                            type="password"
                             className={inputClasses}
                             value={passwordForm.data.current_password}
                             onChange={(e) => passwordForm.setData('current_password', e.target.value)}
                         />
                     </Field>
                     <Field label="New password" htmlFor="password" error={passwordForm.errors.password}>
-                        <Input
+                        <PasswordInput
                             id="password"
-                            type="password"
                             className={inputClasses}
                             value={passwordForm.data.password}
                             onChange={(e) => passwordForm.setData('password', e.target.value)}
                         />
                     </Field>
                     <Field label="Confirm new password" htmlFor="password_confirmation">
-                        <Input
+                        <PasswordInput
                             id="password_confirmation"
-                            type="password"
                             className={inputClasses}
                             value={passwordForm.data.password_confirmation}
                             onChange={(e) => passwordForm.setData('password_confirmation', e.target.value)}

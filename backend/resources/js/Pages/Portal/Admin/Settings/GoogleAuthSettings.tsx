@@ -5,6 +5,7 @@ import PortalLayout from '@/Layouts/PortalLayout';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 
 const inputClasses =
     'input-inset h-auto w-full rounded-[12px] border border-divider bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-dim transition-colors focus-visible:border-accent';
@@ -102,9 +103,8 @@ export default function GoogleAuthSettings({
                     </Field>
 
                     <Field label="Client secret" htmlFor="client_secret">
-                        <Input
+                        <PasswordInput
                             id="client_secret"
-                            type="password"
                             autoComplete="off"
                             className={inputClasses}
                             value={data.client_secret}
