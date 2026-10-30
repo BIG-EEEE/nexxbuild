@@ -387,7 +387,7 @@ test.describe("contact page", () => {
     await expect(phone.locator('a[href="tel:+233535625178"]')).toHaveText("+233 53 562 5178");
     const hours = card("Working hours");
     // The status is stated in words; the dot beside it is decorative and pings.
-    await expect(hours.getByText("Active", { exact: true })).toBeVisible();
+    await expect(hours.getByText("Available", { exact: true })).toBeVisible();
     const dot = hours.locator(".nx-ping");
     await expect(dot).toHaveCount(1);
     expect(await dot.evaluate((el) => getComputedStyle(el).animationName)).toBe("nx-ping");

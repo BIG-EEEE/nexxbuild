@@ -6,7 +6,7 @@ const linkClass =
 
 /**
  * The vital contact details, each on its own card with a 3D icon. The values come from
- * config/site.ts (supplied by the owner). The status dot beside "Active" pings; it carries
+ * config/site.ts (supplied by the owner). The status dot beside "Available" pings; it carries
  * `.nx-ambient`, so the pause control and prefers-reduced-motion stop it, and the status is also
  * stated in words, never by colour or motion alone. No opening hours have been supplied, so none are
  * shown.
@@ -52,11 +52,11 @@ export function ContactCards() {
         <h3 className="font-display text-h3">Working hours</h3>
         <p className="flex items-center gap-3 font-display text-[1.125rem] font-bold">
           <span className="relative flex size-3 shrink-0" aria-hidden="true">
-            {/* A conventional "online" green: a status colour, always paired with the word Active. */}
+            {/* A conventional "online" green: a status colour, always paired with the word Available. */}
             <span className="nx-ping nx-ambient absolute inline-flex size-full rounded-full bg-[#22c55e]" />
             <span className="relative inline-flex size-3 rounded-full bg-[#22c55e]" />
           </span>
-          Active
+          Available
         </p>
         <p className="text-body text-muted-foreground">
           We are available. Reach us on the email addresses or numbers here.
