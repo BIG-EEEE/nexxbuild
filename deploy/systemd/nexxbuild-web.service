@@ -20,7 +20,8 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/srv/nexxbuild/current/.next/standalone/.next/cache
+# Next.js writes regenerated pages (after a CMS change) under .next/server as well as .next/cache.
+ReadWritePaths=/srv/nexxbuild/current/.next/standalone/.next
 ProtectKernelTunables=true
 ProtectControlGroups=true
 RestrictSUIDSGID=true
