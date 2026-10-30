@@ -15,7 +15,7 @@ use Throwable;
  *   POST {FRONTEND_REVALIDATE_URL}
  *   header  x-nexxbuild-signature = hex HMAC-SHA256(raw body, secret)
  *   body    {"tags": ["services", ...], "timestamp": <unix seconds>}
- * Allowed tags are only services, projects and sitemap. The frontend rejects a timestamp older than
+ * Allowed tags are only services, projects, sitemap and site. The frontend rejects a timestamp older than
  * five minutes, which limits replay; revalidating twice is harmless.
  *
  * Failure never undoes or blocks a save: the content is already stored. Each attempt is written to
@@ -24,7 +24,7 @@ use Throwable;
  */
 final class FrontendRevalidator
 {
-    public const TAGS = ['services', 'projects', 'sitemap'];
+    public const TAGS = ['services', 'projects', 'sitemap', 'site'];
 
     /** @var array<string, array{action: string, type: ?string, slug: ?string}> */
     private static array $pending = [];

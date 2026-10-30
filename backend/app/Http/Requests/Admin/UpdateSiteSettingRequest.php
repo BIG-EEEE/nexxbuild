@@ -20,6 +20,8 @@ class UpdateSiteSettingRequest extends FormRequest
             'short_name' => ['required', 'string', 'max:20'],
             'logo_path' => ['nullable', 'string', 'max:255'],
             'dark_logo_path' => ['nullable', 'string', 'max:255'],
+            'mark_path' => ['nullable', 'string', 'max:255'],
+            'dark_mark_path' => ['nullable', 'string', 'max:255'],
             'favicon_path' => ['nullable', 'string', 'max:255'],
             'accent_color' => ['required', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'default_theme' => ['required', Rule::in(['dark', 'light'])],

@@ -292,7 +292,7 @@ class PublishingTest extends TestCase
         $this->assertTrue(\Schema::hasColumn('services', 'hero_heading'));
         $this->assertTrue(\Schema::hasTable('redirects'));
 
-        Artisan::call('migrate:rollback', ['--step' => 2, '--force' => true]);
+        Artisan::call('migrate:rollback', ['--step' => 3, '--force' => true]);
         $this->assertFalse(\Schema::hasColumn('services', 'hero_heading'));
         $this->assertFalse(\Schema::hasTable('redirects'));
         $this->assertFalse(\Schema::hasTable('publish_events'));

@@ -23,11 +23,30 @@ export const sitemapEntrySchema = z.object({
   lastmod: z.string().optional(),
 });
 
+/** A picture address from the CMS: an absolute https URL or a root-relative path. */
+const assetUrl = z
+  .string()
+  .refine((v) => v.startsWith("/") || v.startsWith("https://"), "Asset URLs are root-relative or absolute https");
+
+/** The part of GET /site that the website reads: the brand pictures. */
+export const siteBrandSchema = z.object({
+  logo: z
+    .object({
+      light: assetUrl.optional(),
+      dark: assetUrl.optional(),
+      mark: assetUrl.optional(),
+      darkMark: assetUrl.optional(),
+    })
+    .optional(),
+  favicon: assetUrl.optional(),
+});
+
 /** Error envelope: { message, errors?: { field: string[] } } (API-CONTRACT section 3). */
 export const apiErrorSchema = z.object({
   message: z.string(),
   errors: z.record(z.string(), z.array(z.string())).optional(),
 });
 
+export type SiteBrand = z.infer<typeof siteBrandSchema>;
 export type SitemapEntry = z.infer<typeof sitemapEntrySchema>;
 export type PaginationMeta = z.infer<typeof paginationMetaSchema>;

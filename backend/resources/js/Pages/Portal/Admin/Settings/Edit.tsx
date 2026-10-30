@@ -18,6 +18,8 @@ export default function SettingsEdit({ settings }: { settings: SiteSetting }) {
         short_name: settings.short_name,
         logo_path: settings.logo_path ?? '',
         dark_logo_path: settings.dark_logo_path ?? '',
+        mark_path: settings.mark_path ?? '',
+        dark_mark_path: settings.dark_mark_path ?? '',
         favicon_path: settings.favicon_path ?? '',
         accent_color: settings.accent_color,
         default_theme: settings.default_theme,
@@ -135,16 +137,28 @@ export default function SettingsEdit({ settings }: { settings: SiteSetting }) {
 
                             <aside className="neu flex flex-col gap-5 rounded-[16px] p-7 lg:sticky lg:top-6">
                                 <MediaPicker
-                                    label="Logo"
+                                    label="Logo (for light pages)"
                                     value={data.logo_path}
                                     onChange={(path) => setData('logo_path', path)}
                                     error={errors.logo_path}
                                 />
                                 <MediaPicker
-                                    label="Dark-mode logo (optional)"
+                                    label="Logo (for dark pages)"
                                     value={data.dark_logo_path}
                                     onChange={(path) => setData('dark_logo_path', path)}
                                     error={errors.dark_logo_path}
+                                />
+                                <MediaPicker
+                                    label="Small icon (for light pages)"
+                                    value={data.mark_path}
+                                    onChange={(path) => setData('mark_path', path)}
+                                    error={errors.mark_path}
+                                />
+                                <MediaPicker
+                                    label="Small icon (for dark pages)"
+                                    value={data.dark_mark_path}
+                                    onChange={(path) => setData('dark_mark_path', path)}
+                                    error={errors.dark_mark_path}
                                 />
                                 <MediaPicker
                                     label="Favicon"

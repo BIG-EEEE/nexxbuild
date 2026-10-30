@@ -327,6 +327,8 @@ export interface SiteSetting {
     short_name: string;
     logo_path: string | null;
     dark_logo_path: string | null;
+    mark_path: string | null;
+    dark_mark_path: string | null;
     favicon_path: string | null;
     accent_color: string;
     default_theme: 'dark' | 'light';

@@ -38,6 +38,8 @@ class SiteController extends ApiController
             'logo' => array_filter([
                 'light' => $s->logo_path ? PublicMedia::url($s->logo_path) : null,
                 'dark' => $s->dark_logo_path ? PublicMedia::url($s->dark_logo_path) : null,
+                'mark' => $s->mark_path ? PublicMedia::url($s->mark_path) : null,
+                'darkMark' => $s->dark_mark_path ? PublicMedia::url($s->dark_mark_path) : null,
             ]),
             'favicon' => $s->favicon_path ? PublicMedia::url($s->favicon_path) : null,
             'social' => SocialLink::query()->active()->ordered()->get()
