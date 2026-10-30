@@ -66,7 +66,7 @@ export const technologyRefSchema = z.object({
 export const technologySchema = z.object({
   id: slugSchema,
   name: z.string().min(1),
-  logo: z.string().startsWith("/").optional(),
+  logo: mediaUrl.optional(),
 });
 
 /* ------------------------------ services ------------------------------ */
@@ -78,8 +78,8 @@ export const serviceSummarySchema = z.object({
   tier: z.enum(["primary", "supporting"]),
   order: z.number().int().nonnegative(),
   summary: z.string().min(1),
-  /** Root-relative path of the service's 3D icon (3dicons, CC0). Optional: a card renders without it. */
-  icon: z.string().startsWith("/").optional(),
+  /** The service's 3D icon (3dicons, CC0): a media library URL or a root-relative path. Optional: a card renders without it. */
+  icon: mediaUrl.optional(),
   status: publicationStatusSchema,
 });
 

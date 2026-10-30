@@ -38,13 +38,13 @@
 }
 
 :root[data-theme='light'] {
-    --canvas: #f6f6f6; /* light grey (owner request); the brand Warm Canvas stays on the website */
+    --canvas: #fbfcfb; /* near white (owner request); the brand Warm Canvas stays on the website */
     --surface: #ffffff;
     --ink: #111a18;
     --muted: #59665f;
     --dim: #66736c; /* 4.8:1 on --canvas */
     --divider: #e2e7de;
-    --hover: #eeeeee; /* hover/active row on a white surface */
+    --hover: #eef2ec; /* hover/active row on a white surface */
     --accent: #075e54; /* Deep Teal */
     --accent-ink: #ffffff;
     --focus-ring: #075e54;

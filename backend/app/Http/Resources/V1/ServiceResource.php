@@ -59,7 +59,7 @@ class ServiceResource extends JsonResource
             'seo' => SeoResource::make($s->seo, $s->name, $s->short_description),
         ];
 
-        if ($icon = PublicMedia::localPath($s->icon)) {
+        if ($icon = PublicMedia::asset($s->icon)) {
             $data['icon'] = $icon;
         }
         if (! empty($s->process_steps)) {
