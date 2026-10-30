@@ -80,7 +80,12 @@ find "$SHARED/storage" -type d -exec chmod 750 {} +
 # Nginx (www-data) must be able to read uploaded files under storage/app/public, and nothing else.
 NGINX_GROUP=$(awk '/^user /{gsub(";","",$2);print $2}' /etc/nginx/nginx.conf)
 NGINX_GROUP=${NGINX_GROUP:-www-data}
-chgrp "$NGINX_GROUP" "$SHARED/storage" "$SHARED/storage/app" "$SHARED/storage/app/public"
+chgrp "$NGINX_GROUP" "$SHARED/storage" "$SHARED/storage/app"
+# The whole public tree (uploads and the media library) is readable by Nginx. Folders are setgid, so
+# folders and files created later by the CMS keep that group and stay readable.
+chgrp -R "$NGINX_GROUP" "$SHARED/storage/app/public"
+find "$SHARED/storage/app/public" -type d -exec chmod 2750 {} +
+find "$SHARED/storage/app/public" -type f -exec chmod 640 {} +
 rm -rf storage
 ln -s "$SHARED/storage" storage
 ln -sfn "$SHARED/.env" .env
