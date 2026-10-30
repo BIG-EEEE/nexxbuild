@@ -34,3 +34,4 @@ Thumbs.db
 *.png.w*.webp
 *.jpg.w*.webp
 *.jpeg.w*.webp
+/storage/fonts

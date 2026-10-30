@@ -46,6 +46,7 @@ final class Modules
         'portal/admin/team*',
         'portal/admin/communications',
         'portal/admin/communications/email/*',
+        'portal/admin/communications/documents*',
 
         // Own account
         'portal/profile*',
