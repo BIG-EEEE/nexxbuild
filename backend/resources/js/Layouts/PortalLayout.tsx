@@ -352,7 +352,7 @@ function NavLink({ item, active, onNavigate }: { item: NavItem; active: boolean;
             onClick={onNavigate}
             aria-current={active ? 'page' : undefined}
             className={`flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                active ? 'bg-canvas text-ink' : 'text-muted hover:bg-canvas hover:text-ink'
+                active ? 'bg-hover text-ink' : 'text-muted hover:bg-hover hover:text-ink'
             }`}
         >
             <Icon size={16} className="shrink-0" />
@@ -426,7 +426,7 @@ function ClientDesktopHeader({ onSearchClick }: { onSearchClick: () => void }) {
                     type="button"
                     onClick={onSearchClick}
                     aria-label="Search"
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-hover"
                 >
                     <Search size={18} />
                 </button>
@@ -442,7 +442,7 @@ function ClientDesktopHeader({ onSearchClick }: { onSearchClick: () => void }) {
                     type="button"
                     onClick={toggleTheme}
                     aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-hover"
                 >
                     {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
                 </button>
@@ -450,7 +450,7 @@ function ClientDesktopHeader({ onSearchClick }: { onSearchClick: () => void }) {
                     type="button"
                     onClick={() => router.post('/logout')}
                     aria-label="Sign out"
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-hover"
                 >
                     <LogOut size={18} />
                 </button>
@@ -528,7 +528,7 @@ function AdminHeader({ onSearchClick }: { onSearchClick: () => void }) {
                     type="button"
                     onClick={onSearchClick}
                     aria-label="Search"
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-hover"
                 >
                     <Search size={18} />
                 </button>
@@ -544,7 +544,7 @@ function AdminHeader({ onSearchClick }: { onSearchClick: () => void }) {
                     type="button"
                     onClick={toggleTheme}
                     aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-hover"
                 >
                     {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
                 </button>
@@ -552,7 +552,7 @@ function AdminHeader({ onSearchClick }: { onSearchClick: () => void }) {
                     type="button"
                     onClick={() => router.post('/logout')}
                     aria-label="Sign out"
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-hover"
                 >
                     <LogOut size={18} />
                 </button>
@@ -587,7 +587,7 @@ function CmsHeader() {
                     type="button"
                     onClick={toggleTheme}
                     aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-hover"
                 >
                     {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
                 </button>
@@ -595,7 +595,7 @@ function CmsHeader() {
                     type="button"
                     onClick={() => router.post('/logout')}
                     aria-label="Sign out"
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-hover"
                 >
                     <LogOut size={18} />
                 </button>
@@ -678,7 +678,7 @@ function ClientMobileTopBar({ onSearchClick }: { onSearchClick: () => void }) {
                     type="button"
                     onClick={onSearchClick}
                     aria-label="Search"
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-hover"
                 >
                     <Search size={18} />
                 </button>
@@ -694,7 +694,7 @@ function ClientMobileTopBar({ onSearchClick }: { onSearchClick: () => void }) {
                     type="button"
                     onClick={toggleTheme}
                     aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-hover"
                 >
                     {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
                 </button>
@@ -702,7 +702,7 @@ function ClientMobileTopBar({ onSearchClick }: { onSearchClick: () => void }) {
                     type="button"
                     onClick={() => router.post('/logout')}
                     aria-label="Sign out"
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-canvas"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-hover"
                 >
                     <LogOut size={18} />
                 </button>
@@ -776,7 +776,7 @@ export default function PortalLayout({ children }: PropsWithChildren) {
                     <ClientMobileTopBar onSearchClick={() => setSearchOpen(true)} />
                     <ClientBottomTabBar />
 
-                    <aside className="hidden border-r border-divider bg-surface p-5 md:flex md:flex-col print:hidden">
+                    <aside className="hidden border-r border-divider bg-surface p-5 md:sticky md:top-0 md:flex md:h-screen md:flex-col md:self-start print:hidden">
                         <Link
                             href="/portal"
                             className="mb-8 font-display text-sm font-semibold tracking-wide"
@@ -804,7 +804,7 @@ export default function PortalLayout({ children }: PropsWithChildren) {
         <div className="flex min-h-screen flex-col bg-canvas text-ink print:bg-white print:text-black">
             <DemoBanner />
             <div className="min-w-0 flex-1 md:grid md:grid-cols-[240px_1fr]">
-                <aside className="hidden border-r border-divider bg-surface p-5 md:flex md:flex-col print:hidden">
+                <aside className="hidden border-r border-divider bg-surface p-5 md:sticky md:top-0 md:flex md:h-screen md:flex-col md:self-start print:hidden">
                     <Link href="/portal" className="mb-8 font-display text-sm font-semibold tracking-wide">
                         <BrandLogo />
                     </Link>
