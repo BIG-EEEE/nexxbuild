@@ -12,12 +12,14 @@ import { getEnv } from "@/lib/env";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Start a project",
-  description: "Tell NexxBuild what you need to build.",
-  path: "/contact",
-  indexable: true,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMetadata({
+    title: "Start a project",
+    description: "Tell NexxBuild what you need to build.",
+    path: "/contact",
+    indexable: true,
+  });
+}
 
 const include = [
   "Your message comes straight to us, the NexxBuild team",
