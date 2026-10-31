@@ -37,7 +37,7 @@
 }
 
 :root[data-theme='light'] {
-    --canvas: #f7f8f2; /* Warm Canvas */
+    --canvas: #fcfcfc;
     --surface: #ffffff;
     --ink: #111a18;
     --muted: #59665f;

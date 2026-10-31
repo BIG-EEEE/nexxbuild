@@ -377,7 +377,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
     };
 
     return (
-        <nav aria-label="Primary" className="flex flex-1 flex-col gap-5 overflow-y-auto">
+        <nav aria-label="Primary" className="flex flex-1 flex-col gap-5">
             <div className="flex flex-col gap-1">
                 <NavLink item={TOP_ITEM} active={isActive(TOP_ITEM.href)} onNavigate={onNavigate} />
             </div>
@@ -778,7 +778,7 @@ export default function PortalLayout({ children }: PropsWithChildren) {
 
                     {/* Sticky, independently scrolling: the sidebar's own nav list can
                         outgrow the viewport without taking the content area along with it. */}
-                    <aside className="hidden overflow-y-auto border-r border-divider bg-surface p-5 md:flex md:flex-col print:hidden">
+                    <aside className="scrollbar-hide hidden overflow-y-auto border-r border-divider bg-surface p-5 md:flex md:flex-col print:hidden">
                         <Link
                             href="/portal"
                             className="mb-8 font-display text-sm font-semibold tracking-wide"
@@ -790,7 +790,7 @@ export default function PortalLayout({ children }: PropsWithChildren) {
 
                     <div className="flex min-w-0 flex-col overflow-hidden">
                         <ClientDesktopHeader onSearchClick={() => setSearchOpen(true)} />
-                        <main className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-4 pb-24 sm:p-6 md:pb-6 print:p-0">
+                        <main className="scrollbar-hide min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-4 pb-24 sm:p-6 md:pb-6 print:p-0">
                             {children}
                         </main>
                     </div>
@@ -807,7 +807,7 @@ export default function PortalLayout({ children }: PropsWithChildren) {
             <DemoBanner />
             <div className="min-w-0 flex-1 overflow-hidden md:grid md:grid-cols-[240px_1fr]">
                 {/* Sticky, independently scrolling — see the client branch above. */}
-                <aside className="hidden overflow-y-auto border-r border-divider bg-surface p-5 md:flex md:flex-col print:hidden">
+                <aside className="scrollbar-hide hidden overflow-y-auto border-r border-divider bg-surface p-5 md:flex md:flex-col print:hidden">
                     <Link href="/portal" className="mb-8 font-display text-sm font-semibold tracking-wide">
                         <BrandLogo />
                     </Link>
@@ -818,7 +818,7 @@ export default function PortalLayout({ children }: PropsWithChildren) {
                     {headless ? <CmsHeader /> : <AdminHeader onSearchClick={() => setSearchOpen(true)} />}
                     <AdminBottomTabBar onMoreClick={() => setDrawerOpen(true)} />
                     <MobileDrawer open={drawerOpen} onOpenChange={setDrawerOpen} />
-                    <main className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-4 pb-24 sm:p-6 md:pb-6 print:p-0">
+                    <main className="scrollbar-hide min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-4 pb-24 sm:p-6 md:pb-6 print:p-0">
                         {children}
                     </main>
                 </div>
