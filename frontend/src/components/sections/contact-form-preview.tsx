@@ -51,6 +51,12 @@ export function ContactFormPreview({ projectTypes }: { projectTypes: ProjectType
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    // The trap input carries a neutral name so browser autofill and password
+    // managers never recognise it. It only becomes the server's `_hp` flag
+    // when something actually filled it; an empty one is not sent at all.
+    const trap = String(data.get("nx_trap") ?? "");
+    data.delete("nx_trap");
+    if (trap) data.set("_hp", trap);
     const next = validate(data);
     setErrors(next);
     if (Object.keys(next).length > 0) return;
@@ -167,7 +173,7 @@ export function ContactFormPreview({ projectTypes }: { projectTypes: ProjectType
           fakes success without persisting anything. */}
       <input
         type="text"
-        name="_hp"
+        name="nx_trap"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
