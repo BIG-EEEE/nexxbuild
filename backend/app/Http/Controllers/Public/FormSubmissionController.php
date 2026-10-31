@@ -19,6 +19,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 /**
  * The one public submission endpoint every embedded form (M17 §33) posts
@@ -104,7 +105,7 @@ class FormSubmissionController extends Controller
         $recipients = $form->notify_admin ? $form->recipientEmails() : [];
 
         if ($recipients !== []) {
-            Mail::to($recipients)->send(new FormSubmissionAdminMail($submission));
+            $this->sendMailSafely(fn () => Mail::to($recipients)->send(new FormSubmissionAdminMail($submission)));
         }
 
         if ($form->send_confirmation) {
@@ -112,7 +113,7 @@ class FormSubmissionController extends Controller
             $submitterEmail = $emailField ? ($data[$emailField->name] ?? null) : null;
 
             if (filled($submitterEmail)) {
-                Mail::to($submitterEmail)->send(new FormSubmissionConfirmationMail($form));
+                $this->sendMailSafely(fn () => Mail::to($submitterEmail)->send(new FormSubmissionConfirmationMail($form)));
             }
         }
 
@@ -123,6 +124,23 @@ class FormSubmissionController extends Controller
         return back()
             ->with('success', $form->success_message ?: 'Thank you — your submission was received.')
             ->with('submissionId', $submission->id);
+    }
+
+    /**
+     * The submission itself must already be saved by the time this runs:
+     * a broken mail transport (an unreachable or misconfigured SMTP
+     * mailbox, same failure mode OtpService already guards against) is
+     * never a reason to tell a real visitor their message wasn't
+     * received when it was. Logged via report() so it still surfaces to
+     * whoever monitors application errors.
+     */
+    private function sendMailSafely(callable $send): void
+    {
+        try {
+            $send();
+        } catch (Throwable $e) {
+            report($e);
+        }
     }
 
     /**

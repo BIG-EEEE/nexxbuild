@@ -233,6 +233,39 @@ class FormSubmissionTest extends TestCase
         Mail::assertNotQueued(FormSubmissionAdminMail::class);
     }
 
+    /**
+     * Regression test for a third real bug found in the same area
+     * (Project Execution Brief, 2026-10-30): a broken mail transport
+     * (exactly the Hostinger SMTP credential failure this brief
+     * diagnosed) 500'd the whole request, even though the submission
+     * itself had already been saved — the visitor was told their
+     * message failed to send when it had actually been received.
+     */
+    public function test_a_broken_mail_transport_does_not_500_a_submission_that_already_saved(): void
+    {
+        config([
+            'mail.default' => 'smtp',
+            'mail.mailers.smtp.host' => '127.0.0.1',
+            'mail.mailers.smtp.port' => 1,
+            'mail.mailers.smtp.encryption' => null,
+        ]);
+
+        $form = Form::factory()->create([
+            'status' => 'active',
+            'notify_admin' => true,
+            'admin_recipient_emails' => 'owner@example.com',
+        ]);
+        $form->fields()->create([
+            'type' => 'email', 'name' => 'email', 'label' => 'Email', 'width' => 'full',
+            'validation' => $this->fieldValidation(),
+        ]);
+
+        $response = $this->post("/forms/{$form->slug}/submit", ['email' => 'x@example.com']);
+
+        $response->assertRedirect();
+        $this->assertDatabaseCount('form_submissions', 1);
+    }
+
     public function test_notify_admin_sends_a_real_email_to_configured_recipients(): void
     {
         Mail::fake();
