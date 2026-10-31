@@ -9,14 +9,14 @@ use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\OpportunisticScheduler;
 use App\Http\Middleware\RestrictDemoActions;
 use App\Http\Middleware\RestrictToCmsModules;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Exceptions\PostTooLargeException;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Illuminate\Http\Request;
 use Spatie\Permission\Middleware\PermissionMiddleware;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -93,9 +93,12 @@ return Application::configure(basePath: dirname(__DIR__))
         // Blade-served /contact or /start-a-project) always precedes the
         // POST. The endpoint's own honeypot, rate limiting and optional
         // reCAPTCHA remain the anti-abuse layer either way.
+        // Read directly from the environment, not config('cms.headless'):
+        // this closure runs during application configuration, before the
+        // container has a bound 'config' service to resolve.
         $middleware->validateCsrfTokens(except: [
             'webhooks/*',
-            ...(config('cms.headless') ? ['forms/*'] : []),
+            ...((bool) env('CMS_HEADLESS', false) ? ['forms/*'] : []),
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
