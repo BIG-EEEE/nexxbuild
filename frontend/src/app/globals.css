@@ -44,8 +44,8 @@
   color-scheme: light;
   --background: #ffffff;
   --foreground: #111a18;
-  --surface: #edf1e8;
-  --muted: #e4eadd;
+  --surface: #f5f7f2; /* fainter than the original #edf1e8 — cards read as too deep against white */
+  --muted: #eef2e8;
   --muted-foreground: #59665f;
   --primary: #075e54;
   --primary-foreground: #ffffff;
