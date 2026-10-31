@@ -34,14 +34,13 @@ describe("indexing policy", () => {
 describe("sitemap source", () => {
   it("lists only live, indexable routes", () => {
     const paths = sitemapRoutes().map((r) => r.path);
-    expect(paths).toEqual(["/", "/services", "/work"]);
+    expect(paths).toEqual(["/", "/contact", "/services", "/work"]);
   });
 
   it("never exposes planned routes or noindex pages", () => {
     const planned = routes.filter((r) => r.status === "planned").map((r) => r.path);
     const listed = sitemapRoutes().map((r) => r.path);
     for (const p of planned) expect(listed).not.toContain(p);
-    expect(listed).not.toContain("/contact");
   });
 });
 

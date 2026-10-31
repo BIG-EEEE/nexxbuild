@@ -30,8 +30,10 @@ export const routes: RouteEntry[] = [
   {
     path: "/contact",
     status: "live",
-    indexable: false,
+    indexable: true,
     milestone: "M2 form foundation, M6 enquiries",
+    changeFrequency: "yearly",
+    priority: 0.5,
   },
   {
     path: "/services",

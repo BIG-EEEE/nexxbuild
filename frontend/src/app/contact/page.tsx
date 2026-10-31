@@ -12,12 +12,11 @@ import { getEnv } from "@/lib/env";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
-// noindex until M6 ships the real enquiry flow; also excluded from the sitemap (config/routes.ts).
 export const metadata: Metadata = buildMetadata({
   title: "Start a project",
   description: "Tell NexxBuild what you need to build.",
   path: "/contact",
-  indexable: false,
+  indexable: true,
 });
 
 const include = [

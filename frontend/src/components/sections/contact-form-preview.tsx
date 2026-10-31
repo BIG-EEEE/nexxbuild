@@ -1,5 +1,6 @@
 "use client";
 
+import { AlertCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { FileDrop } from "@/components/ui/file-drop";
@@ -17,17 +18,17 @@ const TIMELINES = [
 ] as const;
 
 /**
- * Form FOUNDATION only (M2, extended for the enquiry fields in docs/CONTENT-MODEL.md): labelled
- * fields, helper and error conventions, client-side checks. It does not submit anywhere. The real
- * enquiry pipeline (Form Builder via a Next.js route handler, honeypot, captcha, attribution
- * fields) is M6 (docs/ANALYTICS-AND-CONVERSION-PLAN.md), and needs a contact email (decision D-11).
+ * M6: client-side checks as before, then a real submission to the
+ * Form Builder's "contact" form through /api/contact (a server-side
+ * proxy to the Laravel admin's public submit endpoint — see that
+ * route's own comment for why it isn't a direct browser POST).
  */
 export function ContactFormPreview({ projectTypes }: { projectTypes: ProjectTypeOption[] }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [formError, setFormError] = useState<string | null>(null);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
+  function validate(data: FormData): Record<string, string> {
     const next: Record<string, string> = {};
     if (!String(data.get("name") ?? "").trim()) next.name = "Enter your name.";
     if (!/^\S+@\S+\.\S+$/.test(String(data.get("email") ?? "")))
@@ -43,7 +44,54 @@ export function ContactFormPreview({ projectTypes }: { projectTypes: ProjectType
         next.link = "Enter a full link, for example https://example.com.";
       }
     }
+    return next;
+  }
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const next = validate(data);
     setErrors(next);
+    if (Object.keys(next).length > 0) return;
+
+    setStatus("submitting");
+    setFormError(null);
+    try {
+      const response = await fetch("/api/contact", { method: "POST", body: data });
+      if (response.ok) {
+        setStatus("success");
+        form.reset();
+        return;
+      }
+      const body = await response.json().catch(() => null);
+      const fieldErrors = body?.errors as Record<string, string[]> | undefined;
+      setErrors(
+        fieldErrors
+          ? Object.fromEntries(Object.entries(fieldErrors).map(([k, v]) => [k, v[0] ?? ""]))
+          : {},
+      );
+      setFormError(body?.message ?? "Something went wrong sending your message. Please try again.");
+      setStatus("error");
+    } catch {
+      setFormError("We couldn't reach the server. Please try again.");
+      setStatus("error");
+    }
+  }
+
+  if (status === "success") {
+    return (
+      <div role="status" className="grid gap-2 py-6 text-center">
+        <p className="font-display text-h3">Thanks — we&rsquo;ve received your message.</p>
+        <p className="text-muted-foreground">
+          We&rsquo;ll be in touch shortly. In the meantime, feel free to email{" "}
+          <a href={`mailto:${site.contact.emails[0]}`} className="nx-control underline underline-offset-4">
+            {site.contact.emails[0]}
+          </a>
+          .
+        </p>
+      </div>
+    );
   }
 
   return (
@@ -114,12 +162,29 @@ export function ContactFormPreview({ projectTypes }: { projectTypes: ProjectType
         {(c) => <Input name="link" type="url" inputMode="url" placeholder="https://" {...c} />}
       </FormField>
       <FileDrop />
+      {/* Honeypot: never shown, never filled by a real visitor. Laravel's
+          FormSubmissionController treats a filled `_hp` as a bot and
+          fakes success without persisting anything. */}
+      <input
+        type="text"
+        name="_hp"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="sr-only"
+      />
       <div className="flex flex-col items-start gap-3">
-        <Button type="submit" variant="accent" withIcon disabled>
-          Send enquiry
+        <Button type="submit" variant="accent" withIcon disabled={status === "submitting"}>
+          {status === "submitting" ? "Sending…" : "Send enquiry"}
         </Button>
+        {formError && (
+          <p role="alert" className="flex items-start gap-1.5 text-label font-medium text-foreground">
+            <AlertCircle className="mt-px size-4 shrink-0 text-[#f59e0b]" aria-hidden="true" />
+            <span>{formError}</span>
+          </p>
+        )}
         <p id="form-note" className="text-label text-muted-foreground">
-          Online sending opens soon. Until then, email{" "}
+          Your message comes straight to us. Prefer email? Write to{" "}
           <a
             href={`mailto:${site.contact.emails[0]}`}
             className="nx-control rounded-chip underline underline-offset-4"
