@@ -19,4 +19,19 @@
 */
 return [
     'headless' => (bool) env('CMS_HEADLESS', false),
+
+    /*
+    |----------------------------------------------------------------------
+    | OTP emergency bypass
+    |----------------------------------------------------------------------
+    | Temporary escape hatch for an outbound-mail outage: no OTP code can
+    | be emailed to anyone while the configured mailbox is rejecting
+    | authentication, which otherwise locks every account out, including
+    | whoever needs to fix the mail settings. With this on, a correct
+    | password logs in immediately (AuthenticatedSessionController::store())
+    | and no second factor is required at all. Must be unset the moment
+    | mail delivery is working again — see docs for the date this was
+    | turned on and why.
+    */
+    'otp_disabled' => (bool) env('OTP_DISABLED', false),
 ];

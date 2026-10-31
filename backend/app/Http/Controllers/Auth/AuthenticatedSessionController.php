@@ -43,10 +43,24 @@ class AuthenticatedSessionController extends Controller
      * uses Auth::validate(), never Auth::attempt()) and issues an OTP
      * challenge — the actual session is created only by
      * OtpVerificationController::store(), after the code is verified.
+     *
+     * OTP_DISABLED (env, defaults false) is a temporary emergency escape
+     * hatch for the outbound-mail outage (the Hostinger SMTP credential
+     * is currently rejected, so no OTP code can be emailed to anyone):
+     * with it set, a correct password logs in immediately, same as
+     * before M18. This removes the second factor entirely while it's
+     * on — it must be unset the moment SMTP is working again.
      */
     public function store(LoginRequest $request, OtpService $otp): RedirectResponse
     {
         $user = $request->authenticate();
+
+        if (config('cms.otp_disabled')) {
+            Auth::login($user, $request->boolean('remember'));
+            $request->session()->regenerate();
+
+            return redirect()->intended(route('portal.dashboard', absolute: false));
+        }
 
         ['challenge' => $challenge, 'demoCode' => $demoCode] = $otp->issue($user, $request->boolean('remember'), $request);
 

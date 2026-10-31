@@ -278,4 +278,31 @@ class OtpLoginTest extends TestCase
         $this->assertGuest();
         $this->assertSame(0, PendingTwoFactorChallenge::count());
     }
+
+    /**
+     * OTP_DISABLED is a temporary emergency escape hatch for the SMTP
+     * outage (2026-10-31): with it set, a correct password logs in
+     * immediately and no challenge is ever created. Off by default.
+     */
+    public function test_otp_disabled_flag_logs_in_immediately_with_no_challenge(): void
+    {
+        config(['cms.otp_disabled' => true]);
+
+        $user = User::factory()->create();
+
+        $this->login($user);
+
+        $this->assertAuthenticatedAs($user);
+        $this->assertSame(0, PendingTwoFactorChallenge::count());
+    }
+
+    public function test_otp_is_required_by_default(): void
+    {
+        $user = User::factory()->create();
+
+        $this->login($user);
+
+        $this->assertGuest();
+        $this->assertSame(1, PendingTwoFactorChallenge::count());
+    }
 }
