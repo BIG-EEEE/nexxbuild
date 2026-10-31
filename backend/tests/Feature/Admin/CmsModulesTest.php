@@ -55,7 +55,7 @@ class CmsModulesTest extends TestCase
         '/portal/my-work', '/portal/projects', '/portal/requests', '/portal/onboarding', '/portal/project-submissions',
         // KMD's own marketing-site content
         '/portal/admin/homepage', '/portal/admin/trust-items', '/portal/admin/website-manager',
-        '/portal/admin/website/marquee-images', '/portal/admin/blog', '/portal/admin/pages', '/portal/admin/forms',
+        '/portal/admin/website/marquee-images', '/portal/admin/blog', '/portal/admin/pages',
         // other
         '/portal/admin/analytics', '/portal/admin/communications/sms/settings', '/portal/admin/settings/recaptcha',
         '/portal/notifications', '/portal/search-api',
@@ -68,6 +68,7 @@ class CmsModulesTest extends TestCase
         '/portal/admin/website/project-categories', '/portal/admin/navigation', '/portal/admin/media',
         '/portal/admin/redirects', '/portal/admin/seo', '/portal/admin/settings', '/portal/admin/settings/social-links',
         '/portal/admin/team', '/portal/admin/communications', '/portal/admin/communications/email/settings',
+        '/portal/admin/forms',
         '/portal/profile',
     ];
 

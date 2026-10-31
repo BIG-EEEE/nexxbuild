@@ -48,6 +48,10 @@ final class Modules
         'portal/admin/communications/email/*',
         'portal/admin/communications/documents*',
 
+        // Forms (the Form Builder): contact and enquiry intake. Same `manage-website` boundary as
+        // website content. Blog and Pages stay blocked.
+        'portal/admin/forms*',
+
         // Own account
         'portal/profile*',
     ];

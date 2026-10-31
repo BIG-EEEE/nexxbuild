@@ -254,6 +254,12 @@ const CMS_NAV_GROUPS: NavGroup[] = [
                 permission: 'manage-website',
                 icon: Tags,
             },
+            {
+                label: 'Forms',
+                href: '/portal/admin/forms',
+                permission: 'manage-website',
+                icon: ClipboardList,
+            },
         ],
     },
     {
