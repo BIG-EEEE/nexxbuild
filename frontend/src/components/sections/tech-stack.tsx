@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { mediaAsset } from "@/lib/assets";
 import { LazyMotion, domAnimation, useReducedMotion as useMotionReduced } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useState } from "react";
@@ -68,7 +69,7 @@ export function TechStack() {
               className="absolute bottom-0 left-0 grid size-[84px] place-items-center rounded-[22px]"
             >
               <Image
-                src={tile.src}
+                src={mediaAsset(tile.src)}
                 alt=""
                 width={44}
                 height={44}

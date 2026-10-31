@@ -20,8 +20,8 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    // Add the Laravel media host here in M5, e.g. { protocol: "https", hostname: "cms.<domain>" }.
-    remotePatterns: [],
+    // Pictures, logos and icons live in the CMS media library and are served from the admin host.
+    remotePatterns: [{ protocol: "https", hostname: "admin.nexxbuild.org", pathname: "/storage/**" }],
   },
   // The homepage is the approved M1 mockup, served verbatim from /m1 (docs: owner instruction 2026-10-28).
   async rewrites() {

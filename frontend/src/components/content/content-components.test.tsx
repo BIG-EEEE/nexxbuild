@@ -36,17 +36,17 @@ const project: ProjectSummary = {
 
 describe("navigation", () => {
   it("offers About us instead of a second Work link (the Our work button covers Work)", () => {
-    const labels = ["Services", "About us", "Stack", "Process", "Reviews", "Contact"];
+    const labels = ["About us", "Stack", "Services", "Process", "Reviews", "Contact"];
     expect(navItems({ hasWork: true }).map((i) => i.label)).toEqual(labels);
     expect(navItems({ hasWork: false }).map((i) => i.label)).toEqual(labels);
   });
 
-  it("keeps the homepage header order (About us in place of Work); pages open as pages, sections open the homepage", () => {
+  it("keeps the homepage header order (About us first, Services third); pages open as pages, sections open the homepage", () => {
     const hrefs = Object.fromEntries(navItems({ hasWork: true }).map((i) => [i.label, i.href]));
     expect(hrefs).toEqual({
-      Services: "/services",
       "About us": "/about",
       Stack: "/#stack",
+      Services: "/services",
       Process: "/#process",
       Reviews: "/#reviews",
       Contact: "/contact",

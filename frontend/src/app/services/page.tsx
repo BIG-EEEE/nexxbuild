@@ -16,12 +16,14 @@ import { getEnv } from "@/lib/env";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = buildMetadata({
-  path: "/services",
-  title: "Services",
-  description:
-    "Websites, e-commerce, custom software, mobile apps, automation and integration: what NexxBuild builds, and the projects behind each service.",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMetadata({
+    path: "/services",
+    title: "Services",
+    description:
+      "Websites, e-commerce, custom software, mobile apps, automation and integration: what NexxBuild builds, and the projects behind each service.",
+  });
+}
 
 export default async function ServicesPage() {
   const env = getEnv();

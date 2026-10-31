@@ -1,0 +1,17 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+
+    level: 5
+
+    excludePaths:
+        - app/Providers/*
+
+    # Every model in this app uses the modern `casts(): array` method style
+    # (not the legacy `protected $casts` property) — Larastan defaults this
+    # off, which silently typed every enum-cast attribute as a plain string
+    # (M8: first milestone to actually use native PHP enum casts surfaced it).
+    parseModelCastsMethod: true

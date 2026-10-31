@@ -9,7 +9,7 @@ Sequence follows the blueprint. This file adds dependencies, a status and a risk
 | M2 | Frontend foundation | M1 approved design | **Delivered for project-manager review** on branch `m2-frontend-foundation` (`frontend/`, `deploy/`, `docs/M2-*.md`). Verified: typecheck, lint, 30 unit tests, 32 e2e tests, axe, live matrix. Open: M3 approval, owner devices, Firefox/Safari, domain DNS and TLS. See `M2-IMPLEMENTATION-REPORT.md` |
 | M3 | Homepage | M2 | Not started |
 | M4 | Services, portfolio, case studies | M3 | **Built for owner review** on branch `m4-services-portfolio` (not merged, not deployed): `/services`, six service pages, `/work`, four project pages, typed content layer, tests. Projects stay hidden in production until client permission is recorded. See `M4-IMPLEMENTATION-REPORT.md`, `M4-TEST-RESULTS.md`, `M5-CMS-HANDOFF.md` |
-| M5 | Laravel instance + content API | M0 decisions. Can overlap M2 to M4 | Not started |
+| M5 | Laravel instance + content API | M0 decisions. Can overlap M2 to M4 | **Built and verified locally on branch `feature/m5-laravel-cms`; not deployed, not merged.** `backend/` (Laravel 13, adapted from KMD), read-only `/api/v1`, admin screens for the NexxBuild fields, publish gate, redirects, signed revalidation, content import, frontend `CONTENT_SOURCE=api` adapter (default stays `fixtures`). Not done: homepage control (static mockup, see `M5-HOMEPAGE-CMS-PLAN.md`), server install (see `M5-DEPLOYMENT-PLAN.md`). See `M5-IMPLEMENTATION-REPORT.md`, `M5-TEST-RESULTS.md` |
 | M6 | Enquiries and conversion | M5 | Not started |
 | M7 | Supporting pages and SEO | M4, M5 | Not started |
 | M8 | QA, performance, security | all | Not started |

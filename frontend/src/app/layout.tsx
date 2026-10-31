@@ -2,10 +2,11 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { BackToTop } from "@/components/layout/back-to-top";
+import { getBrand } from "@/lib/brand";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeRail } from "@/components/theme/theme-rail";
-import { navItems } from "@/config/navigation";
+import { menuNav, navItems } from "@/config/navigation";
 import { site } from "@/config/site";
 import { content } from "@/lib/content/repository";
 import { getEnv } from "@/lib/env";
@@ -26,14 +27,17 @@ const bricolage = localFont({
   preload: true,
 });
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   const env = getEnv();
+  const brand = await getBrand();
   return {
     metadataBase: new URL(env.SITE_URL),
     applicationName: site.name,
     title: { default: `${site.name}: ${site.tagline}`, template: `%s | ${site.name}` },
     description: site.description,
     formatDetection: { telephone: false, email: false, address: false },
+    // From the CMS site settings (admin: Settings); the .ico and Apple icon stay as built-in fallbacks.
+    icons: { icon: brand.favicon },
   };
 }
 
@@ -46,6 +50,7 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const hasWork = (await content().getProjects()).length > 0;
+  const { logo } = await getBrand();
   const items = navItems({ hasWork });
   return (
     // Dark is rendered by the server for every visitor (owner decision D-24). The init script
@@ -67,12 +72,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to main content
         </a>
         <AnnouncementBar />
-        <SiteHeader items={items} />
+        <SiteHeader items={items} menuItems={menuNav} logo={logo} />
         <ThemeRail />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <SiteFooter hasWork={hasWork} />
+        <SiteFooter hasWork={hasWork} logo={logo} />
         <BackToTop />
       </body>
     </html>

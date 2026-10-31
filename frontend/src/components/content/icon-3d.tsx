@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isAssetUrl, mediaAsset } from "@/lib/assets";
 import { cn } from "@/lib/utils/cn";
 
 /**
@@ -27,7 +28,7 @@ export function Icon3d({
 }) {
   return (
     <Image
-      src={name.startsWith("/") ? name : `/3d/icons/${name}.webp`}
+      src={mediaAsset(isAssetUrl(name) ? name : `/3d/icons/${name}.webp`)}
       alt=""
       aria-hidden="true"
       width={400}

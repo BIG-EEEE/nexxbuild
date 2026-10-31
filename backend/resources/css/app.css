@@ -1,0 +1,374 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+ * Bricolage Grotesque (SIL Open Font License 1.1, resources/fonts/bricolage-OFL.txt), self-hosted: the
+ * NexxBuild brand typeface, the same variable file the website uses. One family for display and body.
+ */
+@font-face {
+    font-family: 'Bricolage Grotesque';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('../fonts/BricolageGrotesque-Variable.ttf') format('truetype');
+}
+
+/*
+ * NexxBuild admin tokens. Palette from the brand kit (docs/ARCHITECTURE.md section 5): Deep Teal
+ * #075E54, Signal Lime #D5F36B, Ink #111A18, Warm Canvas #F7F8F2, Soft Surface #EDF1E8, Muted #59665F.
+ * Dark is the default (project rule); light is a full alternate. Every pair below was chosen for
+ * WCAG AA text contrast. In dark the accent is Signal Lime with Ink text on it; in light the accent is
+ * Deep Teal (lime has no contrast on a light page) with white text on it.
+ * Plain CSS custom properties, so the whole admin restyles from this one place.
+ */
+:root,
+:root[data-theme='dark'] {
+    --canvas: #111a18; /* Ink */
+    --surface: #18231f;
+    --ink: #f7f8f2; /* Warm Canvas as text */
+    --muted: #9fb0a7;
+    --dim: #86978e; /* 5.6:1 on --canvas */
+    --divider: rgba(247, 248, 242, 0.1);
+    --hover: #111a18; /* hover/active row on a surface */
+    --accent: #d5f36b; /* Signal Lime */
+    --accent-ink: #111a18;
+    --focus-ring: #d5f36b;
+}
+
+:root[data-theme='light'] {
+    --canvas: #fbfcfb; /* near white (owner request); the brand Warm Canvas stays on the website */
+    --surface: #ffffff;
+    --ink: #111a18;
+    --muted: #59665f;
+    --dim: #66736c; /* 4.8:1 on --canvas */
+    --divider: #e2e7de;
+    --hover: #eef2ec; /* hover/active row on a white surface */
+    --accent: #075e54; /* Deep Teal */
+    --accent-ink: #ffffff;
+    --focus-ring: #075e54;
+}
+
+@theme {
+    --font-sans:
+        'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    /* One typeface, display and body (brand rule: Bricolage Grotesque). */
+    --font-display: 'Bricolage Grotesque', ui-sans-serif, sans-serif;
+    /* Technical accents (slugs, paths, codes) only, never long-form copy. */
+    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+
+    --color-canvas: var(--canvas);
+    --color-surface: var(--surface);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-dim: var(--dim);
+    --color-divider: var(--divider);
+    --color-hover: var(--hover);
+    --color-accent: var(--accent);
+    --color-accent-ink: var(--accent-ink);
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
+}
+
+:root {
+    /* Motion tokens (animate skill) — the one authored reveal pattern used
+       across the marketing site; nothing improvises its own curve/duration. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer components {
+    /* Flat surfaces — no box-shadow anywhere (M4.1 design review: shadows
+       read as visual noise, same call already made for form fields). A
+       background + a single hairline border is the entire treatment. */
+    .neu {
+        background: var(--surface);
+        border: 1px solid var(--divider);
+    }
+
+    .neu-subtle {
+        background: var(--surface);
+        border: 1px solid var(--divider);
+    }
+
+    /* Flat form fields — no inset/pressed shadow. A plain border that
+       darkens/lightens on focus is the whole treatment (M3.1 design
+       review: the earlier pressed-in depth read as visual noise on forms
+       that should feel quiet, not textured). */
+    .input-inset {
+        box-shadow: none;
+    }
+
+    .input-inset:focus {
+        box-shadow: none;
+    }
+
+    /* Scroll still works — only the track/thumb chrome is suppressed, for
+       scrollable panes (dialogs, the block editor canvas) where a visible
+       scrollbar reads as UI clutter rather than useful information. */
+    .scrollbar-hide {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* M13 — the blog's entire article typography. One deliberate scope
+       rather than a general-purpose "prose" plugin, so every element maps
+       to the site's own tokens (font-display headings, accent links,
+       divider-colored blockquote/table borders) instead of a generic
+       gray scale. Line length is capped on the parent container, not here. */
+    .article-content {
+        color: var(--ink);
+        font-size: 1.0625rem;
+        line-height: 1.75;
+    }
+
+    .article-content > * + * {
+        margin-top: 1.5em;
+    }
+
+    .article-content h2,
+    .article-content h3,
+    .article-content h4 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+        margin-top: 2.25em;
+        margin-bottom: 0.75em;
+    }
+
+    .article-content h2 {
+        font-size: 1.5em;
+    }
+
+    .article-content h3 {
+        font-size: 1.25em;
+    }
+
+    .article-content h4 {
+        font-size: 1.0625em;
+    }
+
+    .article-content p {
+        max-width: 68ch;
+    }
+
+    .article-content a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+    }
+
+    .article-content a:hover {
+        text-decoration-thickness: 2px;
+    }
+
+    .article-content strong {
+        font-weight: 600;
+        color: var(--ink);
+    }
+
+    .article-content ul,
+    .article-content ol {
+        max-width: 68ch;
+        padding-left: 1.375em;
+    }
+
+    .article-content ul {
+        list-style: disc;
+    }
+
+    .article-content ol {
+        list-style: decimal;
+    }
+
+    .article-content li + li {
+        margin-top: 0.4em;
+    }
+
+    .article-content blockquote {
+        border-left: 3px solid var(--accent);
+        background: var(--surface);
+        border-radius: 0 12px 12px 0;
+        padding: 1em 1.25em;
+        font-style: italic;
+        color: var(--muted);
+    }
+
+    .article-content blockquote > * + * {
+        margin-top: 0.75em;
+    }
+
+    .article-content code {
+        font-family: var(--font-mono);
+        font-size: 0.875em;
+        background: var(--surface);
+        border: 1px solid var(--divider);
+        border-radius: 4px;
+        padding: 0.15em 0.4em;
+    }
+
+    .article-content pre {
+        font-family: var(--font-mono);
+        font-size: 0.8125em;
+        line-height: 1.6;
+        background: var(--surface);
+        border: 1px solid var(--divider);
+        border-radius: 12px;
+        padding: 1em 1.25em;
+        overflow-x: auto;
+    }
+
+    .article-content pre code {
+        background: none;
+        border: none;
+        padding: 0;
+    }
+
+    .article-content img {
+        border-radius: 12px;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .article-content hr {
+        border: none;
+        border-top: 1px solid var(--divider);
+        margin: 2.5em 0;
+    }
+
+    .article-content table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9em;
+    }
+
+    .article-content th,
+    .article-content td {
+        border: 1px solid var(--divider);
+        padding: 0.6em 0.9em;
+        text-align: left;
+    }
+
+    .article-content th {
+        font-weight: 600;
+        background: var(--surface);
+    }
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+    }
+
+    html[data-theme='light'] {
+        color-scheme: light;
+    }
+
+    body {
+        background-color: var(--canvas);
+        color: var(--ink);
+    }
+
+    ::selection {
+        background: var(--accent);
+        color: var(--accent-ink);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
+    }
+}
+
+/* Homepage image scroller (Marquee.tsx) — plain CSS transform loop, not
+   GSAP/motion. The project already ruled out rAF-driven animation
+   libraries (see Hero.tsx's Stage comment): their timelines stall
+   whenever the automated test browser reports document.hidden === true,
+   which throttles requestAnimationFrame indefinitely. A CSS animation
+   keeps running because the compositor drives it, not JS. */
+@keyframes marquee-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track {
+    animation: marquee-scroll var(--marquee-duration, 40s) linear infinite;
+}
+
+.mq-fade {
+    mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+.marquee-track-reverse {
+    animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+}
+
+/* Installer step transitions — plain CSS, keyed by step so React remounts
+   the card content on navigation and retriggers the animation each time. */
+@keyframes install-step-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.install-step-enter {
+    animation: install-step-in 0.35s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .install-step-enter {
+        animation: none;
+    }
+}
+
+/* iOS Safari auto-zooms the page on focusing any input whose computed
+ * font-size is under 16px, breaking layout on every phone in the system.
+ * Most form fields here use Tailwind's .text-sm utility (14px). Overriding
+ * that inside @layer base would still lose — Tailwind's utilities layer
+ * always wins over base regardless of selector order — so this sits
+ * outside any @layer entirely; unlayered rules beat layered ones by
+ * cascade-layer design. Scoped to mobile widths only so the desktop type
+ * scale is untouched. */
+@media (max-width: 640px) {
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}
+
+/* BrandLogo: both artworks are in the page, CSS shows the one for the active theme (no flash). */
+.brand-logo-light {
+    display: none;
+}
+:root[data-theme='light'] .brand-logo-dark {
+    display: none;
+}
+:root[data-theme='light'] .brand-logo-light {
+    display: inline-block;
+}

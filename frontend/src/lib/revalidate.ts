@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 
 /** Allowed cache tags, mirrored from src/lib/api/endpoints.ts (kept dependency-free for tests). */
-export const REVALIDATE_TAGS = ["services", "projects", "sitemap"] as const;
+export const REVALIDATE_TAGS = ["services", "projects", "sitemap", "site"] as const;
 
 export const revalidateBodySchema = z.object({
   tags: z.array(z.enum(REVALIDATE_TAGS)).min(1).max(REVALIDATE_TAGS.length),

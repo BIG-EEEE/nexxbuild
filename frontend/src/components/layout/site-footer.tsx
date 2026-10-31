@@ -4,6 +4,7 @@ import { site } from "@/config/site";
 import { content } from "@/lib/content/repository";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { Container } from "@/components/ui/container";
+import type { BrandLogo } from "@/lib/brand-types";
 import { Wordmark } from "./logo";
 import { WorkWith } from "./work-with";
 
@@ -13,7 +14,7 @@ import { WorkWith } from "./work-with";
  * Terms and a placeholder email that have no page or value yet, so they are left out here until
  * their milestone ships and the owner supplies the values (D-11).
  */
-export async function SiteFooter({ hasWork }: { hasWork: boolean }) {
+export async function SiteFooter({ hasWork, logo }: { hasWork: boolean; logo?: BrandLogo }) {
   // Only link a service that is public, so the footer can never point at a hidden page.
   const visible = new Set((await content().getServices()).map((s) => s.slug));
   const columns = [
@@ -48,7 +49,7 @@ export async function SiteFooter({ hasWork }: { hasWork: boolean }) {
       <Container>
         <div className="grid gap-10 max-md:grid-cols-2 md:grid-cols-[1.6fr_repeat(3,1fr)]">
           <div className="max-md:col-span-full">
-            <Wordmark />
+            <Wordmark logo={logo} />
             <p className="mt-4 max-w-[30ch] text-muted-foreground">
               {site.tagline} Software, web and automation.
             </p>

@@ -46,7 +46,7 @@ test.describe("services in production", () => {
       expect(response?.status()).toBe(200);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
       await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Services");
-      expect(await page.locator("title").textContent()).toMatch(/\| NexxBuild$/);
+      expect(await page.locator("head title").textContent()).toMatch(/\| NexxBuild$/);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         "href",
         new RegExp(`/services/${slug}$`),
@@ -64,7 +64,7 @@ test.describe("services in production", () => {
     const descriptions = new Set<string>();
     for (const slug of SERVICES) {
       await page.goto(`/services/${slug}`);
-      titles.add((await page.locator("title").textContent()) ?? "");
+      titles.add((await page.locator("head title").textContent()) ?? "");
       descriptions.add(
         (await page.locator('meta[name="description"]').getAttribute("content")) ?? "",
       );
@@ -170,12 +170,14 @@ test.describe("portfolio in production", () => {
     }
   });
 
-  test("navigation offers About us and the footer lists the homepage services", async ({ page }) => {
+  test("navigation offers About us and the footer lists the homepage services", async ({
+    page,
+  }) => {
     await page.goto("/services");
     await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link")).toHaveText([
-      "Services",
       "About us",
       "Stack",
+      "Services",
       "Process",
       "Reviews",
       "Contact",
@@ -227,15 +229,13 @@ test.describe("header, footer and theme match the homepage", () => {
     await expect(bar).toContainText("Websites, custom software and AI automation under one roof");
   });
 
-  test("header has the homepage nav in the homepage order and the same buttons", async ({
-    page,
-  }) => {
+  test("header has the configured nav and the same buttons", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/work");
     const nav = page.getByRole("navigation", { name: "Primary" });
     await expect(nav.getByRole("link")).toHaveText([
       "Services",
-      "Work",
+      "About us",
       "Stack",
       "Process",
       "Reviews",
@@ -316,7 +316,9 @@ test.describe("contact page", () => {
     await expect(
       page.getByRole("heading", { level: 2, name: /Tell us what you need/ }),
     ).toBeVisible();
-    await expect(page.getByRole("heading", { level: 3, name: "Straight to us, no one else" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 3, name: "Straight to us, no one else" }),
+    ).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText(
       "Start a project",
     );
@@ -385,7 +387,7 @@ test.describe("contact page", () => {
     await expect(phone.locator('a[href="tel:+233535625178"]')).toHaveText("+233 53 562 5178");
     const hours = card("Working hours");
     // The status is stated in words; the dot beside it is decorative and pings.
-    await expect(hours.getByText("Active", { exact: true })).toBeVisible();
+    await expect(hours.getByText("Available", { exact: true })).toBeVisible();
     const dot = hours.locator(".nx-ping");
     await expect(dot).toHaveCount(1);
     expect(await dot.evaluate((el) => getComputedStyle(el).animationName)).toBe("nx-ping");
@@ -408,7 +410,7 @@ test.describe("contact page", () => {
     await page.close();
   });
 
-  test("the hero shows the CONTACT word on the far right and contact-themed icons", async ({
+  test("the hero shows the Get in Touch word on the far right and one chat icon", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -428,12 +430,8 @@ test.describe("contact page", () => {
     const icons = await page
       .locator('section[aria-labelledby="contact-title"] img')
       .evaluateAll((els) => els.map((e) => e.getAttribute("src") ?? ""));
-    for (const name of ["chat-text", "mail", "call"]) {
-      expect(
-        icons.some((src) => src.includes(name)),
-        name,
-      ).toBe(true);
-    }
+    expect(icons).toHaveLength(1);
+    expect(icons[0]).toContain("chat-text");
   });
 
   test("the form accepts attachments by browsing or dropping, within stated limits", async ({
@@ -554,7 +552,11 @@ test.describe("homepage is the approved mockup, linked to the new pages", () => 
   test("every start-a-project button leads to the contact page", async ({ page }) => {
     await page.goto("/");
     // Header, phone menu, hero, final call to action and footer: none may be a dead "#" or an anchor.
-    expect(await page.locator('a[href="/contact"]').count()).toBe(5);
+    // (The two "Contact" links in the nav and the menu are separate and not counted here.)
+    const buttons = page.locator('a[href="/contact"]', {
+      hasText: /Start a project|Tell us about your project/,
+    });
+    expect(await buttons.count()).toBe(5);
     await expect(
       page.locator('a.btn-a[href="#contact"], a.btn-a[href="#"], a.btn-p[href="#contact"]'),
     ).toHaveCount(0);

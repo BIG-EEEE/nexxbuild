@@ -1,5 +1,20 @@
 # API-CONTRACT
 
+## M5 update (2026-10-29): what is implemented
+The read-only content API is built in `backend/routes/api.php` and verified by `backend/tests/Feature/Api`. It supersedes sections 2 and 3 where they differ.
+
+- **Base path `/api/v1`** (not `/api/public`). The frontend client (`frontend/src/lib/api/client.ts`) uses it.
+- **Implemented, GET only, anonymous, stateless (no cookies, no CSRF):** `site`, `navigation`, `services`, `services/{slug}`, `projects`, `projects/{slug}` (`?service=<slug>&featured=1`), `technologies`, `faqs` (`?service=<slug>`), `testimonials`, `sitemap`, `redirects`.
+- **Not implemented, by decision:** `homepage` (the homepage is static HTML, see `M5-IMPLEMENTATION-REPORT.md`), `posts`, `pages` (no blog or CMS pages are built on the website), `enquiries` (M6). `POST /api/revalidate` is on the frontend and is called by Laravel.
+- **Shapes** equal the frontend content schemas (`frontend/src/lib/content/schema.ts`, camelCase): a service has `slug, name, tier, order, summary, status, headline, intro[], problems[], deliverables[{title,description}], technologies[{id,label?}], faqs[], relatedServices[], seo{title,description,image?,...}`, plus optional `icon`, `process[]`, `cta`. A project has `slug, name, category, summary, cover|null, services[], order, status, context[], work[], solution[], technologies[], screenshots[{media,caption?}], outcomes[], seo`, plus optional `externalUrl`. Real responses are recorded in `frontend/src/lib/content/__fixtures__/` and the frontend is tested against them.
+- **Lists:** `{ data, meta: { page, per_page, total } }`, `per_page` 1 to 50 (default 50, 422 above). Single items and other endpoints: `{ data }`.
+- **Visibility:** services `status = published`; projects `is_public` **and** `published_at` in the past **and** `permission_recorded_at` set. Anything else is `404 {"message":"Not found."}`, identical for an unknown and an unpublished slug, never 403. A related service or technology that is not public is dropped from the record that points to it.
+- **Never returned:** `client_id`, `budget`, `internal_notes`, dates, `role`, the permission fields, users, enquiries, licence, analytics or status-page settings. Serialisers are explicit allow-lists (`backend/app/Http/Resources/V1`); a test fails if a private field appears or a field is added without updating the documented list.
+- **Images:** `{url,width,height,alt}`; an image missing alt text or size is omitted rather than guessed. `/storage/...` becomes an absolute URL on the CMS origin; `https://` URLs are kept; other root-relative paths belong to the website and stay relative.
+- **Headers:** `200` responses `Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600`; errors `no-store`. Throttle 120 per minute per address.
+- **Revalidation:** Laravel sends one signed `POST` per save to the frontend (tags `services`, `projects`, `sitemap`; HMAC-SHA256 of the raw body in `x-nexxbuild-signature`; timestamp valid for 5 minutes). Attempts are recorded in `publish_events`.
+- **Redirects:** `GET /api/v1/redirects` lists `{from, to, status}` created when a published slug changes. Validated on save: internal paths only, no loops.
+
 ## 1. Verified existing endpoints (from `routes/public.php`)
 
 None return JSON content for a third-party frontend. All are Inertia/HTML except where noted.

@@ -28,14 +28,17 @@ export function ContactHero() {
           </div>
 
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-            <Icon3d
-              name="chat-text"
-              size={200}
-              float
-              tilt={-6}
-              priority
-              className="absolute top-3 right-3 w-[8.5rem]! md:top-auto md:right-32 md:bottom-28 md:w-[12.5rem]!"
-            />
+            {/* Desktop: centred in the open space beside the title (about 63% across, 43% down). */}
+            <div className="absolute top-3 right-3 md:top-[43%] md:right-auto md:left-[63%] md:-translate-x-1/2 md:-translate-y-1/2">
+              <Icon3d
+                name="chat-text"
+                size={320}
+                float
+                tilt={-6}
+                priority
+                className="w-[8.5rem]! md:w-[16rem]! lg:w-[20rem]!"
+              />
+            </div>
             <span
               data-decorative
               className="absolute top-12 right-5 hidden rotate-180 font-display text-[3rem] leading-none font-bold tracking-[-0.02em] whitespace-nowrap text-transparent [-webkit-text-stroke:1.5px_rgb(255_255_255/0.7)] [writing-mode:vertical-rl] md:block lg:text-[3.5rem]"

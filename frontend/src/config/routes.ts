@@ -58,4 +58,12 @@ export const routes: RouteEntry[] = [
   { path: "/terms", status: "planned", indexable: true, milestone: "M7" },
 ];
 
+/**
+ * True for a route that is listed but not built yet. A link to it may exist (the owner asked for
+ * "About us" ahead of its page), but it must not be prefetched: the prefetch request for a page that
+ * does not exist never settles, which keeps the browser busy and stalls any "network idle" wait.
+ */
+export const isPlannedPath = (path: string) =>
+  routes.some((r) => r.path === path && r.status === "planned");
+
 export const sitemapRoutes = () => routes.filter((r) => r.status === "live" && r.indexable);

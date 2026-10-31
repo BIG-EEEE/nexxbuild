@@ -8,7 +8,7 @@ Status key: **Open** needs the owner; **Assumed** documented assumption, can pro
 | D-02 | Other apps on the VPS | Shared failure and resources | Separate site, or isolate with limits | Yes | Open |
 | D-03 | Production domain and DNS | URLs, canonicals, email | Apex or www, one canonical | Yes | Open |
 | D-04 | Staging subdomain | Safe testing, `noindex` | `staging.` with HTTP auth | No | Assumed |
-| D-05 | Admin hostname | Security, indexing | `admin.<domain>`, `noindex`, restricted | Yes | Open |
+| D-05 | Admin hostname | Security, indexing | `admin.<domain>`, `noindex`, restricted | Yes | **Decided** by owner 2026-10-29: `admin.nexxbuild.org`. Not yet created in DNS |
 | D-06 | Target markets | Keywords, content, local SEO | Ghana plus international, validated by data | Yes | Open |
 | D-07 | Approved services | Claims | The six listed in `CONTENT-STRATEGY.md` | Yes | Open |
 | D-08 | Approved projects and client names | Proof | Afrimall, Cadence Storefront, Qavero, Photonnic | Yes | **Decided** (projects chosen); client permission still open |

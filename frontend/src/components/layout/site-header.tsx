@@ -4,11 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import { primaryCta, secondaryCta, type NavItem } from "@/config/navigation";
+import { isPlannedPath } from "@/config/routes";
 import { ButtonLink } from "@/components/ui/button";
 import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { MobileMenu } from "@/components/navigation/mobile-menu";
 import { cn } from "@/lib/utils/cn";
+import type { BrandLogo } from "@/lib/brand-types";
 import { Mark, Wordmark } from "./logo";
 
 /**
@@ -17,7 +19,15 @@ import { Mark, Wordmark } from "./logo";
  * becomes the mark and the secondary action hides. The header is above the menu (z-60 vs z-40) so
  * the menu button stays operable while the menu is open.
  */
-export function SiteHeader({ items }: { items: NavItem[] }) {
+export function SiteHeader({
+  items,
+  menuItems = items,
+  logo,
+}: {
+  items: NavItem[];
+  menuItems?: NavItem[];
+  logo?: BrandLogo;
+}) {
   const [open, setOpen] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -26,7 +36,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
 
   return (
     <>
-      <header className="sticky top-0 z-[60] bg-background py-2.5">
+      <header className="sticky top-0 z-[60] bg-background/[.88] py-2.5 backdrop-blur-[16px]">
         <div className="mx-auto flex w-[min(96vw,1480px)] items-center justify-between gap-2 md:gap-3">
           <button
             ref={burgerRef}
@@ -56,13 +66,13 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
           <Link
             href="/"
             aria-label="NexxBuild home"
-            className="nx-blur flex h-12 items-center rounded-full px-3 md:h-[54px] md:px-5"
+            className="nx-blur flex h-12 items-center rounded-full px-3 md:h-[54px] md:max-[1024px]:px-5 min-[1025px]:px-1.5"
           >
             <span className="hidden md:block">
-              <Wordmark />
+              <Wordmark logo={logo} />
             </span>
             <span className="md:hidden">
-              <Mark />
+              <Mark logo={logo} />
             </span>
           </Link>
 
@@ -74,6 +84,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={isPlannedPath(item.href) ? false : undefined}
                 aria-current={isCurrent(item.href) ? "page" : undefined}
                 className="group relative rounded-full py-3 pr-[22px] pl-5 text-[0.9375rem] font-medium text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground aria-[current]:bg-foreground/10 aria-[current]:text-foreground"
               >
@@ -89,6 +100,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
               href={secondaryCta.href}
               variant="secondary"
               showArrow
+              arrowClassName="ml-0.5 size-3.5"
               className="hidden md:inline-flex"
             >
               {secondaryCta.label.replace("Explore our", "Our")}
@@ -108,7 +120,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
           </div>
         </div>
       </header>
-      <MobileMenu open={open} onClose={close} items={items} returnFocusTo={burgerRef} />
+      <MobileMenu open={open} onClose={close} items={menuItems} returnFocusTo={burgerRef} />
     </>
   );
 }
