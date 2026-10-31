@@ -15,6 +15,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Development only: lets a phone on the same Wi-Fi load the dev server's scripts (Next blocks every origin but localhost by default).
+  allowedDevOrigins: ["172.20.10.4", "192.168.*.*", "10.*.*.*", "172.*.*.*", "*.local"],
   poweredByHeader: false,
   reactStrictMode: true,
   trailingSlash: false,
