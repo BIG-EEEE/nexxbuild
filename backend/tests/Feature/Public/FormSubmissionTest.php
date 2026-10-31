@@ -14,6 +14,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class FormSubmissionTest extends TestCase
@@ -194,6 +195,37 @@ class FormSubmissionTest extends TestCase
 
         // Roles exist (seeded in setUp) but deliberately no User has been
         // assigned one — recipientEmails()'s fallback query is empty.
+        $response = $this->post("/forms/{$form->slug}/submit", ['email' => 'x@example.com']);
+
+        $response->assertRedirect();
+        $this->assertDatabaseCount('form_submissions', 1);
+        Mail::assertNotQueued(FormSubmissionAdminMail::class);
+    }
+
+    /**
+     * Regression test for a second real bug found alongside the one
+     * above (Project Execution Brief, 2026-10-30): if the Super Admin /
+     * Admin roles themselves don't exist yet (a fresh install, or any
+     * environment where RolePermissionSeeder hasn't run), Spatie's
+     * `User::role()` scope throws RoleDoesNotExist rather than returning
+     * no matches — which would 500 a real visitor's submission instead
+     * of just sending no admin notification.
+     */
+    public function test_a_submission_still_succeeds_when_the_admin_roles_do_not_exist_yet(): void
+    {
+        Mail::fake();
+        Role::query()->delete();
+
+        $form = Form::factory()->create([
+            'status' => 'active',
+            'notify_admin' => true,
+            'admin_recipient_emails' => null,
+        ]);
+        $form->fields()->create([
+            'type' => 'email', 'name' => 'email', 'label' => 'Email', 'width' => 'full',
+            'validation' => $this->fieldValidation(),
+        ]);
+
         $response = $this->post("/forms/{$form->slug}/submit", ['email' => 'x@example.com']);
 
         $response->assertRedirect();

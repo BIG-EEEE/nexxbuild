@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
         if (config('cms.headless')) {
             $this->call(RolePermissionSeeder::class);
             $this->call(StatusServiceSeeder::class);
+            $this->call(ContactFormSeeder::class);
             SiteSetting::current();
 
             return;
@@ -43,6 +44,7 @@ class DatabaseSeeder extends Seeder
         $this->call(PricingFeatureSeeder::class);
         $this->call(StatusServiceSeeder::class);
         $this->call(StartProjectFormSeeder::class);
+        $this->call(ContactFormSeeder::class);
 
         // Singletons lazily self-create with real KMD defaults on first
         // access (see ::current()), but calling them here means a fresh

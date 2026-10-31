@@ -79,7 +79,11 @@ class Form extends Model
 
         // No explicit recipients configured — falls back to every staff
         // member who could plausibly manage the website, same "no dead
-        // configuration" posture as the rest of this app.
-        return User::role(['Super Admin', 'Admin'])->pluck('email')->all();
+        // configuration" posture as the rest of this app. Queried through
+        // the roles relation directly, not Spatie's `role()` scope, which
+        // throws RoleDoesNotExist if either role hasn't been seeded yet —
+        // a real visitor's submission must never 500 on that.
+        return User::whereHas('roles', fn ($q) => $q->whereIn('name', ['Super Admin', 'Admin']))
+            ->pluck('email')->all();
     }
 }

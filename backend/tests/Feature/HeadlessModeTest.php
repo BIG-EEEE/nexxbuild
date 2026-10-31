@@ -2,8 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Models\Form;
 use App\Models\InstallationState;
 use App\Models\LicenseState;
+use App\Models\Project;
+use App\Models\Service;
+use App\Models\SiteSetting;
+use App\Models\SocialLink;
+use App\Models\Technology;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
@@ -53,13 +59,35 @@ class HeadlessModeTest extends TestCase
         }
     }
 
-    public function test_payment_webhooks_and_public_form_posts_are_not_routable(): void
+    public function test_payment_webhooks_and_the_kmd_contact_page_post_are_not_routable(): void
     {
         $this->post('/webhooks/stripe')->assertNotFound();
         $this->post('/webhooks/paystack')->assertNotFound();
-        $this->post('/contact')->assertNotFound();
-        $this->post('/forms/start-a-project/submit')->assertNotFound();
+        $this->post('/contact')->assertNotFound(); // KMD's own Blade page, not part of NexxBuild
         $this->post('/install/license')->assertNotFound();
+    }
+
+    /**
+     * Project Execution Brief (2026-10-30), Phase Two: the Form Builder's
+     * public submit endpoint is now deliberately reachable in headless
+     * mode (routes/forms.php, required from both branches of web.php) —
+     * it is how the Next.js contact page, which has no Laravel page of
+     * its own, actually delivers an enquiry. This replaces the previous
+     * "not routable" assertion now that NexxBuild uses the Form Builder.
+     */
+    public function test_the_forms_submit_endpoint_is_reachable_in_headless_mode(): void
+    {
+        $form = Form::factory()->create(['slug' => 'contact', 'status' => 'active']);
+        $form->fields()->create([
+            'type' => 'email', 'name' => 'email', 'label' => 'Email', 'width' => 'full',
+            'validation' => ['required' => true, 'min' => null, 'max' => null, 'file_types' => null, 'max_file_size_kb' => null],
+        ]);
+
+        $this->post('/forms/contact/submit', ['email' => 'visitor@example.com'])->assertRedirect();
+        $this->assertDatabaseHas('form_submissions', ['form_id' => $form->id]);
+
+        // A slug with no matching Form still 404s — this isn't a wildcard open door.
+        $this->post('/forms/does-not-exist/submit')->assertNotFound();
     }
 
     public function test_login_and_health_and_the_api_still_work(): void
@@ -103,12 +131,12 @@ class HeadlessModeTest extends TestCase
         Artisan::call('db:seed', ['--force' => true]);
 
         $this->assertSame(0, User::query()->count(), 'no default administrator is created');
-        $this->assertSame(0, \App\Models\Service::query()->count());
-        $this->assertSame(0, \App\Models\Project::query()->count());
-        $this->assertSame(0, \App\Models\SocialLink::query()->count());
-        $this->assertSame(0, \App\Models\Technology::query()->count());
+        $this->assertSame(0, Service::query()->count());
+        $this->assertSame(0, Project::query()->count());
+        $this->assertSame(0, SocialLink::query()->count());
+        $this->assertSame(0, Technology::query()->count());
         $this->assertDatabaseMissing('users', ['email' => 'emmanuel@kwesimooredigital.com']);
-        $this->assertSame('NexxBuild', \App\Models\SiteSetting::current()->brand_name);
+        $this->assertSame('NexxBuild', SiteSetting::current()->brand_name);
     }
 
     /* ------------------------------- provisioning ------------------------------- */

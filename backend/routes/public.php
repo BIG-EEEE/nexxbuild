@@ -3,7 +3,6 @@
 use App\Http\Controllers\Public\BlogController;
 use App\Http\Controllers\Public\BlogFeedController;
 use App\Http\Controllers\Public\ContactController;
-use App\Http\Controllers\Public\FormSubmissionController;
 use App\Http\Controllers\Public\LlmsController;
 use App\Http\Controllers\Public\ManifestController;
 use App\Http\Controllers\Public\PageController;
@@ -59,11 +58,7 @@ Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:5,1,contact-store')
     ->name('contact.store');
 
-// M17 — the one public submission endpoint every embedded Form Builder
-// form posts to. Prefixed throttle bucket, same posture as contact-store.
-Route::post('/forms/{form:slug}/submit', [FormSubmissionController::class, 'store'])
-    ->middleware('throttle:10,1,form-submit')
-    ->name('forms.submit');
+require __DIR__.'/forms.php';
 
 // M17.1 — only ever reached when public/storage isn't a working symlink
 // (some hosts disable symlink() outright): public/.htaccess's own

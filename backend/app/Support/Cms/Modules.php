@@ -47,6 +47,11 @@ final class Modules
         'portal/admin/communications',
         'portal/admin/communications/email/*',
 
+        // M6 — Forms (the Form Builder), restored for contact/enquiry intake.
+        // Same `manage-website` boundary as Website content above. Blog and
+        // Pages stay blocked; they are not part of this change.
+        'portal/admin/forms*',
+
         // Own account
         'portal/profile*',
     ];

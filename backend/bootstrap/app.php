@@ -83,8 +83,19 @@ return Application::configure(basePath: dirname(__DIR__))
         // Paystack's webhook POSTs carry no Laravel session/CSRF token —
         // authenticity there is established by verifying the provider's
         // own HMAC signature instead (M11 §19), not by CSRF.
+        //
+        // In NexxBuild's headless mode, `forms/*` (M17's public submit
+        // endpoint) is exempted too: the form itself lives on the Next.js
+        // frontend, a different origin with no Laravel session to source
+        // a CSRF token from — there is no same-origin page this could
+        // come from. KMD's own non-headless product keeps full CSRF
+        // protection here, since there a same-origin Inertia page (the
+        // Blade-served /contact or /start-a-project) always precedes the
+        // POST. The endpoint's own honeypot, rate limiting and optional
+        // reCAPTCHA remain the anti-abuse layer either way.
         $middleware->validateCsrfTokens(except: [
             'webhooks/*',
+            ...(config('cms.headless') ? ['forms/*'] : []),
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 if (config('cms.headless')) {
     require __DIR__.'/auth.php';
     require __DIR__.'/portal.php';
+    require __DIR__.'/forms.php';
 
     Route::redirect('/', '/login')->name('home');
 
