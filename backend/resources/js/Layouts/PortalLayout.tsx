@@ -770,7 +770,7 @@ export default function PortalLayout({ children }: PropsWithChildren) {
 
     if (isClient) {
         return (
-            <div className="flex h-screen flex-col overflow-hidden bg-canvas text-ink print:h-auto print:overflow-visible print:bg-white print:text-black">
+            <div className="flex h-dvh flex-col overflow-hidden bg-canvas text-ink print:h-auto print:overflow-visible print:bg-white print:text-black">
                 <DemoBanner />
                 <div className="min-h-0 min-w-0 flex-1 overflow-hidden md:grid md:grid-cols-[240px_1fr]">
                     <ClientMobileTopBar onSearchClick={() => setSearchOpen(true)} />
@@ -803,7 +803,7 @@ export default function PortalLayout({ children }: PropsWithChildren) {
     }
 
     return (
-        <div className="flex h-screen flex-col overflow-hidden bg-canvas text-ink print:h-auto print:overflow-visible print:bg-white print:text-black">
+        <div className="flex h-dvh flex-col overflow-hidden bg-canvas text-ink print:h-auto print:overflow-visible print:bg-white print:text-black">
             <DemoBanner />
             <div className="min-h-0 min-w-0 flex-1 overflow-hidden md:grid md:grid-cols-[240px_1fr]">
                 {/* Sticky, independently scrolling — see the client branch above. */}
