@@ -26,7 +26,7 @@
 :root,
 :root[data-theme='dark'] {
     --canvas: #111a18; /* Ink */
-    --surface: #212e28; /* fainter than the original #18231f — containers read as too deep against canvas */
+    --surface: #1c2622; /* fainter than the original #18231f, desaturated vs. the first attempt (#212e28), which read as noticeably green once lightened */
     --ink: #f7f8f2; /* Warm Canvas as text */
     --muted: #9fb0a7;
     --dim: #86978e; /* 5.6:1 on --canvas */

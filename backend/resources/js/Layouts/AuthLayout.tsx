@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import { type PropsWithChildren } from 'react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { Toaster } from '@/components/Toaster';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 export default function AuthLayout({
     title,
@@ -9,7 +10,9 @@ export default function AuthLayout({
     children,
 }: PropsWithChildren<{ title: string; description?: string }>) {
     return (
-        <div className="flex min-h-screen flex-col items-center justify-center gap-8 bg-canvas px-5 py-12 text-ink">
+        <div className="relative flex min-h-screen flex-col items-center justify-center gap-8 bg-canvas px-5 py-12 text-ink">
+            <ThemeToggle className="absolute right-5 top-5" />
+
             <Link href="/" aria-label="NexxBuild">
                 <BrandLogo className="h-9 w-auto" />
             </Link>
