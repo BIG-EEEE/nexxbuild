@@ -84,21 +84,24 @@ return Application::configure(basePath: dirname(__DIR__))
         // authenticity there is established by verifying the provider's
         // own HMAC signature instead (M11 §19), not by CSRF.
         //
-        // In NexxBuild's headless mode, `forms/*` (M17's public submit
-        // endpoint) is exempted too: the form itself lives on the Next.js
-        // frontend, a different origin with no Laravel session to source
-        // a CSRF token from — there is no same-origin page this could
-        // come from. KMD's own non-headless product keeps full CSRF
-        // protection here, since there a same-origin Inertia page (the
-        // Blade-served /contact or /start-a-project) always precedes the
-        // POST. The endpoint's own honeypot, rate limiting and optional
-        // reCAPTCHA remain the anti-abuse layer either way.
-        // Read directly from the environment, not config('cms.headless'):
-        // this closure runs during application configuration, before the
-        // container has a bound 'config' service to resolve.
+        // `forms/*` (M17's public submit endpoint) is exempted too, always
+        // — not just in NexxBuild's headless mode. It needs to be: in
+        // headless mode the form lives on the Next.js frontend, a
+        // different origin with no Laravel session to source a CSRF
+        // token from. (A conditional exemption based on
+        // config('cms.headless')/env('CMS_HEADLESS') was tried first and
+        // doesn't work here — this closure runs during application
+        // configuration, before the container has a bound 'config'
+        // service and before Dotenv has loaded .env into the
+        // environment, so both read as unset at this point regardless of
+        // the real setting.) The endpoint's own honeypot, rate limiting
+        // and optional reCAPTCHA are the anti-abuse layer here, same as
+        // for an ordinary public lead-gen form — not CSRF, which exists
+        // to stop a forged action taken as an already-authenticated
+        // user, not an anonymous public submission.
         $middleware->validateCsrfTokens(except: [
             'webhooks/*',
-            ...((bool) env('CMS_HEADLESS', false) ? ['forms/*'] : []),
+            'forms/*',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
