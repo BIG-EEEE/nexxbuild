@@ -1,4 +1,4 @@
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
 import PortalLayout from '@/Layouts/PortalLayout';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,8 @@ type AdminForm = {
 };
 
 export default function FormsIndex({ forms }: { forms: Paginated<AdminForm> }) {
+    const headless = usePage<{ headless?: boolean }>().props.headless ?? false;
+
     function destroy(form: AdminForm) {
         if (!confirm(`Delete "${form.name}"? This cannot be undone.`)) return;
         router.delete(`/portal/admin/forms/${form.slug}`, { preserveScroll: true });
@@ -23,11 +25,11 @@ export default function FormsIndex({ forms }: { forms: Paginated<AdminForm> }) {
     return (
         <PortalLayout>
             <Link
-                href="/portal/admin/website-manager"
+                href={headless ? '/portal' : '/portal/admin/website-manager'}
                 className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink"
             >
                 <ArrowLeft size={14} />
-                Website Manager
+                {headless ? 'Dashboard' : 'Website Manager'}
             </Link>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
