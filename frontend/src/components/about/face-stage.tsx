@@ -119,6 +119,7 @@ export function FaceStage() {
     "about-poster pointer-events-none absolute bottom-0 left-1/2 max-w-none -translate-x-1/2 select-none";
   const ready = status === "ready";
   const shown = status === "failed" ? (fallbackB ? 1 : 0) : who;
+  const person = founders[shown] ?? { name: "", title: "" };
 
   return (
     <>
@@ -158,23 +159,19 @@ export function FaceStage() {
         />
       </div>
 
-      {/* Who is showing: crossfades with the morph. Announced politely so a screen reader hears the change. */}
+      {/* Who is showing. The box is exactly as wide as the words (it re-mounts and fades in when the morph reaches the
+          other person) and is announced politely so a screen reader hears the change. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[4.75rem] z-30 flex justify-center px-4 min-[62rem]:bottom-6" role="status" aria-live="polite">
-        <div className="relative h-[3.1rem] w-[min(100%,22rem)] rounded-2xl border border-foreground/15 bg-background/60 backdrop-blur-md">
-          {founders.map((p, i) => (
-            <p
-              key={p.name}
-              aria-hidden={shown !== i}
-              className={`absolute inset-0 flex flex-col items-center justify-center px-3 text-center leading-tight transition-opacity duration-500 ${shown === i ? "opacity-100" : "opacity-0"}`}
-            >
-              <span className="flex items-center gap-2">
-                <span className="font-display text-[1.05rem] font-bold text-foreground">{p.name}</span>
-                <span className="rounded-full bg-accent px-2 py-0.5 text-[0.62rem] font-bold tracking-wide text-accent-foreground uppercase">Co-founder</span>
-              </span>
-              <span className="text-[0.78rem] font-medium text-muted-foreground">{p.title}</span>
-            </p>
-          ))}
-        </div>
+        <p
+          key={shown}
+          className="about-caption flex w-fit max-w-full flex-col items-center rounded-2xl border border-foreground/15 bg-background/60 px-4 py-2 text-center leading-tight backdrop-blur-md"
+        >
+          <span className="flex items-center gap-2">
+            <span className="font-display text-[1.05rem] font-bold text-foreground">{person.name}</span>
+            <span className="rounded-full bg-accent px-2 py-0.5 text-[0.62rem] font-bold tracking-wide text-accent-foreground uppercase">Co-founder</span>
+          </span>
+          <span className="text-[0.78rem] font-medium text-muted-foreground">{person.title}</span>
+        </p>
       </div>
 
       {/* Phones and tablets: the lock switch (hidden from 992px up, where the mouse needs no help) */}

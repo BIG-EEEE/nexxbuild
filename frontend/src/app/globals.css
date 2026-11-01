@@ -282,6 +282,8 @@ html[data-motion="paused"] .nx-ambient {
 /* Lettering rises into place. Smooth deceleration, no bounce. */
 @keyframes about-rise { from { opacity: 0; transform: translateY(0.55em); } to { opacity: 1; transform: none; } }
 .about-rise { animation: about-rise 1s cubic-bezier(0.16, 1, 0.3, 1) calc(0.1s + var(--i, 0) * 45ms) backwards; }
+@keyframes about-caption-in { from { opacity: 0; transform: translateY(0.4rem); } to { opacity: 1; transform: none; } }
+.about-caption { animation: about-caption-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @media (prefers-reduced-motion: reduce) {
-  .about-rise, .about-poster-in { animation: none; }
+  .about-rise, .about-poster-in, .about-caption { animation: none; }
 }
